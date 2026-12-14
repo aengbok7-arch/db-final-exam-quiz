@@ -1,5 +1,5 @@
 (function () {
-  const STORAGE_KEY = 'db_final_exam_quiz_v1';
+  const STORAGE_KEY = 'db_final_exam_quiz_v2';
   const QUESTIONS = window.EXAM_QUESTIONS || [];
   const TRAP_NOTES = window.TRAP_NOTES || [];
   const CIRCLED = ['①', '②', '③', '④'];
@@ -708,7 +708,7 @@
 
     const cards = [
       { label: '객관식 (PART 1)', list: mcList },
-      { label: '단답형 (PART 2)', list: shortList },
+      { label: '단답·빈칸 (PART 2)', list: shortList },
       { label: 'Ch.05 관계 데이터 모델', list: ch05 },
       { label: 'Ch.07 SQL', list: ch07 },
       { label: 'Ch.09 데이터베이스 설계', list: ch09 }
@@ -727,7 +727,7 @@
 
     const wrongQuestions = QUESTIONS.filter((q) => !evaluateQuestion(q));
     if (wrongQuestions.length === 0) {
-      el.resultWrongList.innerHTML = `<div class="stimulus-box">🎉 모든 45문항을 맞혔습니다!</div>`;
+      el.resultWrongList.innerHTML = `<div class="stimulus-box">🎉 모든 ${total}문항을 맞혔습니다!</div>`;
     } else {
       el.resultWrongList.innerHTML = wrongQuestions
         .map((q) => {
@@ -793,7 +793,7 @@
     const revealed = isQuestionRevealed(q);
 
     el.qNumber.textContent = `Q${String(q.id).padStart(2, '0')}`;
-    el.qPart.textContent = `${q.part} · ${q.type === 'mc' ? '객관식' : '단답형'}`;
+    el.qPart.textContent = `${q.part} · ${q.type === 'mc' ? '객관식' : '단답·빈칸'}`;
     el.qChapter.textContent = CHAPTER_NAMES[q.ch];
     el.qSource.textContent = `원본 ${q.source}`;
     el.qPosition.textContent = `${idx + 1} / ${filtered.length}`;

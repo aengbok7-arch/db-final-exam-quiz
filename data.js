@@ -3,69 +3,32 @@ window.TRAP_NOTES = [
     id: 'trap-1',
     title: 'Ch07-06 · 모든 데이터 타입에 사용 가능한 집계함수',
     desc: '교재 사진 필기에는 MAX에 표시되어 있으나, 문자·날짜·숫자 등 모든 데이터 타입에 공통으로 사용할 수 있는 집계함수는 COUNT입니다.',
-    targetQuestionId: 31
+    targetQuestionId: 27
   },
   {
     id: 'trap-2',
     title: 'Ch07-17 & 20 · COUNT(*) vs COUNT(속성) 및 LEFT OUTER JOIN 투플 수',
     desc: 'Ch07-17은 COUNT(*)=4, COUNT(나이)=3 (NULL 제외)입니다. Ch07-20은 LEFT OUTER JOIN이므로 예약이 없는 객실 R103도 결과에 포함되어 총 4개 투플이 출력됩니다.',
-    targetQuestionId: 36
+    targetQuestionId: 33
   },
   {
     id: 'trap-3',
     title: "Ch07-30 · 관계 대수 → SQL 변환 시 쉼표(,) 오타 주의",
     desc: "WHERE 절에서 두 조건을 연결할 때 `출판사 = '한빛', AND 재고량 >= 50`처럼 '한빛' 뒤에 쉼표(,)를 넣으면 SQL 문법 오류가 발생합니다. 반드시 쉼표 없이 `AND`로 연결하세요.",
-    targetQuestionId: 12
+    targetQuestionId: 38
   },
   {
     id: 'trap-4',
     title: 'Ch09-12 & 13 · 관계의 속성 및 매핑 카디널리티·참여 특성',
     desc: 'Ch09-12에서 학생-과목 수강 관계의 속성은 `수강학기, 성적`입니다. Ch09-13에서는 `부서 : 직원 = 1 : N`, `직원 필수 참여`, `부서 선택 참여`가 정답입니다.',
-    targetQuestionId: 45
+    targetQuestionId: 50
   }
 ];
 
 window.EXAM_QUESTIONS = [
-  // ================= PART 1. 객관식 (01 ~ 20) =================
+  // ================= PART 1. 객관식 (8문항, Q01 ~ Q08) =================
   {
     id: 1,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '05',
-    source: 'Ch05-24',
-    prompt: '다음 설명에 해당하는 관계 데이터 모델의 용어는?',
-    stimulus: [
-      { type: 'box', text: '관계 데이터 모델에서 하나의 속성이 가질 수 있는 모든 값들의 집합' }
-    ],
-    options: ['차수(degree)', '카디널리티(cardinality)', '도메인(domain)', '릴레이션 인스턴스(relation instance)'],
-    answer: 2,
-    explanation: '하나의 속성이 가질 수 있는 모든 원자 값들의 집합을 도메인(domain)이라고 합니다.'
-  },
-  {
-    id: 2,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '05',
-    source: 'Ch05-25',
-    prompt: '관계 데이터 모델의 키(Key)에 대한 다음 설명 중 옳은 것을 모두 고른 것은?',
-    stimulus: [
-      {
-        type: 'list',
-        items: [
-          '㉠ 슈퍼키는 후보키이기도 하다.',
-          '㉡ 기본키는 후보키이기도 하다.',
-          '㉢ 기본키로 외래키를 사용할 수 있다.',
-          '㉣ 외래키는 널(NULL) 값이 허용되지 않는다.',
-          '㉤ 외래키의 속성 개수와 참조되는 릴레이션에 있는 기본키의 속성 개수는 같아야 한다.'
-        ]
-      }
-    ],
-    options: ['㉠, ㉡, ㉢', '㉡, ㉢, ㉤', '㉡, ㉣, ㉤', '㉠, ㉢, ㉤'],
-    answer: 1,
-    explanation: '후보키는 슈퍼키이지만 슈퍼키라고 해서 모두 후보키(최소성 만족)인 것은 아니므로 ㉠은 틀렸습니다. 또한 외래키는 개체 무결성과 달리 NULL 값을 허용할 수 있으므로 ㉣도 틀렸습니다.'
-  },
-  {
-    id: 3,
     part: 'PART 1',
     type: 'mc',
     ch: '05',
@@ -81,7 +44,7 @@ window.EXAM_QUESTIONS = [
     explanation: '릴레이션은 집합의 성질을 가지므로 투플의 순서뿐 아니라 속성의 순서도 무의미합니다.'
   },
   {
-    id: 4,
+    id: 2,
     part: 'PART 1',
     type: 'mc',
     ch: '05',
@@ -105,78 +68,7 @@ window.EXAM_QUESTIONS = [
     explanation: '외래키와 기본키는 도메인이 같아야 하지만 속성 이름은 달라도 됩니다(Ⓐ X). 같은 릴레이션 내 기본키를 자기 참조할 수도 있으며(Ⓓ X), Ⓒ는 대체키에 대한 설명입니다.'
   },
   {
-    id: 5,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '05',
-    source: 'Ch05-30',
-    prompt: '다음 사원 릴레이션을 보고 설명한 내용 중 옳지 않은 것은?',
-    stimulus: [
-      {
-        type: 'tables',
-        tables: [
-          {
-            title: '사원 릴레이션',
-            headers: ['사원번호', '사원이름', '나이', '주소', '직급'],
-            rows: [
-              ['E001', '홍준화', '30', '서울시 마포구', '대리'],
-              ['E002', '김연주', '28', '서울시 영등포구', '사원'],
-              ['E003', '이명기', '32', '서울시 강남구', '과장']
-            ]
-          }
-        ]
-      }
-    ],
-    options: [
-      '이 릴레이션의 차수(degree)는 5이다.',
-      '이 릴레이션의 카디널리티(cardinality)는 3이다.',
-      '사원이름 속성은 동명이인이 존재할 수 있어 유일성을 보장하지 못하므로 기본키로 적합하지 않다.',
-      '기본키로 가장 적합한 속성은 직급이다.'
-    ],
-    answer: 3,
-    explanation: '직급은 중복될 수 있으므로 기본키로 부적합합니다. 각 투플을 유일하게 식별할 수 있는 `사원번호`가 기본키로 가장 적합합니다.'
-  },
-  {
-    id: 6,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '05',
-    source: 'Ch05-31, 32',
-    prompt: '아래 환자 릴레이션의 담당의사 속성이 의사 릴레이션의 기본키 의사번호를 참조하는 외래키일 때, 참조 무결성 제약조건의 영향을 받아 검사해야 하는 연산을 모두 고른 것은?',
-    stimulus: [
-      {
-        type: 'box',
-        text: '환자(환자번호(PK), 환자이름, 나이, 담당의사(FK))\n의사(의사번호(PK), 의사이름, 소속)'
-      },
-      {
-        type: 'list',
-        items: [
-          'Ⓐ 환자 릴레이션에서 새로운 환자 투플을 삽입(Insert)하는 연산',
-          'Ⓑ 환자 릴레이션에서 담당의사 속성 값을 변경(Update)하는 연산',
-          'Ⓒ 환자 릴레이션에서 기존 환자 투플을 삭제(Delete)하는 연산',
-          'Ⓓ 의사 릴레이션에서 새로운 의사 투플을 삽입(Insert)하는 연산',
-          'Ⓔ 의사 릴레이션에서 의사번호 속성 값을 변경(Update)하는 연산',
-          'Ⓕ 의사 릴레이션에서 기존 의사 투플을 삭제(Delete)하는 연산'
-        ]
-      }
-    ],
-    options: ['Ⓐ, Ⓑ, Ⓒ, Ⓕ', 'Ⓐ, Ⓑ, Ⓔ, Ⓕ', 'Ⓐ, Ⓓ, Ⓔ, Ⓕ', 'Ⓑ, Ⓒ, Ⓓ, Ⓔ'],
-    answer: 1,
-    explanation: '참조하는 릴레이션(외래키 측: 환자)에서는 Insert와 Update 시, 참조되는 릴레이션(기본키 측: 의사)에서는 Delete와 Update 시 참조 무결성 검사 대상이 됩니다.'
-  },
-  {
-    id: 7,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '05',
-    source: 'Ch05-33',
-    prompt: 'A, B, C 속성으로 구성된 한 릴레이션에서 A 속성의 도메인은 2개 값, B 속성의 도메인은 3개 값, C 속성의 도메인은 4개 값을 갖는다면, 이 릴레이션에 삽입될 수 있는 투플의 최대 개수는?',
-    options: ['9개', '12개', '24개', '48개'],
-    answer: 2,
-    explanation: '릴레이션은 중복 투플을 허용하지 않으므로 가능한 조합은 카티션 프로덕트 크기인 2 × 3 × 4 = 24개입니다.'
-  },
-  {
-    id: 8,
+    id: 3,
     part: 'PART 1',
     type: 'mc',
     ch: '05',
@@ -210,177 +102,27 @@ window.EXAM_QUESTIONS = [
     explanation: '모든 속성 값은 원자 값이어야 하므로 `정보처리기사, SQLD`는 원자성 위배이며, 기본키 `직원번호`에 NULL이 들어가 개체 무결성 제약조건을 위반합니다(`보유 자격증`의 NULL은 허용됨).'
   },
   {
-    id: 9,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '05',
-    source: 'Ch05-37',
-    prompt: '다음 공연 예매 데이터베이스 스키마에서 공연의 기본키는 공연번호, 좌석의 기본키는 (공연번호, 좌석번호)이며, 예매는 좌석 릴레이션만을 참조한다고 가정한다. (가), (나), (다)에 대한 답으로 바르게 짝지어진 것은?',
-    stimulus: [
-      {
-        type: 'box',
-        text: '공연(공연번호(PK), 공연명, 공연일시)\n좌석(공연번호(PK), 좌석번호(PK), 등급)\n예매(예매번호(PK), 공연번호, 좌석번호, 예매자명, 예매일자)'
-      },
-      {
-        type: 'list',
-        items: [
-          '(가) 좌석 릴레이션에서 외래키로 선언할 수 있는 속성',
-          '(나) 예매 릴레이션에서 외래키로 선언할 수 있는 속성(집합)',
-          '(다) 예매에 존재하지 않는 (공연번호, 좌석번호) 조합을 삽입할 때 위반하는 무결성 제약조건'
-        ]
-      }
-    ],
-    options: [
-      '(가) 좌석번호 / (나) 공연번호 / (다) 개체 무결성 제약조건',
-      '(가) 공연번호 / (나) (공연번호, 좌석번호) / (다) 참조 무결성 제약조건',
-      '(가) 공연번호 / (나) 좌석번호 / (다) 도메인 무결성 제약조건',
-      '(가) (공연번호, 좌석번호) / (나) 예매번호 / (다) 참조 무결성 제약조건'
-    ],
-    answer: 1,
-    explanation: '`좌석`은 `공연`의 기본키 `공연번호`를 참조하고, `예매`는 `좌석`의 복합 기본키 `(공연번호, 좌석번호)` 전체를 외래키로 참조해야 합니다. 존재하지 않는 외래키 값을 삽입하면 참조 무결성을 위반합니다.'
-  },
-  {
-    id: 10,
+    id: 4,
     part: 'PART 1',
     type: 'mc',
     ch: '07',
-    source: 'Ch07-28',
-    prompt: '다음 SQL 문을 모두 실행하여 테이블 생성 및 데이터 삽입을 마친 뒤, 마지막 DELETE 문을 성공적으로 실행했을 때 부서 테이블과 사원 테이블의 카디널리티로 옳은 것은?',
+    source: 'Ch07-18',
+    prompt: '다음 진료 테이블에서 진료과별 진료 건수와 평균 진료비를 검색하려고 한다. 오류가 발생할 가능성이 가장 높은 SQL 문은?',
     stimulus: [
-      {
-        type: 'sql',
-        code: `CREATE TABLE 부서 (
-  부서코드 CHAR(3) NOT NULL,
-  부서명 VARCHAR(10),
-  PRIMARY KEY(부서코드)
-);
-CREATE TABLE 사원 (
-  사원번호 INT NOT NULL,
-  소속부서 CHAR(3),
-  PRIMARY KEY(사원번호),
-  FOREIGN KEY(소속부서) REFERENCES 부서(부서코드) ON DELETE CASCADE
-);
-INSERT INTO 부서 VALUES ('P1', '개발부');
-INSERT INTO 부서 VALUES ('P2', '홍보부');
-INSERT INTO 사원 VALUES (100, 'P1');
-INSERT INTO 사원 VALUES (200, 'P2');
-INSERT INTO 사원 VALUES (300, 'P2');
-
-DELETE FROM 부서 WHERE 부서코드 = 'P2';`
-      }
+      { type: 'box', text: '진료(진료번호, 환자번호, 진료과, 의사이름, 진료비)' }
     ],
-    options: ['부서: 1, 사원: 3', '부서: 1, 사원: 2', '부서: 1, 사원: 1', '부서: 2, 사원: 1'],
-    answer: 2,
-    explanation: '`ON DELETE CASCADE` 옵션 때문에 `부서`에서 `P2`가 삭제되면 `P2`를 참조하던 `사원`의 `200`, `300` 투플도 함께 연쇄 삭제됩니다. 결과적으로 부서 1개(`P1`), 사원 1개(`100`)가 남습니다.'
-  },
-  {
-    id: 11,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '07',
-    source: 'Ch07-29',
-    prompt: '다음 SQL 명령어를 DDL과 DML로 바르게 분류한 것은?',
-    stimulus: [
-      { type: 'box', text: 'Ⓐ CREATE   Ⓑ SELECT   Ⓒ DROP   Ⓓ ALTER\nⒺ DELETE   Ⓕ INSERT   Ⓖ UPDATE' }
-    ],
-    options: [
-      'DDL: Ⓐ, Ⓒ, Ⓓ / DML: Ⓑ, Ⓔ, Ⓕ, Ⓖ',
-      'DDL: Ⓐ, Ⓒ, Ⓓ, Ⓔ / DML: Ⓑ, Ⓕ, Ⓖ',
-      'DDL: Ⓐ, Ⓓ / DML: Ⓑ, Ⓒ, Ⓔ, Ⓕ, Ⓖ',
-      'DDL: Ⓐ, Ⓑ, Ⓒ, Ⓓ / DML: Ⓔ, Ⓕ, Ⓖ'
-    ],
-    answer: 0,
-    explanation: '데이터 정의어(DDL)는 테이블 구조를 정의·수정·제거하는 `CREATE, ALTER, DROP`이고, 데이터 조작어(DML)는 투플을 조회·삽입·수정·삭제하는 `SELECT, INSERT, UPDATE, DELETE`입니다.'
-  },
-  {
-    id: 12,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '07',
-    source: 'Ch07-30',
-    prompt: '다음 관계 대수식과 동일한 의미를 가지는 SQL 문은?',
-    stimulus: [
-      { type: 'algebra', text: 'π<sub>도서명, 가격</sub>(σ<sub>출판사=\'한빛\' ∧ 재고량≥50</sub>(도서))' }
-    ],
-    options: [
-      "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' OR 재고량 >= 50;",
-      "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;",
-      "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 > 50;",
-      "SELECT * FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;"
-    ],
-    answer: 1,
-    explanation: '프로젝트 연산자(π)는 `SELECT 도서명, 가격`, 셀렉트 연산자(σ) 안의 ∧(논리곱)는 `AND`, ≥ 50은 `>= 50`으로 변환합니다. (조건 사이에 쉼표 `,`를 쓰지 않도록 주의!)'
-  },
-  {
-    id: 13,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '07',
-    source: 'Ch07-31',
-    prompt: '제품 테이블에 제조업체가 대한식품인 제품 50개, 민국푸드인 제품 30개, 한빛제과인 제품 50개가 저장되어 있다. 아래 세 SQL 문의 실행 결과 투플 수를 순서대로 바르게 나열한 것은?',
-    stimulus: [
-      {
-        type: 'sql',
-        code: `(1) SELECT 제조업체 FROM 제품;
-(2) SELECT DISTINCT 제조업체 FROM 제품;
-(3) SELECT 제품명 FROM 제품 WHERE 제조업체 = '대한식품';`
-      }
-    ],
-    options: ['130, 3, 50', '3, 3, 50', '130, 130, 50', '130, 3, 1'],
-    answer: 0,
-    explanation: '(1) `DISTINCT`가 없으므로 전체 투플 수 50+30+50=130개, (2) 중복 제거 후 3개, (3) 대한식품 제품만 검색하므로 50개입니다.'
-  },
-  {
-    id: 14,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '07',
-    source: 'Ch07-32(3)',
-    prompt: '다음 학생 테이블에서 아래 SQL 문을 실행했을 때 가장 먼저 출력되는 학생은?',
-    stimulus: [
-      {
-        type: 'tables',
-        tables: [
-          {
-            title: '학생 테이블',
-            headers: ['학번', '이름', '학점', '학과'],
-            rows: [
-              ['101', '이진아', '3.5', '컴퓨터공학과'],
-              ['102', '양기섭', '4.1', '컴퓨터공학과'],
-              ['103', '박수정', '3.7', '호텔관광경영학과'],
-              ['104', '홍민호', '2.8', '호텔관광경영학과'],
-              ['105', '오연주', '3.2', '호텔관광경영학과'],
-              ['106', '김우리', '2.5', '건축학과'],
-              ['107', '조유근', '4.3', '건축학과']
-            ]
-          }
-        ]
-      },
-      { type: 'sql', code: 'SELECT 이름 FROM 학생 ORDER BY 학과 DESC, 학점 ASC;' }
-    ],
-    options: ['박수정', '홍민호', '김우리', '이진아'],
-    answer: 1,
-    explanation: '`학과 DESC` 내림차순이면 `호텔관광경영학과`(ㅎ)가 가장 먼저 오고, 같은 학과 내에서 `학점 ASC` 오름차순이므로 가장 낮은 학점(2.8)인 `홍민호`가 첫 번째로 출력됩니다.'
-  },
-  {
-    id: 15,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '07',
-    source: 'Ch07-32(4)',
-    prompt: "위 14번의 학생 테이블에서 '김우리' 학생과 같은 학과에 속한 학생들의 평균 학점을 검색하되, 결과 속성 이름을 '평균학점'으로 출력하는 SQL 문으로 옳은 것은?",
     codeOptions: true,
     options: [
-      "SELECT AVG(학점) AS 평균학점\nFROM 학생\nWHERE 학과 = (SELECT 학과 FROM 학생 WHERE 이름 = '김우리');",
-      "SELECT AVG(학점) AS 평균학점\nFROM 학생\nWHERE 이름 = (SELECT 학과 FROM 학생 WHERE 이름 = '김우리');",
-      "SELECT 학과, AVG(학점) AS 평균학점\nFROM 학생\nGROUP BY 학과\nHAVING 이름 = '김우리';",
-      "SELECT AVG(학점) AS 평균학점\nFROM 학생\nWHERE 학과 = '김우리';"
+      'SELECT 진료과, COUNT(*)\nFROM 진료\nGROUP BY 진료과;',
+      'SELECT 진료과, AVG(진료비)\nFROM 진료\nGROUP BY 진료과;',
+      'SELECT 진료과, 의사이름, COUNT(*)\nFROM 진료\nGROUP BY 진료과;',
+      'SELECT 진료과, MAX(진료비)\nFROM 진료\nGROUP BY 진료과;'
     ],
-    answer: 0,
-    explanation: '부속 질의문 `(SELECT 학과 FROM 학생 WHERE 이름 = \'김우리\')`로 김우리의 학과(`건축학과`)를 구한 뒤, 해당 학과 학생들의 `AVG(학점)`을 `AS 평균학점`으로 출력합니다.'
+    answer: 2,
+    explanation: '`GROUP BY 진료과`를 사용할 때 `SELECT` 절에는 그룹화 기준 속성(`진료과`)과 집계함수만 올 수 있습니다. `GROUP BY`에 없는 일반 속성 `의사이름`을 넣으면 오류가 발생합니다.'
   },
   {
-    id: 16,
+    id: 5,
     part: 'PART 1',
     type: 'mc',
     ch: '07',
@@ -406,7 +148,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     explanation: "기본값 지정은 `DEFAULT '내과'`, 값의 범위 제한(1년 이상 40년 이하)은 `CHECK (근무연수 >= 1 AND 근무연수 <= 40)`를 사용합니다."
   },
   {
-    id: 17,
+    id: 6,
     part: 'PART 1',
     type: 'mc',
     ch: '07',
@@ -414,33 +156,16 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     prompt: '수강(학번, 과목번호, 중간성적, 기말성적, 학점) 테이블에서 3명 이상의 학생이 수강하는 과목에 대해 과목별 등록 학생의 수(학생수)와 기말성적의 평균(성적평균)을 검색하는 SQL 문으로 옳은 것은?',
     codeOptions: true,
     options: [
-      "SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nWHERE COUNT(*) >= 3\nGROUP BY 과목번호;",
-      "SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nGROUP BY 과목번호\nHAVING COUNT(*) >= 3;",
-      "SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nGROUP BY 과목번호\nHAVING COUNT(*) > 3;",
-      "SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nHAVING COUNT(*) >= 3;"
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nWHERE COUNT(*) >= 3\nGROUP BY 과목번호;',
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nGROUP BY 과목번호\nHAVING COUNT(*) >= 3;',
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nGROUP BY 과목번호\nHAVING COUNT(*) > 3;',
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nHAVING COUNT(*) >= 3;'
     ],
     answer: 1,
     explanation: '그룹별 집계 조건(`COUNT(*) >= 3`)은 `WHERE` 절이 아니라 `GROUP BY 과목번호`와 함께 `HAVING` 절에 작성해야 합니다.'
   },
   {
-    id: 18,
-    part: 'PART 1',
-    type: 'mc',
-    ch: '07',
-    source: 'Ch07-34(4)',
-    prompt: "학생(학번, 이름, 학년)과 수강(학번, 과목번호, 중간성적, 기말성적, 학점) 테이블에서 과목번호가 'A003'인 과목을 수강하지 않는 학생의 이름과 학년을 IN 연산자를 이용해 검색하는 SQL 문으로 옳은 것은?",
-    codeOptions: true,
-    options: [
-      "SELECT 이름, 학년 FROM 학생\nWHERE 학번 NOT IN (SELECT 학번 FROM 수강 WHERE 과목번호 = 'A003');",
-      "SELECT 이름, 학년 FROM 학생\nWHERE 학번 IN (SELECT 학번 FROM 수강 WHERE 과목번호 != 'A003');",
-      "SELECT 이름, 학년 FROM 학생\nWHERE 학번 NOT IN (SELECT 과목번호 FROM 수강 WHERE 과목번호 = 'A003');",
-      "SELECT 이름, 학년 FROM 학생\nWHERE 과목번호 NOT IN (SELECT 과목번호 FROM 수강 WHERE 과목번호 = 'A003');"
-    ],
-    answer: 0,
-    explanation: "`과목번호 != 'A003'`으로 `IN`을 사용하면 A003을 수강하면서 다른 과목도 함께 듣는 학생까지 포함되어 버립니다. 반드시 `A003`을 수강하는 학번 집합에서 제외(`NOT IN`)해야 합니다."
-  },
-  {
-    id: 19,
+    id: 7,
     part: 'PART 1',
     type: 'mc',
     ch: '07',
@@ -454,56 +179,105 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     ],
     codeOptions: true,
     options: [
-      "SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 = NULL\nORDER BY 대출.대출일자 ASC;",
-      "SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 DESC;",
-      "SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 ASC;",
-      "SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 ASC;"
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 = NULL\nORDER BY 대출.대출일자 ASC;',
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 DESC;',
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 ASC;',
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 ASC;'
     ],
     answer: 2,
     explanation: 'NULL 비교는 `= NULL`이 아니라 `IS NULL`을 써야 하며, 대출일자가 빠른 순은 오름차순(`ASC`), 그리고 3개 테이블의 조인 조건을 반드시 명시해야 합니다.'
   },
   {
-    id: 20,
+    id: 8,
     part: 'PART 1',
     type: 'mc',
     ch: '09',
-    source: 'Ch09-01',
-    prompt: '다음은 데이터베이스를 설계하기 위한 5단계이다. 순서대로 바르게 나열한 것은?',
+    source: 'Ch09-08',
+    prompt: '다음 E-R 관계를 릴레이션 스키마로 변환할 때, 옳게 변환된 릴레이션은? (단, PK는 기본키, FK는 외래키를 의미한다.)',
     stimulus: [
-      { type: 'box', text: 'Ⓐ 구현   Ⓑ 논리적 설계   Ⓒ 개념적 설계   Ⓓ 요구 사항 분석   Ⓔ 물리적 설계' }
+      {
+        type: 'list',
+        items: [
+          '학생(학번, 이름) —(n)——<지도>——(1)— 교수(교번, 이름)',
+          '교수(교번, 이름) —(1)——<강의>——(n)— 과목(과목번호, 과목명)',
+          '학생(학번, 이름) —(n)——<수강(성적)>——(m)— 과목(과목번호, 과목명)'
+        ]
+      }
     ],
     options: [
-      'Ⓓ → Ⓑ → Ⓒ → Ⓔ → Ⓐ',
-      'Ⓓ → Ⓒ → Ⓑ → Ⓔ → Ⓐ',
-      'Ⓒ → Ⓓ → Ⓑ → Ⓔ → Ⓐ',
-      'Ⓓ → Ⓒ → Ⓔ → Ⓑ → Ⓐ'
+      '학생(학번(PK), 이름, 교번(FK))',
+      '교수(교번(PK), 이름, 과목번호(FK))',
+      '과목(과목번호(PK), 과목명, 학번(FK))',
+      '수강(학번(PK, FK), 과목번호(FK)) — 성적 누락 및 과목번호 PK 누락'
     ],
-    answer: 1,
-    explanation: '데이터베이스 설계 5단계 순서: 요구 사항 분석(Ⓓ) → 개념적 설계(Ⓒ) → 논리적 설계(Ⓑ) → 물리적 설계(Ⓔ) → 구현(Ⓐ).'
+    answer: 0,
+    explanation: '1:n 관계(<지도>, <강의>)는 n측인 `학생(교번 FK)`과 `과목(교번 FK)`에 외래키가 들어가며, n:m 관계(<수강>)는 `(학번, 과목번호)`가 복합 PK 겸 FK이고 관계 속성 `성적`을 포함해야 합니다.'
   },
 
-  // ================= PART 2. 단답형 · 빈칸 채우기 (21 ~ 45) =================
+  // ================= PART 2. 단답형 · 빈칸 채우기 (42문항, Q09 ~ Q50) =================
+  // --- Ch.05 관계 데이터 모델 (15문항, Q09 ~ Q23) ---
   {
-    id: 21,
+    id: 9,
     part: 'PART 2',
     type: 'short',
     ch: '05',
-    source: 'Ch05-01',
-    prompt: '개체에 관한 데이터를 릴레이션이라 불리는 테이블 형태로 저장하고, 릴레이션들 사이의 관계는 기본키와 이를 참조하는 외래키로 표현하는 논리적 데이터 모델을 무엇이라 하는가?',
+    source: 'Ch05-01, 24',
+    prompt: '관계 데이터 모델의 기본 개념에 대한 다음 두 물음에 답하시오.',
     fields: [
       {
-        key: 'ans',
-        label: '정답 입력',
+        key: 'q1',
+        label: '(1) 개체에 관한 데이터를 릴레이션이라 불리는 테이블 형태로 저장하고, 릴레이션들 사이의 관계는 기본키와 이를 참조하는 외래키로 표현하는 논리적 데이터 모델은?',
         placeholder: '예: 관계 데이터 모델',
         modelAnswer: '관계 데이터 모델',
         matchMode: 'exact',
-        accepted: ['관계 데이터 모델', '관계데이터모델', '관계 모델', '관계형 데이터 모델', 'relational data model']
+        accepted: ['관계 데이터 모델', '관계데이터모델', '관계 모델', '관계형 데이터 모델']
+      },
+      {
+        key: 'q2',
+        label: '(2) 관계 데이터 모델에서 하나의 속성이 가질 수 있는 모든 값들의 집합을 무엇이라 하는가?',
+        placeholder: '예: 도메인',
+        modelAnswer: '도메인',
+        matchMode: 'exact',
+        accepted: ['도메인', 'domain']
       }
     ],
-    explanation: '릴레이션(테이블)과 기본키·외래키를 중심으로 데이터를 표현하는 모델은 관계 데이터 모델입니다.'
+    explanation: '테이블(릴레이션)과 기본키·외래키 중심 모델은 `관계 데이터 모델`, 한 속성이 가질 수 있는 값들의 집합은 `도메인`입니다.'
   },
   {
-    id: 22,
+    id: 10,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-02',
+    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ에 알맞은 용어를 쓰시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '릴레이션 스키마는 릴레이션의 논리적 구조로 릴레이션 내포라고도 하며 ( Ⓐ )인 특징이 있고,\n릴레이션 인스턴스는 어느 한 시점에 존재하는 투플들의 집합으로 릴레이션 외연이라고도 하며 ( Ⓑ )인 특징이 있다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸 (스키마의 특징)',
+        placeholder: '예: 정적',
+        modelAnswer: '정적',
+        matchMode: 'exact',
+        accepted: ['정적', '정적인', 'static']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (인스턴스의 특징)',
+        placeholder: '예: 동적',
+        modelAnswer: '동적',
+        matchMode: 'exact',
+        accepted: ['동적', '동적인', 'dynamic']
+      }
+    ],
+    explanation: '릴레이션 스키마는 잘 변하지 않으므로 정적(내포) 특징을, 릴레이션 인스턴스는 삽입·삭제·수정에 따라 수시로 변하므로 동적(외연) 특징을 가집니다.'
+  },
+  {
+    id: 11,
     part: 'PART 2',
     type: 'short',
     ch: '05',
@@ -538,10 +312,10 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         accepted: ['테이블', 'table', '테이블(table)']
       }
     ],
-    explanation: '관계 데이터 모델에서 행은 투플(tuple), 열은 속성(attribute), 전체 테이블(table)은 릴레이션(relation)이라 부릅니다.'
+    explanation: '관계 데이터 모델에서 행은 투플(tuple), 열은 속성(attribute), 테이블(table)은 릴레이션(relation)입니다.'
   },
   {
-    id: 23,
+    id: 12,
     part: 'PART 2',
     type: 'short',
     ch: '05',
@@ -558,44 +332,109 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       },
       {
         key: 'q2',
-        label: '(2) 스키마가 속성 5개, 후보키 3개를 가지고 인스턴스가 10개의 투플을 갖는다면 카디널리티는 얼마인가?',
+        label: '(2) 한 릴레이션의 스키마가 속성 5개, 후보키 3개를 가지고 인스턴스가 10개의 투플을 갖는다면 카디널리티는 얼마인가?',
         placeholder: '숫자 입력',
         modelAnswer: '10',
         matchMode: 'exact',
         accepted: ['10', '10개']
       }
     ],
-    explanation: '릴레이션의 속성(열) 개수는 차수(degree), 투플(행) 개수는 카디널리티(cardinality)입니다. 따라서 10개의 투플을 가지면 카디널리티는 10입니다.'
+    explanation: '속성 개수는 차수(degree), 투플 개수는 카디널리티(cardinality)입니다. 10개의 투플을 가지면 카디널리티는 10입니다.'
   },
   {
-    id: 24,
+    id: 13,
     part: 'PART 2',
     type: 'short',
     ch: '05',
-    source: 'Ch05-12, 20',
-    prompt: '다음 두 물음에 답하시오.',
+    source: 'Ch05-11, 25',
+    prompt: '다음 각 문장을 읽고 맞으면 O, 틀리면 X를 입력하시오.',
     fields: [
       {
-        key: 'q1',
-        label: '(1) 하나의 릴레이션 내 속성 또는 속성들의 집합으로 구성되고, 모든 투플에 대해 유일성은 만족시키지만 최소성은 만족시키지 못하는 키는?',
+        key: 's1',
+        label: '(1) 널(NULL) 값은 숫자 0이나 공백 문자와 같은 의미로 해석해야 한다.',
+        placeholder: 'O 또는 X',
+        modelAnswer: 'X',
+        matchMode: 'exact',
+        accepted: ['x', '×', '거짓', '틀림']
+      },
+      {
+        key: 's2',
+        label: '(2) 슈퍼키는 후보키이기도 하다.',
+        placeholder: 'O 또는 X',
+        modelAnswer: 'X',
+        matchMode: 'exact',
+        accepted: ['x', '×', '거짓', '틀림']
+      },
+      {
+        key: 's3',
+        label: '(3) 기본키는 후보키이기도 하다.',
+        placeholder: 'O 또는 X',
+        modelAnswer: 'O',
+        matchMode: 'exact',
+        accepted: ['o', '○', '참', '맞음']
+      },
+      {
+        key: 's4',
+        label: '(4) 기본키로 외래키를 사용할 수 있다.',
+        placeholder: 'O 또는 X',
+        modelAnswer: 'O',
+        matchMode: 'exact',
+        accepted: ['o', '○', '참', '맞음']
+      },
+      {
+        key: 's5',
+        label: '(5) 외래키는 널(NULL) 값이 허용되지 않는다.',
+        placeholder: 'O 또는 X',
+        modelAnswer: 'X',
+        matchMode: 'exact',
+        accepted: ['x', '×', '거짓', '틀림']
+      }
+    ],
+    explanation: '(1) NULL은 0이나 공백이 아닙니다(X). (2) 후보키는 슈퍼키지만 슈퍼키가 모두 후보키는 아닙니다(X). (3) 기본키는 후보키 중 선택됩니다(O). (4) 외래키가 기본키 역할을 겸할 수 있습니다(O). (5) 외래키는 NULL이 허용될 수 있습니다(X).'
+  },
+  {
+    id: 14,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-12, 20, 29',
+    prompt: '관계 데이터 모델의 키에 대한 다음 설명을 읽고 빈칸 Ⓐ, Ⓑ, Ⓒ를 채우시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '( Ⓐ )는 유일성은 만족하지만 최소성은 만족시키지 못할 수 있는 속성(집합)이다.\n후보키는 유일성과 ( Ⓑ )을 모두 만족하는 속성(집합)이다.\n기본키는 후보키들 중에서 선택된 키이고, 기본키로 선택되지 못한 키를 ( Ⓒ )라고 한다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸',
         placeholder: '예: 슈퍼키',
         modelAnswer: '슈퍼키',
         matchMode: 'exact',
-        accepted: ['슈퍼키', '슈퍼 키', 'super key', 'superkey']
+        accepted: ['슈퍼키', '슈퍼 키', 'superkey', 'super key']
       },
       {
-        key: 'q2',
-        label: '(2) 후보키가 반드시 만족해야 하는 두 가지 성질을 쓰시오.',
-        placeholder: '예: 유일성, 최소성',
-        modelAnswer: '유일성, 최소성',
-        matchMode: 'keywords',
-        keywordGroups: [['유일'], ['최소']]
+        key: 'b',
+        label: 'Ⓑ 빈칸',
+        placeholder: '예: 최소성',
+        modelAnswer: '최소성',
+        matchMode: 'exact',
+        accepted: ['최소성']
+      },
+      {
+        key: 'c',
+        label: 'Ⓒ 빈칸',
+        placeholder: '예: 대체키',
+        modelAnswer: '대체키',
+        matchMode: 'exact',
+        accepted: ['대체키', '대체 키', 'alternate key']
       }
     ],
-    explanation: '유일성만 만족하고 최소성은 만족하지 못하는 키는 슈퍼키이며, 후보키는 유일성과 최소성을 모두 만족해야 합니다.'
+    explanation: '유일성만 만족하는 키는 `슈퍼키`, 후보키의 두 성질은 유일성과 `최소성`, 기본키로 선택되지 못한 후보키는 `대체키`입니다.'
   },
   {
-    id: 25,
+    id: 15,
     part: 'PART 2',
     type: 'short',
     ch: '05',
@@ -622,37 +461,43 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         accepted: ['외래키', '외래 키', 'foreign key', 'fk']
       }
     ],
-    explanation: '검색/정렬에 주로 사용하는 대표 식별 키는 기본키(PK), 릴레이션 간 관계를 표현하는 키는 외래키(FK)입니다.'
+    explanation: '검색/정렬에 주로 사용하는 대표 키는 `기본키`, 릴레이션 간 관계를 표현하는 키는 `외래키`입니다.'
   },
   {
-    id: 26,
+    id: 16,
     part: 'PART 2',
     type: 'short',
     ch: '05',
-    source: 'Ch05-15, 17',
-    prompt: '다음 설명에 해당하는 무결성 제약조건의 이름을 각각 쓰시오.',
+    source: 'Ch05-15, 17, 28',
+    prompt: '관계 데이터 모델의 무결성 제약조건에 대한 다음 설명을 읽고 빈칸 Ⓐ, Ⓑ를 채우시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '기본키를 구성하는 모든 속성은 널 값을 가질 수 없음을 의미하는 무결성 제약조건을 ( Ⓐ )이라고 한다.\n릴레이션 R1의 투플이 릴레이션 R2에 있는 투플을 참조하는 경우, 참조되는 투플이 반드시 릴레이션 R2에 존재해야 함을 의미하는 무결성 제약조건을 ( Ⓑ )이라고 한다.'
+      }
+    ],
     fields: [
       {
-        key: 'q1',
-        label: '(1) 기본키를 구성하는 모든 속성은 널(NULL) 값을 가질 수 없다.',
+        key: 'a',
+        label: 'Ⓐ 빈칸',
         placeholder: '예: 개체 무결성 제약조건',
         modelAnswer: '개체 무결성 제약조건',
         matchMode: 'exact',
-        accepted: ['개체 무결성 제약조건', '개체무결성제약조건', '개체 무결성', '개체무결성', 'entity integrity']
+        accepted: ['개체 무결성 제약조건', '개체무결성제약조건', '개체 무결성', '개체무결성']
       },
       {
-        key: 'q2',
-        label: '(2) 릴레이션 A의 기본키 값을 변경하려면 이를 참조하는 릴레이션 B의 외래키 값도 함께 고려(변경)해야 한다.',
+        key: 'b',
+        label: 'Ⓑ 빈칸',
         placeholder: '예: 참조 무결성 제약조건',
         modelAnswer: '참조 무결성 제약조건',
         matchMode: 'exact',
-        accepted: ['참조 무결성 제약조건', '참조무결성제약조건', '참조 무결성', '참조무결성', 'referential integrity']
+        accepted: ['참조 무결성 제약조건', '참조무결성제약조건', '참조 무결성', '참조무결성']
       }
     ],
-    explanation: '기본키의 NOT NULL 규칙은 개체 무결성 제약조건, 외래키와 참조되는 기본키 사이의 일관성 규칙은 참조 무결성 제약조건입니다.'
+    explanation: '기본키의 NOT NULL 조건은 `개체 무결성 제약조건`, 외래키의 참조 일관성 조건은 `참조 무결성 제약조건`입니다.'
   },
   {
-    id: 27,
+    id: 17,
     part: 'PART 2',
     type: 'short',
     ch: '05',
@@ -671,10 +516,10 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         keywordGroups: [['이메일'], ['고객아이디'], ['전화번호']]
       }
     ],
-    explanation: '{회원번호}와 {고객아이디}는 유일성과 최소성을 만족해 후보키이고, {이름, 전화번호}는 동명이인/동일번호 가능성 때문에 슈퍼키조차 아닙니다. 따라서 유일성은 만족하지만 불필요한 속성이 포함된 `{이메일, 이름}`과 `{고객아이디, 이름, 전화번호}`가 정답입니다.'
+    explanation: '{회원번호}, {고객아이디}는 후보키이고, {이름, 전화번호}는 슈퍼키가 아닙니다. 유일성은 만족하지만 최소성을 만족하지 못하는 `{이메일, 이름}`과 `{고객아이디, 이름, 전화번호}`가 정답입니다.'
   },
   {
-    id: 28,
+    id: 18,
     part: 'PART 2',
     type: 'short',
     ch: '05',
@@ -701,10 +546,211 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         accepted: ['대리키', '대리 키', '인조키', 'surrogate key']
       }
     ],
-    explanation: '업무적 의미가 있는 속성으로 구성된 키는 자연키, 시스템이 식별을 위해 별도로 생성한 키는 대리키입니다.'
+    explanation: '업무적 의미가 있는 속성 키는 `자연키`, 시스템이 인위적으로 부여한 식별 키는 `대리키`입니다.'
   },
   {
-    id: 29,
+    id: 19,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-30',
+    prompt: '다음 사원 릴레이션을 보고 각 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '사원 릴레이션',
+            headers: ['사원번호', '사원이름', '나이', '주소', '직급'],
+            rows: [
+              ['E001', '홍준화', '30', '서울시 마포구', '대리'],
+              ['E002', '김연주', '28', '서울시 영등포구', '사원'],
+              ['E003', '이명기', '32', '서울시 강남구', '과장']
+            ]
+          }
+        ]
+      }
+    ],
+    fields: [
+      {
+        key: 'deg',
+        label: '(1) 차수(degree)는 얼마인가?',
+        placeholder: '숫자 입력',
+        modelAnswer: '5',
+        matchMode: 'exact',
+        accepted: ['5', '5개']
+      },
+      {
+        key: 'card',
+        label: '(2) 카디널리티(cardinality)는 얼마인가?',
+        placeholder: '숫자 입력',
+        modelAnswer: '3',
+        matchMode: 'exact',
+        accepted: ['3', '3개']
+      },
+      {
+        key: 'pk',
+        label: '(3) 기본키로 가장 적합한 속성은 무엇인가?',
+        placeholder: '예: 사원번호',
+        modelAnswer: '사원번호',
+        matchMode: 'exact',
+        accepted: ['사원번호']
+      }
+    ],
+    explanation: '열이 5개이므로 차수는 5, 행이 3개이므로 카디널리티는 3, 동명이인이나 중복 직급 우려 없이 고유한 속성은 `사원번호`입니다.'
+  },
+  {
+    id: 20,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-31, 32',
+    prompt: '아래 환자(담당의사 FK)와 의사(의사번호 PK) 릴레이션에서 참조 무결성 제약조건 만족 여부를 검사해야 하는 연산을 각각 쓰시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '환자(환자번호(PK), 환자이름, 나이, 담당의사(FK))\n의사(의사번호(PK), 의사이름, 소속)'
+      }
+    ],
+    fields: [
+      {
+        key: 'fkSide',
+        label: '(1) 외래키 측(환자 릴레이션)에서 검사해야 하는 연산 2가지 (Insert / Delete / Update 중)',
+        placeholder: '예: Insert, Update',
+        modelAnswer: 'Insert, Update (삽입, 수정)',
+        matchMode: 'keywords',
+        keywordGroups: [['insert', '삽입'], ['update', '수정', '변경']]
+      },
+      {
+        key: 'pkSide',
+        label: '(2) 외래키에 의해 참조되는 기본키 측(의사 릴레이션)에서 검사해야 하는 연산 2가지 (Insert / Delete / Update 중)',
+        placeholder: '예: Delete, Update',
+        modelAnswer: 'Delete, Update (삭제, 수정)',
+        matchMode: 'keywords',
+        keywordGroups: [['delete', '삭제'], ['update', '수정', '변경']]
+      }
+    ],
+    explanation: '외래키 측에서는 `Insert, Update` 시, 참조되는 기본키 측에서는 `Delete, Update` 시 참조 무결성 검사가 필요합니다.'
+  },
+  {
+    id: 21,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-33',
+    prompt: 'A, B, C 속성으로 구성된 한 릴레이션에서 A 속성의 도메인은 2개 값, B 속성의 도메인은 3개 값, C 속성의 도메인은 4개 값을 갖는다면 이 릴레이션에 삽입될 수 있는 투플의 최대 개수는 얼마인가?',
+    fields: [
+      {
+        key: 'ans',
+        label: '투플의 최대 개수',
+        placeholder: '예: 24',
+        modelAnswer: '24개',
+        matchMode: 'exact',
+        accepted: ['24', '24개']
+      }
+    ],
+    explanation: '중복 투플이 허용되지 않으므로 2 × 3 × 4 = 24개가 최대 개수입니다.'
+  },
+  {
+    id: 22,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-34',
+    prompt: '대학에서 학생은 교수에게 진로 지도를 받고, 학생들 간에도 멘토링을 실시할 때, 아래 스키마와 조건에서 외래키로 선언할 수 있는 속성을 모두 나열하시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '학생(학번, 이름, 학과)\n교수(교수ID, 이름, 학과)\n지도(지도교수ID, 참여학생, 내용)\n멘토링(멘토, 멘티, 내용)'
+      }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '외래키로 선언할 수 있는 속성 4가지 모두 입력',
+        placeholder: '예: 지도교수ID, 참여학생, 멘토, 멘티',
+        modelAnswer: '지도교수ID, 참여학생, 멘토, 멘티',
+        matchMode: 'keywords',
+        keywordGroups: [['지도교수'], ['참여학생'], ['멘토'], ['멘티']]
+      }
+    ],
+    explanation: '`지도`의 `지도교수ID`(→ 교수.교수ID), `참여학생`(→ 학생.학번)과 `멘토링`의 `멘토`(→ 학생.학번), `멘티`(→ 학생.학번) 총 4개 속성이 외래키가 됩니다.'
+  },
+  {
+    id: 23,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-37',
+    prompt: '다음 공연 예매 데이터베이스 스키마를 보고 각 물음에 답하시오. (공연 PK: 공연번호, 좌석 PK: (공연번호, 좌석번호), 예매는 좌석만 참조)',
+    stimulus: [
+      {
+        type: 'box',
+        text: '공연(공연번호(PK), 공연명, 공연일시)\n좌석(공연번호(PK), 좌석번호(PK), 등급)\n예매(예매번호(PK), 공연번호, 좌석번호, 예매자명, 예매일자)'
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 좌석 릴레이션에서 외래키로 선언할 수 있는 속성은 무엇인가?',
+        placeholder: '예: 공연번호',
+        modelAnswer: '공연번호',
+        matchMode: 'exact',
+        accepted: ['공연번호']
+      },
+      {
+        key: 'q2',
+        label: '(2) 예매 릴레이션에서 외래키로 선언할 수 있는 속성(집합)을 쓰시오.',
+        placeholder: '예: (공연번호, 좌석번호)',
+        modelAnswer: '(공연번호, 좌석번호)',
+        matchMode: 'keywords',
+        keywordGroups: [['공연번호'], ['좌석번호']]
+      },
+      {
+        key: 'q3',
+        label: '(3) 예매에 존재하지 않는 (공연번호, 좌석번호) 조합을 삽입하면 어떤 무결성 제약조건을 위반하는지 쓰시오.',
+        placeholder: '예: 참조 무결성 제약조건',
+        modelAnswer: '참조 무결성 제약조건',
+        matchMode: 'exact',
+        accepted: ['참조 무결성 제약조건', '참조무결성제약조건', '참조 무결성', '참조무결성']
+      }
+    ],
+    explanation: '좌석의 `공연번호`는 공연을 참조하고, 예매는 좌석의 복합 기본키 `(공연번호, 좌석번호)` 전체를 외래키로 참조합니다. 존재하지 않는 조합을 삽입하면 `참조 무결성 제약조건` 위반입니다.'
+  },
+
+  // --- Ch.07 SQL (20문항, Q24 ~ Q43) ---
+  {
+    id: 24,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-01, 29',
+    prompt: '다음 SQL 명령어들을 DDL과 DML로 분류해 알파벳 기호(또는 명령어)를 모두 쓰시오.',
+    stimulus: [
+      { type: 'box', text: 'Ⓐ CREATE   Ⓑ SELECT   Ⓒ DROP   Ⓓ ALTER\nⒺ DELETE   Ⓕ INSERT   Ⓖ UPDATE' }
+    ],
+    fields: [
+      {
+        key: 'ddl',
+        label: '(1) DDL에 해당하는 SQL 명령어 (기호 또는 영문명)',
+        placeholder: '예: A, C, D (또는 CREATE, DROP, ALTER)',
+        modelAnswer: 'A, C, D (CREATE, DROP, ALTER)',
+        matchMode: 'exact',
+        accepted: ['a c d', 'acd', 'create drop alter', 'create alter drop', 'a d c']
+      },
+      {
+        key: 'dml',
+        label: '(2) DML에 해당하는 SQL 명령어 (기호 또는 영문명)',
+        placeholder: '예: B, E, F, G (또는 SELECT, DELETE, INSERT, UPDATE)',
+        modelAnswer: 'B, E, F, G (SELECT, DELETE, INSERT, UPDATE)',
+        matchMode: 'exact',
+        accepted: ['b e f g', 'befg', 'select delete insert update', 'select insert update delete', 'b f g e']
+      }
+    ],
+    explanation: 'DDL은 테이블 구조를 다루는 `CREATE(A), DROP(C), ALTER(D)`이고, DML은 데이터를 다루는 `SELECT(B), DELETE(E), INSERT(F), UPDATE(G)`입니다.'
+  },
+  {
+    id: 25,
     part: 'PART 2',
     type: 'short',
     ch: '07',
@@ -731,19 +777,22 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         accepted: ['cascade constraints']
       }
     ],
-    explanation: '테이블 구조 변경은 `ALTER` (`ALTER TABLE`), 오라클에서 참조 제약조건과 함께 테이블을 삭제할 때는 `CASCADE CONSTRAINTS`를 사용합니다.'
+    explanation: '구조 변경 명령어는 `ALTER`, 오라클에서 참조 제약조건과 함께 테이블을 삭제할 때 붙이는 옵션은 `CASCADE CONSTRAINTS`입니다.'
   },
   {
-    id: 30,
+    id: 26,
     part: 'PART 2',
     type: 'short',
     ch: '07',
-    source: 'Ch07-04, 05',
-    prompt: 'SQL 문으로 테이블을 생성할 때 다음 목적에 사용하는 키워드를 각각 쓰시오.',
+    source: 'Ch07-04, 05, 16',
+    prompt: '테이블 생성(CREATE TABLE) 시 제약조건과 관련된 다음 세 물음에 답하시오.',
+    stimulus: [
+      { type: 'sql', code: 'FOREIGN KEY (속성_리스트) REFERENCES 테이블_이름(속성_리스트)\n[ON DELETE 옵션] [ON UPDATE 옵션]' }
+    ],
     fields: [
       {
         key: 'q1',
-        label: '(1) 특정 속성에 대해 가능한 데이터 값의 범위를 지정하거나 제약 조건을 지정하여 데이터 무결성을 유지하기 위한 키워드',
+        label: '(1) 특정 속성에 대해 가능한 데이터 값의 범위를 지정해 무결성을 유지하는 키워드',
         placeholder: '예: CHECK',
         modelAnswer: 'CHECK',
         matchMode: 'exact',
@@ -751,22 +800,30 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       },
       {
         key: 'q2',
-        label: '(2) 외래키를 지정하기 위해 사용하는 키워드',
+        label: '(2) 외래키를 지정하여 참조 무결성 제약조건을 설정할 때 사용하는 키워드',
         placeholder: '예: FOREIGN KEY',
         modelAnswer: 'FOREIGN KEY',
         matchMode: 'exact',
         accepted: ['foreign key', 'foreignkey']
+      },
+      {
+        key: 'q3',
+        label: '(3) CASCADE, SET NULL, NO ACTION, CHECK 중 위 외래키의 [ON DELETE / ON UPDATE 옵션]으로 선택할 수 없는 것은?',
+        placeholder: '예: CHECK',
+        modelAnswer: 'CHECK',
+        matchMode: 'exact',
+        accepted: ['check']
       }
     ],
-    explanation: '값의 범위/제약조건 지정은 `CHECK`, 외래키 지정은 `FOREIGN KEY` 키워드를 사용합니다.'
+    explanation: '값의 범위 지정은 `CHECK`, 외래키 지정은 `FOREIGN KEY`, 그리고 `ON DELETE/ON UPDATE` 옵션에는 `CASCADE, SET NULL, SET DEFAULT, NO ACTION`만 가능하며 `CHECK`는 사용할 수 없습니다.'
   },
   {
-    id: 31,
+    id: 27,
     part: 'PART 2',
     type: 'short',
     ch: '07',
     source: 'Ch07-06, 08',
-    prompt: '다음 두 물음에 답하시오.',
+    prompt: 'SQL 집계함수와 절에 관한 다음 두 물음에 답하시오.',
     fields: [
       {
         key: 'q1',
@@ -785,20 +842,17 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         accepted: ['group by', 'group by 절', 'groupby', 'groupby절']
       }
     ],
-    explanation: '⚠️ 주의! 교재 필기에 MAX가 체크되어 있었지만 정답은 `COUNT`입니다(`SUM`, `AVG`는 숫자만, `COUNT`는 모든 타입 가능). `HAVING`은 반드시 `GROUP BY` 절과 함께 사용합니다.'
+    explanation: '⚠️ 주의! 모든 데이터 타입에 사용 가능한 집계함수는 `COUNT`입니다(`MAX` 아님). `HAVING`은 반드시 `GROUP BY` 절과 함께 씁니다.'
   },
   {
-    id: 32,
+    id: 28,
     part: 'PART 2',
     type: 'short',
     ch: '07',
     source: 'Ch07-07, 09',
     prompt: '다음 두 물음에 답하시오.',
     stimulus: [
-      {
-        type: 'sql',
-        code: `-- (1)\nSELECT 고객명 FROM 고객 WHERE 고객아이디 LIKE '_T%';\n\n-- (2)\nSELECT 고객이름 FROM 고객 WHERE (                 );`
-      }
+      { type: 'sql', code: "-- (1)\nSELECT 고객명 FROM 고객 WHERE 고객아이디 LIKE '_T%';\n\n-- (2)\nSELECT 고객이름 FROM 고객 WHERE (                 );" }
     ],
     fields: [
       {
@@ -818,15 +872,52 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         accepted: ['주소 is not null', '주소isnotnull']
       }
     ],
-    explanation: "`_`는 임의의 한 글자, `%`는 0글자 이상을 의미하므로 `'_T%'`는 두 번째 문자가 T인 문자열입니다. NULL이 아닌 조건은 `!= NULL`이 아니라 `주소 IS NOT NULL`로 검사합니다."
+    explanation: "`'_T%'`는 첫 글자 임의(`_`), 두 번째 글자 `T`를 뜻합니다. NULL 여부는 반드시 `IS NULL` / `IS NOT NULL`로 검사합니다."
   },
   {
-    id: 33,
+    id: 29,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-10, 23, 24',
+    prompt: 'WHERE 절이 생략된 DELETE와 UPDATE 문에 대한 다음 문장의 빈칸 Ⓐ, Ⓑ를 채우시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: 'DELETE FROM 대출;\nUPDATE 급여 SET 기본급 = 기본급 * 1.05;'
+      },
+      {
+        type: 'box',
+        text: '• `DELETE FROM 대출;`을 실행하면 대출 테이블 구조는 남아 있고 저장된 모든 ( Ⓐ )만 삭제된다 (DROP TABLE과 다름).\n• `UPDATE 급여 SET 기본급 = 기본급 * 1.05;`를 실행하면 급여 테이블의 ( Ⓑ )에 대해 기본급이 수정된다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸 (삭제되는 대상)',
+        placeholder: '예: 투플',
+        modelAnswer: '투플 (저장된 모든 투플)',
+        matchMode: 'exact',
+        accepted: ['투플', '튜플', '모든 투플', '모든 튜플', '행', '레코드', '데이터']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (수정되는 범위)',
+        placeholder: '예: 모든 투플',
+        modelAnswer: '모든 투플 (전체 투플)',
+        matchMode: 'exact',
+        accepted: ['모든 투플', '모든 튜플', '전체 투플', '전체 튜플', '모든 행', '전체 행', '전체 직원', '모든 직원']
+      }
+    ],
+    explanation: '`WHERE` 절 없는 `DELETE`는 테이블 구조는 남기고 모든 투플만 삭제하며, `WHERE` 절 없는 `UPDATE`는 모든 투플의 속성 값을 일괄 수정합니다.'
+  },
+  {
+    id: 30,
     part: 'PART 2',
     type: 'short',
     ch: '07',
     source: 'Ch07-11, 12',
-    prompt: '다음 두 물음에 답하시오.',
+    prompt: '데이터 삽입(INSERT)과 수정(UPDATE)에 관한 다음 물음에 답하시오.',
     stimulus: [
       { type: 'sql', code: "-- (2) 빈칸 채우기\nUPDATE 학생 ( Ⓐ ) 점수 = 점수 + 5 ( Ⓑ ) 성명 = '홍길동';" }
     ],
@@ -856,10 +947,10 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
         accepted: ['where']
       }
     ],
-    explanation: '일부 속성(`제조일자` 제외)만 지정해 삽입할 때는 `INSERT INTO 테이블(속성리스트) VALUES (값리스트);` 형식을 사용합니다. `UPDATE` 문은 `UPDATE 테이블 SET 변경내용 WHERE 조건;` 순서입니다.'
+    explanation: '특정 속성만 삽입할 때는 `INSERT INTO 제품(제품코드, 제품명, 가격) VALUES (...);`, 수정은 `UPDATE 학생 SET ... WHERE ...;` 순서입니다.'
   },
   {
-    id: 34,
+    id: 31,
     part: 'PART 2',
     type: 'short',
     ch: '07',
@@ -897,10 +988,10 @@ WHERE 학생.중간성적 >= 50;`
         accepted: ['on']
       }
     ],
-    explanation: 'WHERE 절의 동등 조인을 표준 조인 문법으로 바꿀 때는 `FROM 테이블1 INNER JOIN 테이블2 ON 조인조건`을 사용합니다.'
+    explanation: '표준 내부 조인은 `FROM 테이블1 INNER JOIN 테이블2 ON 조인조건`으로 작성합니다.'
   },
   {
-    id: 35,
+    id: 32,
     part: 'PART 2',
     type: 'short',
     ch: '07',
@@ -922,10 +1013,7 @@ WHERE 학생.중간성적 >= 50;`
           }
         ]
       },
-      {
-        type: 'sql',
-        code: "SELECT 성명 FROM 사원\nWHERE 소속부서 = (SELECT 소속부서 FROM 사원 WHERE 성명 = '오형우');"
-      }
+      { type: 'sql', code: "SELECT 성명 FROM 사원\nWHERE 소속부서 = (SELECT 소속부서 FROM 사원 WHERE 성명 = '오형우');" }
     ],
     fields: [
       {
@@ -937,10 +1025,10 @@ WHERE 학생.중간성적 >= 50;`
         keywordGroups: [['김미라'], ['오형우']]
       }
     ],
-    explanation: "오형우의 소속부서는 `'총무과'`이므로 총무과에 속한 사원인 `김미라`, `오형우`가 모두 출력됩니다."
+    explanation: "오형우의 소속부서가 `'총무과'`이므로 총무과 소속 사원인 `김미라, 오형우`가 모두 출력됩니다."
   },
   {
-    id: 36,
+    id: 33,
     part: 'PART 2',
     type: 'short',
     ch: '07',
@@ -982,10 +1070,10 @@ WHERE 학생.중간성적 >= 50;`
         accepted: ['3', '3명', '3개']
       }
     ],
-    explanation: '`COUNT(*)`는 NULL을 포함한 전체 행 수(4)를 세고, `COUNT(나이)`는 NULL을 제외한 행 수(3)만 셉니다.'
+    explanation: '`COUNT(*)`는 NULL 포함 4명, `COUNT(나이)`는 NULL 제외 3명입니다.'
   },
   {
-    id: 37,
+    id: 34,
     part: 'PART 2',
     type: 'short',
     ch: '07',
@@ -1015,10 +1103,7 @@ WHERE 학생.중간성적 >= 50;`
           }
         ]
       },
-      {
-        type: 'sql',
-        code: 'SELECT 객실.객실번호, 객실.객실유형, 예약.예약번호\nFROM 객실 LEFT OUTER JOIN 예약 ON 객실.객실번호 = 예약.객실번호;'
-      }
+      { type: 'sql', code: 'SELECT 객실.객실번호, 객실.객실유형, 예약.예약번호\nFROM 객실 LEFT OUTER JOIN 예약 ON 객실.객실번호 = 예약.객실번호;' }
     ],
     fields: [
       {
@@ -1030,10 +1115,10 @@ WHERE 학생.중간성적 >= 50;`
         accepted: ['4', '4개']
       }
     ],
-    explanation: '`LEFT OUTER JOIN`이므로 왼쪽 테이블 `객실`의 모든 행이 유지됩니다. `R101-B001`, `R101-B002`, `R102-B003`, 그리고 예약이 없는 `R103-NULL`까지 총 4개의 투플이 반환됩니다.'
+    explanation: '`LEFT OUTER JOIN`이므로 예약이 없는 `R103`도 포함되어 총 4개(`R101-B001`, `R101-B002`, `R102-B003`, `R103-NULL`)입니다.'
   },
   {
-    id: 38,
+    id: 35,
     part: 'PART 2',
     type: 'short',
     ch: '07',
@@ -1069,10 +1154,10 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
         accepted: ['all']
       }
     ],
-    explanation: '가입 내역 행이 존재하지 않는 학생은 `NOT EXISTS`, 부속 질의 결과 집합의 모든 값보다 큰 조건은 `> ALL` 연산자를 사용합니다.'
+    explanation: '존재하지 않는 행을 찾을 때는 `NOT EXISTS`, 모든 값보다 클 때는 `> ALL`을 사용합니다.'
   },
   {
-    id: 39,
+    id: 36,
     part: 'PART 2',
     type: 'short',
     ch: '07',
@@ -1094,10 +1179,7 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
           }
         ]
       },
-      {
-        type: 'sql',
-        code: '-- (1)\nSELECT 직원이름 FROM 직원 ORDER BY 부서명 DESC, 근무연수 ASC;'
-      }
+      { type: 'sql', code: '-- (1)\nSELECT 직원이름 FROM 직원 ORDER BY 부서명 DESC, 근무연수 ASC;' }
     ],
     fields: [
       {
@@ -1117,10 +1199,308 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
         accepted: ['from', 'from 절', 'from절']
       }
     ],
-    explanation: '(1) `부서명 DESC` 내림차순이면 `인사팀`(ㅇ) > `기획팀`(ㄱ) > `개발팀`(ㄱ) 순이므로 `김도윤`이 가장 먼저 출력됩니다. (2) SQL 논리적 처리 순서는 `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`입니다.'
+    explanation: '`부서명 DESC`이므로 `인사팀`(ㅇ)인 `김도윤`이 첫 번째로 출력되며, SELECT 문의 논리적 실행 순서는 `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`입니다.'
+  },
+  {
+    id: 37,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-28',
+    prompt: '다음 SQL 문을 모두 실행한 뒤, 마지막 DELETE 문을 성공적으로 실행했을 때 부서 테이블과 사원 테이블의 카디널리티를 각각 쓰시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: `CREATE TABLE 부서 (
+  부서코드 CHAR(3) NOT NULL,
+  부서명 VARCHAR(10),
+  PRIMARY KEY(부서코드)
+);
+CREATE TABLE 사원 (
+  사원번호 INT NOT NULL,
+  소속부서 CHAR(3),
+  PRIMARY KEY(사원번호),
+  FOREIGN KEY(소속부서) REFERENCES 부서(부서코드) ON DELETE CASCADE
+);
+INSERT INTO 부서 VALUES ('P1', '개발부');
+INSERT INTO 부서 VALUES ('P2', '홍보부');
+INSERT INTO 사원 VALUES (100, 'P1');
+INSERT INTO 사원 VALUES (200, 'P2');
+INSERT INTO 사원 VALUES (300, 'P2');
+
+DELETE FROM 부서 WHERE 부서코드 = 'P2';`
+      }
+    ],
+    fields: [
+      {
+        key: 'dept',
+        label: '(1) DELETE 실행 후 부서 테이블의 카디널리티',
+        placeholder: '숫자 입력',
+        modelAnswer: '1',
+        matchMode: 'exact',
+        accepted: ['1', '1개']
+      },
+      {
+        key: 'emp',
+        label: '(2) DELETE 실행 후 사원 테이블의 카디널리티',
+        placeholder: '숫자 입력',
+        modelAnswer: '1',
+        matchMode: 'exact',
+        accepted: ['1', '1개']
+      }
+    ],
+    explanation: '`ON DELETE CASCADE` 때문에 `P2` 삭제 시 사원 `200`, `300`도 연쇄 삭제되어 부서 1개(`P1`), 사원 1개(`100`)가 남습니다.'
+  },
+  {
+    id: 38,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-30',
+    prompt: '다음의 관계 대수를 SQL 문으로 작성하시오.',
+    stimulus: [
+      { type: 'algebra', text: "π<sub>도서명, 가격</sub>(σ<sub>출판사='한빛' ∧ 재고량≥50</sub>(도서))" }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: 'SQL 문 작성',
+        placeholder: "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;",
+        modelAnswer: "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;",
+        matchMode: 'keywords',
+        keywordGroups: [['select'], ['도서명'], ['가격'], ['from 도서'], ['where'], ["출판사 = '한빛'", "출판사='한빛'"], ['and'], ['재고량 >= 50', '재고량>=50']]
+      }
+    ],
+    explanation: "⚠️ 주의! `출판사 = '한빛'` 뒤에 쉼표(`,`)를 쓰지 말고 바로 `AND 재고량 >= 50;`으로 연결해야 합니다."
+  },
+  {
+    id: 39,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-31',
+    prompt: '제품 테이블에 제조업체가 대한식품인 제품 50개, 민국푸드인 제품 30개, 한빛제과인 제품 50개가 저장되어 있을 때, 각 SQL 문의 실행 결과 투플 수를 쓰시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: "(1) SELECT 제조업체 FROM 제품;\n(2) SELECT DISTINCT 제조업체 FROM 제품;\n(3) SELECT 제품명 FROM 제품 WHERE 제조업체 = '대한식품';"
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 투플 수',
+        placeholder: '숫자 입력',
+        modelAnswer: '130',
+        matchMode: 'exact',
+        accepted: ['130', '130개']
+      },
+      {
+        key: 'q2',
+        label: '(2) 투플 수',
+        placeholder: '숫자 입력',
+        modelAnswer: '3',
+        matchMode: 'exact',
+        accepted: ['3', '3개']
+      },
+      {
+        key: 'q3',
+        label: '(3) 투플 수',
+        placeholder: '숫자 입력',
+        modelAnswer: '50',
+        matchMode: 'exact',
+        accepted: ['50', '50개']
+      }
+    ],
+    explanation: '(1) 중복 허용 전체 130개, (2) `DISTINCT` 중복 제거 3개, (3) 대한식품 조건 50개입니다.'
   },
   {
     id: 40,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-32(1),(3)',
+    prompt: '다음 학생 테이블을 보고 두 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '학생 테이블',
+            headers: ['학번', '이름', '학점', '학과'],
+            rows: [
+              ['101', '이진아', '3.5', '컴퓨터공학과'],
+              ['102', '양기섭', '4.1', '컴퓨터공학과'],
+              ['103', '박수정', '3.7', '호텔관광경영학과'],
+              ['104', '홍민호', '2.8', '호텔관광경영학과'],
+              ['105', '오연주', '3.2', '호텔관광경영학과'],
+              ['106', '김우리', '2.5', '건축학과'],
+              ['107', '조유근', '4.3', '건축학과']
+            ]
+          }
+        ]
+      },
+      { type: 'sql', code: '-- (2)\nSELECT 이름 FROM 학생 ORDER BY 학과 DESC, 학점 ASC;' }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 학생 테이블에 최대 20글자 가변 길이 문자열 타입의 연락처 속성을 추가하는 SQL 문을 작성하시오.',
+        placeholder: 'ALTER TABLE 학생 ADD 연락처 VARCHAR(20);',
+        modelAnswer: 'ALTER TABLE 학생 ADD 연락처 VARCHAR(20);',
+        matchMode: 'keywords',
+        keywordGroups: [['alter table 학생'], ['add'], ['연락처'], ['varchar(20)', 'varchar (20)']]
+      },
+      {
+        key: 'q2',
+        label: '(2) 위 SELECT 문을 실행했을 때 가장 먼저 출력되는 학생의 이름은?',
+        placeholder: '예: 홍민호',
+        modelAnswer: '홍민호',
+        matchMode: 'exact',
+        accepted: ['홍민호']
+      }
+    ],
+    explanation: '(1) 가변 길이 문자열은 `VARCHAR(20)`으로 추가합니다. (2) `학과 DESC`에서 `호텔관광경영학과`(ㅎ)가 최상단이고, 그중 `학점 ASC` 최저점(2.8)은 `홍민호`입니다.'
+  },
+  {
+    id: 41,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-32(4),(5)',
+    prompt: '위 40번의 학생 테이블을 기준으로 다음 두 SQL 문 작성/빈칸 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: '-- (1) 김우리 학생과 같은 학과에 속한 학생들의 평균 학점 검색\nSELECT AVG(학점) AS 평균학점\nFROM 학생\nWHERE 학과 = (                                        );'
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 위 부속 질의문 빈칸에 들어갈 SQL 문',
+        placeholder: "SELECT 학과 FROM 학생 WHERE 이름 = '김우리'",
+        modelAnswer: "SELECT 학과 FROM 학생 WHERE 이름 = '김우리'",
+        matchMode: 'keywords',
+        keywordGroups: [['select 학과'], ['from 학생'], ['where'], ["이름 = '김우리'", "이름='김우리'"]]
+      },
+      {
+        key: 'q2',
+        label: "(2) 학번이 105인 학생의 학점을 4.5로, 학과를 '전자과'로 변경하는 SQL 문을 작성하시오.",
+        placeholder: "UPDATE 학생 SET 학점 = 4.5, 학과 = '전자과' WHERE 학번 = 105;",
+        modelAnswer: "UPDATE 학생 SET 학점 = 4.5, 학과 = '전자과' WHERE 학번 = 105;",
+        matchMode: 'keywords',
+        keywordGroups: [['update 학생'], ['set'], ['학점 = 4.5', '학점=4.5'], ["학과 = '전자과'", "학과='전자과'"], ['where'], ['학번 = 105', '학번=105']]
+      }
+    ],
+    explanation: "(1) 부속 질의로 `'김우리'`의 학과를 조회합니다. (2) `UPDATE` 문에서 여러 속성을 변경할 때는 `SET 속성1 = 값1, 속성2 = 값2`처럼 쉼표로 구분합니다."
+  },
+  {
+    id: 42,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-34(4)',
+    prompt: "학생(학번, 이름, 학년)과 수강(학번, 과목번호, 중간성적, 기말성적, 학점) 테이블에서 과목번호가 'A003'인 과목을 수강하지 않는 학생을 IN 계열 연산자로 검색하려 한다. 빈칸에 알맞은 연산자를 쓰시오.",
+    stimulus: [
+      { type: 'sql', code: "SELECT 이름, 학년 FROM 학생\nWHERE 학번 (          ) (SELECT 학번 FROM 수강 WHERE 과목번호 = 'A003');" }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '빈칸 연산자',
+        placeholder: '예: NOT IN',
+        modelAnswer: 'NOT IN',
+        matchMode: 'exact',
+        accepted: ['not in', 'notin']
+      }
+    ],
+    explanation: "`A003`을 수강한 학번 목록에 포함되지 않는 학생을 찾아야 하므로 `NOT IN`을 사용해야 합니다."
+  },
+  {
+    id: 43,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-35(6)',
+    prompt: '도서관 대출 관리 시스템의 연체(연체번호, 대출번호, 연체일수, 연체료) 테이블에서 연체일수가 10일 이상인 연체 건에 대해 연체료를 1,000원씩 추가하는 SQL 문을 작성하시오.',
+    fields: [
+      {
+        key: 'ans',
+        label: 'SQL 문 작성',
+        placeholder: 'UPDATE 연체 SET 연체료 = 연체료 + 1000 WHERE 연체일수 >= 10;',
+        modelAnswer: 'UPDATE 연체 SET 연체료 = 연체료 + 1000 WHERE 연체일수 >= 10;',
+        matchMode: 'keywords',
+        keywordGroups: [['update 연체'], ['set'], ['연체료 = 연체료 + 1000', '연체료=연체료+1000'], ['where'], ['연체일수 >= 10', '연체일수>=10']]
+      }
+    ],
+    explanation: '기존 값에 1,000을 더해야 하므로 `SET 연체료 = 연체료 + 1000`으로 작성하고 `WHERE 연체일수 >= 10` 조건을 붙입니다.'
+  },
+
+  // --- Ch.09 데이터베이스 설계 (7문항, Q44 ~ Q50) ---
+  {
+    id: 44,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-01',
+    prompt: '다음은 데이터베이스를 설계하기 위한 5단계이다. 순서대로 기호(또는 단계명)를 나열하시오.',
+    stimulus: [
+      { type: 'box', text: 'Ⓐ 구현   Ⓑ 논리적 설계   Ⓒ 개념적 설계   Ⓓ 요구 사항 분석   Ⓔ 물리적 설계' }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '설계 순서 (예: D-C-B-E-A)',
+        placeholder: '예: D-C-B-E-A',
+        modelAnswer: 'D-C-B-E-A (요구 사항 분석 → 개념적 설계 → 논리적 설계 → 물리적 설계 → 구현)',
+        matchMode: 'exact',
+        accepted: [
+          'd-c-b-e-a',
+          'd c b e a',
+          'dcbea',
+          '요구 사항 분석 개념적 설계 논리적 설계 물리적 설계 구현',
+          '요구사항분석 개념적설계 논리적설계 물리적설계 구현'
+        ]
+      }
+    ],
+    explanation: '데이터베이스 설계 5단계: `요구 사항 분석(D) → 개념적 설계(C) → 논리적 설계(B) → 물리적 설계(E) → 구현(A)`.'
+  },
+  {
+    id: 45,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-02',
+    prompt: '데이터베이스 설계 시 고려 사항에 대한 다음 두 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '보기: 데이터 무결성, 데이터 일관성, 데이터 보안성, 데이터 종속성'
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 위 보기 중 데이터베이스 설계 시 고려할 사항(유지 목표)으로 적합하지 않은 것은?',
+        placeholder: '예: 데이터 종속성',
+        modelAnswer: '데이터 종속성',
+        matchMode: 'exact',
+        accepted: ['데이터 종속성', '데이터종속성', '종속성']
+      },
+      {
+        key: 'q2',
+        label: '(2) (1)번과 반대로, 데이터베이스가 응용 프로그램에 영향을 받지 않도록 유지해야 하는 성질은 무엇인가?',
+        placeholder: '예: 데이터 독립성',
+        modelAnswer: '데이터 독립성',
+        matchMode: 'exact',
+        accepted: ['데이터 독립성', '데이터독립성', '독립성']
+      }
+    ],
+    explanation: '데이터베이스 설계에서는 무결성·일관성·보안성·회복성·효율성과 함께 `데이터 독립성`(종속성 X)을 유지하도록 설계해야 합니다.'
+  },
+  {
+    id: 46,
     part: 'PART 2',
     type: 'short',
     ch: '09',
@@ -1136,19 +1516,19 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
         accepted: ['물리적 설계', '물리적설계', '물리 설계', '물리적 설계 단계']
       }
     ],
-    explanation: '저장 레코드 형식, 인덱스 구조, 접근 경로 등을 결정하는 단계는 물리적 설계입니다.'
+    explanation: '저장 레코드 형식, 인덱스 구조, 접근 경로 등을 결정하는 단계는 `물리적 설계`입니다.'
   },
   {
-    id: 41,
+    id: 47,
     part: 'PART 2',
     type: 'short',
     ch: '09',
-    source: 'Ch09-04, 05',
-    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ에 알맞은 설계 단계를 쓰시오.',
+    source: 'Ch09-04, 05, 06',
+    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ에 알맞은 데이터베이스 설계 단계를 쓰시오.',
     stimulus: [
       {
         type: 'box',
-        text: '사용자의 요구 사항을 DBMS에 독립적인 개념적 스키마(E-R 다이어그램)로 표현하는 단계는 ( Ⓐ )이고, 이를 바탕으로 특정 목표 DBMS에 적합한 스키마를 생성하는 단계는 ( Ⓑ )이다.'
+        text: '사용자의 요구 사항을 DBMS에 독립적인 개념적 스키마(E-R 다이어그램)로 표현하는 단계는 ( Ⓐ )이고,\n이를 바탕으로 특정 목표 DBMS가 처리할 수 있는 스키마를 생성하는 단계는 ( Ⓑ )이다.'
       }
     ],
     fields: [
@@ -1169,10 +1549,10 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
         accepted: ['논리적 설계', '논리적설계', '논리 설계', '논리적 설계 단계']
       }
     ],
-    explanation: '개념적 설계는 DBMS에 독립적인 개념적 스키마(E-R 다이어그램)를 만들고, 논리적 설계는 특정 목표 DBMS에 적합한 논리적 스키마(릴레이션 스키마 등)를 생성합니다.'
+    explanation: 'DBMS 독립적인 E-R 모델링 단계는 `개념적 설계`, 목표 DBMS에 맞는 스키마(릴레이션)를 만드는 단계는 `논리적 설계`입니다.'
   },
   {
-    id: 42,
+    id: 48,
     part: 'PART 2',
     type: 'short',
     ch: '09',
@@ -1204,10 +1584,10 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
         keywordGroups: [['a'], ['b'], ['c'], ['r2']]
       }
     ],
-    explanation: '개체 A, B, C는 각각 독립적인 릴레이션으로 변환되고, 다대다(n:m) 관계인 R2만 별도의 릴레이션으로 표현됩니다. 일대다(1:n) 관계인 R1은 N측인 B 릴레이션에 외래키로 통합됩니다.'
+    explanation: '개체 `A, B, C`와 다대다(n:m) 관계인 `R2`만 독립적인 릴레이션으로 표현합니다(`1:n` 관계 R1은 B에 외래키로 통합).'
   },
   {
-    id: 43,
+    id: 49,
     part: 'PART 2',
     type: 'short',
     ch: '09',
@@ -1233,21 +1613,21 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
         keywordGroups: [['학번'], ['이름'], ['지도교수'], ['지도내용'], ['멘토'], ['멘토링내용']]
       }
     ],
-    explanation: '교수:학생 = 1:N, 멘토:멘티 = 1:N이므로 두 관계 모두 N측인 학생 릴레이션에 외래키(`지도교수ID`, `멘토학번`)와 각 관계의 속성(`지도내용`, `멘토링내용`)이 포함됩니다.'
+    explanation: '두 1:N 관계 모두에서 N측이 학생이므로 학생 릴레이션에 `학번, 이름, 지도교수ID, 지도내용, 멘토학번, 멘토링내용`이 들어갑니다.'
   },
   {
-    id: 44,
+    id: 50,
     part: 'PART 2',
     type: 'short',
     ch: '09',
-    source: 'Ch09-10',
-    prompt: "직원(사번, 이름, 부서번호)의 부서번호가 부서(번호, 부서명)의 번호를 참조하는 외래키이며 아래와 같은 데이터가 주어졌을 때, 부서와 직원 간의 '관리' 관계는 어느 쪽에서 어느 쪽으로 몇 대 몇 관계인가?",
+    source: 'Ch09-10, 11, 12, 13',
+    prompt: 'E-R 모델링 요구 사항 분석에 관한 다음 네 물음에 답하시오.',
     stimulus: [
       {
         type: 'tables',
         tables: [
           {
-            title: '직원 릴레이션',
+            title: '직원 릴레이션 (부서번호 FK)',
             headers: ['사번', '이름', '부서번호'],
             rows: [
               ['111', '박영수', '2'],
@@ -1267,63 +1647,51 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
             ]
           }
         ]
-      }
-    ],
-    fields: [
-      {
-        key: 'ans',
-        label: '방향과 카디널리티 서술',
-        placeholder: '예: 부서에서 직원 쪽으로 1:N 관계',
-        modelAnswer: '부서에서 직원 쪽으로 1:N 관계',
-        matchMode: 'keywords',
-        keywordGroups: [['부서'], ['직원'], ['1:n', '1 : n', '일대다', '1:다']]
-      }
-    ],
-    explanation: '개발실(2번 부서)에 여러 직원(박영수, 이민수, 최종호)이 소속되어 있고 직원 릴레이션이 부서번호를 외래키로 가지므로 `부서에서 직원 쪽으로 1:N 관계`입니다.'
-  },
-  {
-    id: 45,
-    part: 'PART 2',
-    type: 'short',
-    ch: '09',
-    source: 'Ch09-11, 12, 13',
-    prompt: '다음 세 요구 사항에서 각각 해당하는 것을 쓰시오.',
-    stimulus: [
+      },
       {
         type: 'list',
         items: [
-          '(1) "도서관에서는 회원과 도서를 관리한다. 회원은 회원번호, 이름, 연락처를, 도서는 도서번호, 도서명, 출판사를 가진다. 대출이 발생하면 대출일자와 반납예정일을 저장한다." → 개체(Entity) 2가지',
-          '(2) "학생은 여러 과목을 수강할 수 있고, 하나의 과목은 여러 학생이 수강할 수 있다. 학생이 과목을 수강하면 수강학기와 성적을 저장한다." → 관계의 속성 2가지',
-          '(3) "직원은 반드시 하나의 부서에 소속되어야 한다. 하나의 부서에는 여러 직원이 소속될 수 있지만, 신설 부서에는 아직 소속 직원이 없을 수도 있다." → 매핑 카디널리티와 각 개체의 참여 특성(필수/선택)'
+          '(1) 위 직원·부서 테이블에서 부서와 직원 간의 관리 관계는 어느 쪽에서 어느 쪽으로 몇 대 몇 관계인가?',
+          '(2) "도서관에서는 회원과 도서를 관리한다. 대출 시 대출일자와 반납예정일을 저장한다." → 개체(Entity) 2가지',
+          '(3) "학생은 여러 과목을 수강하고, 수강하면 수강학기와 성적을 저장한다." → 관계의 속성 2가지',
+          '(4) "직원은 반드시 하나의 부서에 소속되어야 한다. 신설 부서에는 아직 소속 직원이 없을 수도 있다." → 매핑 카디널리티와 참여 특성'
         ]
       }
     ],
     fields: [
       {
         key: 'q1',
-        label: '(1) 개체(Entity) 2가지',
+        label: '(1) 방향과 카디널리티',
+        placeholder: '예: 부서에서 직원 쪽으로 1:N 관계',
+        modelAnswer: '부서에서 직원 쪽으로 1:N 관계',
+        matchMode: 'keywords',
+        keywordGroups: [['부서'], ['직원'], ['1:n', '1 : n', '일대다', '1:다']]
+      },
+      {
+        key: 'q2',
+        label: '(2) 개체 2가지',
         placeholder: '예: 회원, 도서',
         modelAnswer: '회원, 도서',
         matchMode: 'keywords',
         keywordGroups: [['회원'], ['도서']]
       },
       {
-        key: 'q2',
-        label: '(2) 관계의 속성 2가지',
+        key: 'q3',
+        label: '(3) 관계의 속성 2가지',
         placeholder: '예: 수강학기, 성적',
         modelAnswer: '수강학기, 성적',
         matchMode: 'keywords',
         keywordGroups: [['수강학기'], ['성적']]
       },
       {
-        key: 'q3',
-        label: '(3) 매핑 카디널리티와 참여 특성',
+        key: 'q4',
+        label: '(4) 매핑 카디널리티와 참여 특성',
         placeholder: '예: 부서:직원 = 1:N, 직원 필수 참여, 부서 선택 참여',
         modelAnswer: '부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여',
         matchMode: 'keywords',
         keywordGroups: [['1:n', '1 : n', 'n:1', 'n : 1', '일대다'], ['직원'], ['필수'], ['부서'], ['선택']]
       }
     ],
-    explanation: '(1) 관리 대상인 독립 개체는 `회원, 도서`입니다. (2) 수강 관계에 따라 발생하는 속성은 `수강학기, 성적`입니다. (3) 부서:직원 = 1:N이며 직원은 반드시 소속되어야 하므로 `직원 필수 참여`, 신설 부서는 직원이 없을 수 있으므로 `부서 선택 참여`입니다.'
+    explanation: '(1) 부서(1)→직원(N) 관계, (2) 개체는 `회원, 도서`, (3) 수강 관계의 속성은 `수강학기, 성적`, (4) `부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여`입니다.'
   }
 ];
