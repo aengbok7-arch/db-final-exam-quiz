@@ -502,21 +502,24 @@ window.EXAM_QUESTIONS = [
     type: 'short',
     ch: '05',
     source: 'Ch05-21',
-    prompt: '고객 릴레이션의 속성이 고객아이디(PK), 회원번호, 이메일, 이름, 전화번호이고, 회원번호와 이메일은 모든 고객마다 다르다고 가정한다. 아래 보기 중 슈퍼키이지만 후보키는 아닌 것을 모두 쓰시오.',
+    prompt: '고객 릴레이션의 속성이 고객아이디(PK), 회원번호, 이메일, 이름, 전화번호이고, 회원번호와 이메일은 모든 고객마다 다르다고 가정한다. 아래 보기 중 슈퍼키이지만 후보키는 아닌 것을 모두 고르시오.',
     stimulus: [
-      { type: 'box', text: '{회원번호},  {고객아이디},  {이메일, 이름},  {이름, 전화번호},  {고객아이디, 이름, 전화번호}' }
+      { type: 'box', text: '① {회원번호}   ② {고객아이디}   ③ {이메일, 이름}\n④ {이름, 전화번호}   ⑤ {고객아이디, 이름, 전화번호}' }
     ],
     fields: [
       {
         key: 'ans',
-        label: '해당하는 속성 집합 모두 입력',
-        placeholder: '쉼표(,)로 구분하여 모두 입력',
-        modelAnswer: '{이메일, 이름}, {고객아이디, 이름, 전화번호}',
+        label: '슈퍼키이지만 후보키는 아닌 번호(또는 집합) 모두 입력',
+        placeholder: '번호 또는 집합을 쉼표(,)로 구분 입력',
+        modelAnswer: '③, ⑤ ({이메일, 이름}, {고객아이디, 이름, 전화번호})',
         matchMode: 'keywords',
-        keywordGroups: [['이메일'], ['고객아이디'], ['전화번호']]
+        anyGroupSets: [
+          [['3', '③'], ['5', '⑤']],
+          [['이메일'], ['고객아이디'], ['전화번호']]
+        ]
       }
     ],
-    explanation: '{회원번호}, {고객아이디}는 후보키이고, {이름, 전화번호}는 슈퍼키가 아닙니다. 유일성은 만족하지만 최소성을 만족하지 못하는 `{이메일, 이름}`과 `{고객아이디, 이름, 전화번호}`가 정답입니다.'
+    explanation: '① {회원번호}, ② {고객아이디}는 후보키이고, ④ {이름, 전화번호}는 슈퍼키가 아닙니다. 유일성은 만족하지만 최소성을 만족하지 못하는 ③ {이메일, 이름}과 ⑤ {고객아이디, 이름, 전화번호}가 정답입니다.'
   },
   {
     id: 18,
@@ -735,16 +738,16 @@ window.EXAM_QUESTIONS = [
         label: '(1) DDL에 해당하는 SQL 명령어 (기호 또는 영문명)',
         placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: 'A, C, D (CREATE, DROP, ALTER)',
-        matchMode: 'exact',
-        accepted: ['a c d', 'acd', 'create drop alter', 'create alter drop', 'a d c']
+        matchMode: 'keywords',
+        keywordGroups: [['a', 'create'], ['c', 'drop'], ['d', 'alter']]
       },
       {
         key: 'dml',
         label: '(2) DML에 해당하는 SQL 명령어 (기호 또는 영문명)',
         placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: 'B, E, F, G (SELECT, DELETE, INSERT, UPDATE)',
-        matchMode: 'exact',
-        accepted: ['b e f g', 'befg', 'select delete insert update', 'select insert update delete', 'b f g e']
+        matchMode: 'keywords',
+        keywordGroups: [['b', 'select'], ['e', 'delete'], ['f', 'insert'], ['g', 'update']]
       }
     ],
     explanation: 'DDL은 테이블 구조를 다루는 `CREATE(A), DROP(C), ALTER(D)`이고, DML은 데이터를 다루는 `SELECT(B), DELETE(E), INSERT(F), UPDATE(G)`입니다.'
@@ -850,22 +853,23 @@ window.EXAM_QUESTIONS = [
     type: 'short',
     ch: '07',
     source: 'Ch07-07, 09',
-    prompt: '다음 두 물음에 답하시오.',
+    prompt: '다음 두 SQL 문의 빈칸 Ⓐ, Ⓑ를 채우시오.',
     stimulus: [
-      { type: 'sql', code: "-- (1)\nSELECT 고객명 FROM 고객 WHERE 고객아이디 LIKE '_T%';\n\n-- (2)\nSELECT 고객이름 FROM 고객 WHERE (                 );" }
+      { type: 'sql', code: "-- (1)\nSELECT 고객명 FROM 고객 WHERE 고객아이디 LIKE '_T%';\n\n-- (2)\nSELECT 고객이름 FROM 고객 WHERE ( Ⓑ );" },
+      { type: 'box', text: "• 위 (1)번 SQL 문은 고객아이디의 ( Ⓐ ) 문자가 'T'인 고객을 검색한다.\n• (2)번 SQL 문은 주소가 널(NULL) 값이 아닌 모든 고객의 이름을 검색한다." }
     ],
     fields: [
       {
         key: 'q1',
-        label: '(1) 위 (1)번 SQL 문을 실행하면 어떤 고객들의 이름이 출력되는가?',
-        placeholder: '핵심 내용을 포함해 서술',
-        modelAnswer: '고객아이디의 두 번째 문자가 T인 고객들의 이름',
-        matchMode: 'keywords',
-        keywordGroups: [['두번째', '두 번째', '2번째'], ['t']]
+        label: '(1) Ⓐ 빈칸 (몇 번째 문자인지)',
+        placeholder: '정답 입력',
+        modelAnswer: '두 번째',
+        matchMode: 'exact',
+        accepted: ['두 번째', '두번째', '2번째', '2', '둘째']
       },
       {
         key: 'q2',
-        label: '(2) 고객 테이블에서 주소가 널 값이 아닌 모든 고객의 이름을 검색할 때 (2)번의 빈칸에 들어갈 조건은?',
+        label: '(2) Ⓑ 빈칸에 들어갈 조건',
         placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: '주소 IS NOT NULL',
         matchMode: 'exact',
@@ -917,37 +921,45 @@ window.EXAM_QUESTIONS = [
     type: 'short',
     ch: '07',
     source: 'Ch07-11, 12',
-    prompt: '데이터 삽입(INSERT)과 수정(UPDATE)에 관한 다음 물음에 답하시오.',
+    prompt: '제품 테이블 투플 삽입(1)과 학생 점수 수정(2)을 위한 SQL 문의 빈칸 Ⓐ~Ⓓ를 채우시오.',
     stimulus: [
-      { type: 'sql', code: "-- (2) 빈칸 채우기\nUPDATE 학생 ( Ⓐ ) 점수 = 점수 + 5 ( Ⓑ ) 성명 = '홍길동';" }
+      { type: 'sql', code: "-- (1) 제품(제품코드, 제품명, 가격, 제조일자) 투플 삽입\n( Ⓐ ) 제품(제품코드, 제품명, 가격) ( Ⓑ ) (100, '깨끗세제', 5000);\n\n-- (2) 홍길동 학생의 점수 +5 수정\nUPDATE 학생 ( Ⓒ ) 점수 = 점수 + 5 ( Ⓓ ) 성명 = '홍길동';" }
     ],
     fields: [
       {
-        key: 'q1',
-        label: "(1) 제품(제품코드, 제품명, 가격, 제조일자) 테이블에 제품코드 100, 제품명 '깨끗세제', 가격 5000인 투플을 삽입하는 SQL 문을 작성하시오.",
-        placeholder: 'SQL 문 직접 작성',
-        modelAnswer: "INSERT INTO 제품(제품코드, 제품명, 가격) VALUES (100, '깨끗세제', 5000);",
-        matchMode: 'keywords',
-        keywordGroups: [['insert into 제품'], ['제품코드'], ['제품명'], ['가격'], ['values'], ['100'], ['깨끗세제'], ['5000']]
+        key: 'q1a',
+        label: '(1) Ⓐ 빈칸 키워드',
+        placeholder: 'SQL 키워드 입력',
+        modelAnswer: 'INSERT INTO',
+        matchMode: 'exact',
+        accepted: ['insert into', 'insertinto']
+      },
+      {
+        key: 'q1b',
+        label: '(1) Ⓑ 빈칸 키워드',
+        placeholder: 'SQL 키워드 입력',
+        modelAnswer: 'VALUES',
+        matchMode: 'exact',
+        accepted: ['values']
       },
       {
         key: 'q2a',
-        label: '(2) Ⓐ 빈칸 키워드',
-        placeholder: 'SQL 키워드 / 구문 입력',
+        label: '(2) Ⓒ 빈칸 키워드',
+        placeholder: 'SQL 키워드 입력',
         modelAnswer: 'SET',
         matchMode: 'exact',
         accepted: ['set']
       },
       {
         key: 'q2b',
-        label: '(2) Ⓑ 빈칸 키워드',
-        placeholder: 'SQL 키워드 / 구문 입력',
+        label: '(2) Ⓓ 빈칸 키워드',
+        placeholder: 'SQL 키워드 입력',
         modelAnswer: 'WHERE',
         matchMode: 'exact',
         accepted: ['where']
       }
     ],
-    explanation: '특정 속성만 삽입할 때는 `INSERT INTO 제품(제품코드, 제품명, 가격) VALUES (...);`, 수정은 `UPDATE 학생 SET ... WHERE ...;` 순서입니다.'
+    explanation: '삽입은 `INSERT INTO 테이블(속성리스트) VALUES (값리스트);`, 수정은 `UPDATE 학생 SET ... WHERE ...;` 순서입니다.'
   },
   {
     id: 31,
@@ -1257,21 +1269,30 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     type: 'short',
     ch: '07',
     source: 'Ch07-30',
-    prompt: '다음의 관계 대수를 SQL 문으로 작성하시오.',
+    prompt: '다음 관계 대수를 SQL 문으로 바꿀 때 빈칸 Ⓐ, Ⓑ에 알맞은 내용을 쓰시오.',
     stimulus: [
-      { type: 'algebra', text: "π<sub>도서명, 가격</sub>(σ<sub>출판사='한빛' ∧ 재고량≥50</sub>(도서))" }
+      { type: 'algebra', text: "π<sub>도서명, 가격</sub>(σ<sub>출판사='한빛' ∧ 재고량≥50</sub>(도서))" },
+      { type: 'sql', code: "SELECT ( Ⓐ ) FROM 도서 WHERE 출판사 = '한빛' ( Ⓑ ) 재고량 >= 50;" }
     ],
     fields: [
       {
-        key: 'ans',
-        label: 'SQL 문 작성',
-        placeholder: 'SQL 문 직접 작성',
-        modelAnswer: "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;",
+        key: 'a',
+        label: 'Ⓐ 빈칸 (검색할 속성)',
+        placeholder: '쉼표(,)로 구분하여 입력',
+        modelAnswer: '도서명, 가격',
         matchMode: 'keywords',
-        keywordGroups: [['select'], ['도서명'], ['가격'], ['from 도서'], ['where'], ["출판사 = '한빛'", "출판사='한빛'"], ['and'], ['재고량 >= 50', '재고량>=50']]
+        keywordGroups: [['도서명'], ['가격']]
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (논리 연산자)',
+        placeholder: '논리 연산자 입력',
+        modelAnswer: 'AND',
+        matchMode: 'exact',
+        accepted: ['and']
       }
     ],
-    explanation: "⚠️ 주의! `출판사 = '한빛'` 뒤에 쉼표(`,`)를 쓰지 말고 바로 `AND 재고량 >= 50;`으로 연결해야 합니다."
+    explanation: "π(프로젝트)는 `SELECT 도서명, 가격`, ∧(논리곱)는 `AND`로 바꿉니다. ⚠️ 주의! `출판사 = '한빛'` 뒤에 쉼표(`,`)를 쓰면 문법 오류가 납니다."
   },
   {
     id: 39,
@@ -1340,16 +1361,24 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
           }
         ]
       },
-      { type: 'sql', code: '-- (2)\nSELECT 이름 FROM 학생 ORDER BY 학과 DESC, 학점 ASC;' }
+      { type: 'sql', code: '-- (1) 최대 20글자 가변 길이 문자열 타입의 연락처 속성 추가\n( Ⓐ ) TABLE 학생 ( Ⓑ ) 연락처 VARCHAR(20);\n\n-- (2)\nSELECT 이름 FROM 학생 ORDER BY 학과 DESC, 학점 ASC;' }
     ],
     fields: [
       {
-        key: 'q1',
-        label: '(1) 학생 테이블에 최대 20글자 가변 길이 문자열 타입의 연락처 속성을 추가하는 SQL 문을 작성하시오.',
-        placeholder: 'SQL 문 직접 작성',
-        modelAnswer: 'ALTER TABLE 학생 ADD 연락처 VARCHAR(20);',
-        matchMode: 'keywords',
-        keywordGroups: [['alter table 학생'], ['add'], ['연락처'], ['varchar(20)', 'varchar (20)']]
+        key: 'q1a',
+        label: '(1) Ⓐ 빈칸 키워드',
+        placeholder: 'SQL 키워드 입력',
+        modelAnswer: 'ALTER',
+        matchMode: 'exact',
+        accepted: ['alter']
+      },
+      {
+        key: 'q1b',
+        label: '(1) Ⓑ 빈칸 키워드',
+        placeholder: 'SQL 키워드 입력',
+        modelAnswer: 'ADD',
+        matchMode: 'exact',
+        accepted: ['add']
       },
       {
         key: 'q2',
@@ -1368,32 +1397,40 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     type: 'short',
     ch: '07',
     source: 'Ch07-32(4),(5)',
-    prompt: '위 40번의 학생 테이블을 기준으로 다음 두 SQL 문 작성/빈칸 물음에 답하시오.',
+    prompt: '위 40번의 학생 테이블을 기준으로 다음 두 SQL 문의 빈칸 Ⓐ, Ⓑ, Ⓒ를 채우시오.',
     stimulus: [
       {
         type: 'sql',
-        code: '-- (1) 김우리 학생과 같은 학과에 속한 학생들의 평균 학점 검색\nSELECT AVG(학점) AS 평균학점\nFROM 학생\nWHERE 학과 = (                                        );'
+        code: "-- (1) 김우리와 같은 학과 학생들의 평균 학점 검색\nSELECT ( Ⓐ )(학점) AS 평균학점\nFROM 학생\nWHERE 학과 = (SELECT 학과 FROM 학생 WHERE 이름 = '김우리');\n\n-- (2) 학번이 105인 학생의 학점을 4.5로, 학과를 '전자과'로 변경\nUPDATE 학생 ( Ⓑ ) 학점 = 4.5, 학과 = '전자과' ( Ⓒ ) 학번 = 105;"
       }
     ],
     fields: [
       {
-        key: 'q1',
-        label: '(1) 위 부속 질의문 빈칸에 들어갈 SQL 문',
-        placeholder: 'SQL 문 직접 작성',
-        modelAnswer: "SELECT 학과 FROM 학생 WHERE 이름 = '김우리'",
-        matchMode: 'keywords',
-        keywordGroups: [['select 학과'], ['from 학생'], ['where'], ["이름 = '김우리'", "이름='김우리'"]]
+        key: 'a',
+        label: '(1) Ⓐ 빈칸 (평균 집계함수)',
+        placeholder: 'SQL 키워드 / 함수 입력',
+        modelAnswer: 'AVG',
+        matchMode: 'exact',
+        accepted: ['avg']
       },
       {
-        key: 'q2',
-        label: "(2) 학번이 105인 학생의 학점을 4.5로, 학과를 '전자과'로 변경하는 SQL 문을 작성하시오.",
-        placeholder: 'SQL 문 직접 작성',
-        modelAnswer: "UPDATE 학생 SET 학점 = 4.5, 학과 = '전자과' WHERE 학번 = 105;",
-        matchMode: 'keywords',
-        keywordGroups: [['update 학생'], ['set'], ['학점 = 4.5', '학점=4.5'], ["학과 = '전자과'", "학과='전자과'"], ['where'], ['학번 = 105', '학번=105']]
+        key: 'b',
+        label: '(2) Ⓑ 빈칸 키워드',
+        placeholder: 'SQL 키워드 / 함수 입력',
+        modelAnswer: 'SET',
+        matchMode: 'exact',
+        accepted: ['set']
+      },
+      {
+        key: 'c',
+        label: '(2) Ⓒ 빈칸 키워드',
+        placeholder: 'SQL 키워드 / 함수 입력',
+        modelAnswer: 'WHERE',
+        matchMode: 'exact',
+        accepted: ['where']
       }
     ],
-    explanation: "(1) 부속 질의로 `'김우리'`의 학과를 조회합니다. (2) `UPDATE` 문에서 여러 속성을 변경할 때는 `SET 속성1 = 값1, 속성2 = 값2`처럼 쉼표로 구분합니다."
+    explanation: "(1) 평균 계산 집계함수는 `AVG`입니다. (2) `UPDATE 테이블 SET 변경내용 WHERE 조건;` 형식으로 작성합니다."
   },
   {
     id: 42,
@@ -1423,18 +1460,29 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     type: 'short',
     ch: '07',
     source: 'Ch07-35(6)',
-    prompt: '도서관 대출 관리 시스템의 연체(연체번호, 대출번호, 연체일수, 연체료) 테이블에서 연체일수가 10일 이상인 연체 건에 대해 연체료를 1,000원씩 추가하는 SQL 문을 작성하시오.',
+    prompt: '연체(연체번호, 대출번호, 연체일수, 연체료) 테이블에서 연체일수가 10일 이상인 연체 건에 대해 연체료를 1,000원씩 추가하려 한다. 빈칸 Ⓐ, Ⓑ를 채우시오.',
+    stimulus: [
+      { type: 'sql', code: 'UPDATE 연체 SET 연체료 = ( Ⓐ ) WHERE 연체일수 ( Ⓑ ) 10;' }
+    ],
     fields: [
       {
-        key: 'ans',
-        label: 'SQL 문 작성',
-        placeholder: 'SQL 문 직접 작성',
-        modelAnswer: 'UPDATE 연체 SET 연체료 = 연체료 + 1000 WHERE 연체일수 >= 10;',
-        matchMode: 'keywords',
-        keywordGroups: [['update 연체'], ['set'], ['연체료 = 연체료 + 1000', '연체료=연체료+1000'], ['where'], ['연체일수 >= 10', '연체일수>=10']]
+        key: 'a',
+        label: 'Ⓐ 빈칸 (연체료 증가 수식)',
+        placeholder: '수식 입력',
+        modelAnswer: '연체료 + 1000',
+        matchMode: 'exact',
+        accepted: ['연체료 + 1000', '연체료+1000', '연체료 + 1,000']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (10일 이상 비교 연산자)',
+        placeholder: '비교 연산자 입력',
+        modelAnswer: '>=',
+        matchMode: 'exact',
+        accepted: ['>=', '≥']
       }
     ],
-    explanation: '기존 값에 1,000을 더해야 하므로 `SET 연체료 = 연체료 + 1000`으로 작성하고 `WHERE 연체일수 >= 10` 조건을 붙입니다.'
+    explanation: '기존 값에 1,000을 더해야 하므로 `연체료 + 1000`, 10일 이상은 `>=`를 사용합니다.'
   },
 
   // --- Ch.09 데이터베이스 설계 (7문항, Q44 ~ Q50) ---
@@ -1592,7 +1640,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     type: 'short',
     ch: '09',
     source: 'Ch09-09',
-    prompt: '다음 요구 사항을 릴레이션 스키마로 설계할 때, 학생 릴레이션에 포함되어야 할 속성들을 모두 나열하시오.',
+    prompt: '다음 요구 사항을 릴레이션 스키마로 설계할 때, 학생 릴레이션에 추가되는 두 외래키 속성 Ⓐ, Ⓑ를 쓰시오.',
     stimulus: [
       {
         type: 'list',
@@ -1601,19 +1649,28 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
           '대학에서 1, 2학년 학생은 교수로부터 지도를 받는다 (교수 : 학생 = 1 : N, 관계 속성: 지도내용).',
           '멘티인 1학년 학생이 멘토인 2학년 학생으로부터 조언을 받는다 (멘토 : 멘티 = 1 : N, 관계 속성: 멘토링내용).'
         ]
-      }
+      },
+      { type: 'box', text: '학생(학번, 이름, ( Ⓐ ), 지도내용, ( Ⓑ ), 멘토링내용)' }
     ],
     fields: [
       {
-        key: 'ans',
-        label: '학생 릴레이션의 모든 속성 입력',
-        placeholder: '쉼표(,)로 구분하여 모두 입력',
-        modelAnswer: '학번, 이름, 지도교수ID, 지도내용, 멘토학번, 멘토링내용',
-        matchMode: 'keywords',
-        keywordGroups: [['학번'], ['이름'], ['지도교수'], ['지도내용'], ['멘토'], ['멘토링내용']]
+        key: 'a',
+        label: 'Ⓐ 빈칸 (교수 지도 외래키)',
+        placeholder: '속성명 입력',
+        modelAnswer: '지도교수ID',
+        matchMode: 'exact',
+        accepted: ['지도교수id', '교수id', '지도교수']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (학생 멘토링 외래키)',
+        placeholder: '속성명 입력',
+        modelAnswer: '멘토학번',
+        matchMode: 'exact',
+        accepted: ['멘토학번', '멘토', '멘토id']
       }
     ],
-    explanation: '두 1:N 관계 모두에서 N측이 학생이므로 학생 릴레이션에 `학번, 이름, 지도교수ID, 지도내용, 멘토학번, 멘토링내용`이 들어갑니다.'
+    explanation: '두 1:N 관계 모두에서 N측이 학생이므로 학생 릴레이션에 교수 참조 외래키(`지도교수ID`)와 멘토 학생 참조 외래키(`멘토학번`)가 들어갑니다.'
   },
   {
     id: 50,
@@ -1661,16 +1718,16 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     fields: [
       {
         key: 'q1',
-        label: '(1) 방향과 카디널리티',
-        placeholder: '핵심 내용을 포함해 서술',
-        modelAnswer: '부서에서 직원 쪽으로 1:N 관계',
-        matchMode: 'keywords',
-        keywordGroups: [['부서'], ['직원'], ['1:n', '1 : n', '일대다', '1:다']]
+        label: '(1) 부서 : 직원 관계의 매핑 카디널리티 (몇 대 몇인지)',
+        placeholder: '카디널리티 입력',
+        modelAnswer: '1:N (부서에서 직원 쪽으로 1:N)',
+        matchMode: 'exact',
+        accepted: ['1:n', '1 : n', '일대다', '1:다', '부서에서 직원 쪽으로 1:n 관계', '부서에서 직원 쪽으로 1:n']
       },
       {
         key: 'q2',
-        label: '(2) 개체 2가지',
-        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        label: '(2) 개체(Entity) 2가지',
+        placeholder: '쉼표(,)로 구분하여 입력',
         modelAnswer: '회원, 도서',
         matchMode: 'keywords',
         keywordGroups: [['회원'], ['도서']]
@@ -1678,18 +1735,26 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q3',
         label: '(3) 관계의 속성 2가지',
-        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        placeholder: '쉼표(,)로 구분하여 입력',
         modelAnswer: '수강학기, 성적',
         matchMode: 'keywords',
         keywordGroups: [['수강학기'], ['성적']]
       },
       {
-        key: 'q4',
-        label: '(4) 매핑 카디널리티와 참여 특성',
-        placeholder: '핵심 내용을 포함해 서술',
-        modelAnswer: '부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여',
-        matchMode: 'keywords',
-        keywordGroups: [['1:n', '1 : n', 'n:1', 'n : 1', '일대다'], ['직원'], ['필수'], ['부서'], ['선택']]
+        key: 'q4a',
+        label: '(4)-1 직원의 참여 특성 ("반드시 하나의 부서에 소속")',
+        placeholder: '필수 또는 선택 입력',
+        modelAnswer: '필수 참여',
+        matchMode: 'exact',
+        accepted: ['필수', '필수 참여', '필수참여']
+      },
+      {
+        key: 'q4b',
+        label: '(4)-2 부서의 참여 특성 ("신설 부서는 직원이 없을 수도 있음")',
+        placeholder: '필수 또는 선택 입력',
+        modelAnswer: '선택 참여',
+        matchMode: 'exact',
+        accepted: ['선택', '선택 참여', '선택참여']
       }
     ],
     explanation: '(1) 부서(1)→직원(N) 관계, (2) 개체는 `회원, 도서`, (3) 수강 관계의 속성은 `수강학기, 성적`, (4) `부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여`입니다.'
