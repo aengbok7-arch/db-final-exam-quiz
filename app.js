@@ -2,6 +2,7 @@
   const STORAGE_KEY = 'db_final_exam_quiz_v2';
   const QUESTIONS = window.EXAM_QUESTIONS || [];
   const TRAP_NOTES = window.TRAP_NOTES || [];
+  const CONCEPT_NOTES = window.CONCEPT_NOTES || [];
   const CIRCLED = ['①', '②', '③', '④'];
   const CHAPTER_NAMES = {
     '05': 'Ch.05 관계 데이터 모델',
@@ -50,7 +51,9 @@
     examSeconds: 0,
     showingResults: false,
     theme: 'light',
-    heroSwatch: 'sand'
+    heroSwatch: 'sand',
+    conceptChapter: 'all',
+    conceptBlind: false
   };
 
   let timerHandle = null;
@@ -75,6 +78,10 @@
     swatchGrid: document.getElementById('swatch-grid'),
     btnHeroStudy: document.getElementById('btn-hero-study'),
     btnHeroExam: document.getElementById('btn-hero-exam'),
+    conceptLab: document.getElementById('concept-lab'),
+    conceptTabs: document.getElementById('concept-tabs'),
+    btnToggleBlind: document.getElementById('btn-toggle-blind'),
+    conceptGrid: document.getElementById('concept-grid'),
     quizArena: document.getElementById('quiz-arena'),
     modeSwitch: document.getElementById('mode-switch'),
     typeFilter: document.getElementById('type-filter'),
@@ -358,6 +365,88 @@
 
   function scrollToArena() {
     el.quizArena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function formatConceptBullet(text) {
+    let html = escapeHtml(text);
+    html = html.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+    html = html.replace(
+      /\[\[([^\]]+)\]\]/g,
+      '<button type="button" class="cloze-term" title="클릭하여 확인">$1</button>'
+    );
+    return html;
+  }
+
+  function renderConcepts() {
+    if (!el.conceptGrid) return;
+    el.conceptTabs.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.conceptCh === state.conceptChapter);
+    });
+    el.btnToggleBlind.classList.toggle('active', state.conceptBlind);
+    el.btnToggleBlind.textContent = state.conceptBlind
+      ? '👁️ 핵심 키워드 모두 보기'
+      : '🙈 핵심 키워드 가리기 (암기 모드)';
+
+    el.conceptGrid.classList.toggle('is-blind', state.conceptBlind);
+
+    const list =
+      state.conceptChapter === 'all'
+        ? CONCEPT_NOTES
+        : CONCEPT_NOTES.filter((c) => c.ch === state.conceptChapter);
+
+    el.conceptGrid.innerHTML = list
+      .map((c) => {
+        const bulletsHtml = c.bullets
+          .map((b) => `<li>${formatConceptBullet(b)}</li>`)
+          .join('');
+        const tableHtml = c.table
+          ? `<div class="concept-table-wrap"><table class="data-table"><thead><tr>${c.table.headers
+              .map((h) => `<th>${escapeHtml(h)}</th>`)
+              .join('')}</tr></thead><tbody>${c.table.rows
+              .map(
+                (r) =>
+                  `<tr>${r.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
+              )
+              .join('')}</tbody></table></div>`
+          : '';
+        return `<article class="concept-card">
+          <div>
+            <div class="concept-card-head">
+              <span class="badge badge-part">${escapeHtml(c.badge)}</span>
+              <span class="badge badge-chapter">${CHAPTER_NAMES[c.ch]}</span>
+            </div>
+            <h3 class="concept-card-title">${escapeHtml(c.title)}</h3>
+            <ul class="concept-bullets">${bulletsHtml}</ul>
+            ${tableHtml}
+          </div>
+          <div class="concept-card-foot">
+            <button type="button" class="btn btn-xs btn-outline btn-jump-related" data-qid="${c.relatedId}">
+              관련 문제 Q${String(c.relatedId).padStart(2, '0')} 풀기 →
+            </button>
+          </div>
+        </article>`;
+      })
+      .join('');
+
+    el.conceptGrid.querySelectorAll('.cloze-term').forEach((termBtn) => {
+      termBtn.addEventListener('click', () => {
+        if (!state.conceptBlind) return;
+        termBtn.classList.toggle('is-revealed');
+      });
+    });
+
+    el.conceptGrid.querySelectorAll('.btn-jump-related').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.typeFilter = 'all';
+        state.chapterFilter = 'all';
+        state.wrongOnly = false;
+        state.showingResults = false;
+        state.currentId = Number(btn.dataset.qid);
+        saveState();
+        renderAll();
+        scrollToArena();
+      });
+    });
   }
 
   function formatTime(sec) {
@@ -759,6 +848,7 @@
   function renderAll() {
     applyTheme();
     applyHeroSwatch(false);
+    renderConcepts();
     renderToolbarState();
     const filtered = getFilteredQuestions();
     renderOmrAndStats(filtered);
@@ -908,6 +998,31 @@
         renderAll();
         scrollToArena();
       });
+    });
+
+    document.querySelectorAll('[data-jump-concept]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.conceptChapter = btn.dataset.jumpConcept;
+        saveState();
+        renderConcepts();
+        if (el.conceptLab) {
+          el.conceptLab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    el.conceptTabs.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.conceptChapter = btn.dataset.conceptCh;
+        saveState();
+        renderConcepts();
+      });
+    });
+
+    el.btnToggleBlind.addEventListener('click', () => {
+      state.conceptBlind = !state.conceptBlind;
+      saveState();
+      renderConcepts();
     });
 
     // Quiz Arena interactions

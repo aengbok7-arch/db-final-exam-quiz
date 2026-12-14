@@ -227,7 +227,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: '(1) 개체에 관한 데이터를 릴레이션이라 불리는 테이블 형태로 저장하고, 릴레이션들 사이의 관계는 기본키와 이를 참조하는 외래키로 표현하는 논리적 데이터 모델은?',
-        placeholder: '예: 관계 데이터 모델',
+        placeholder: '정답 입력',
         modelAnswer: '관계 데이터 모델',
         matchMode: 'exact',
         accepted: ['관계 데이터 모델', '관계데이터모델', '관계 모델', '관계형 데이터 모델']
@@ -235,7 +235,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2',
         label: '(2) 관계 데이터 모델에서 하나의 속성이 가질 수 있는 모든 값들의 집합을 무엇이라 하는가?',
-        placeholder: '예: 도메인',
+        placeholder: '정답 입력',
         modelAnswer: '도메인',
         matchMode: 'exact',
         accepted: ['도메인', 'domain']
@@ -260,7 +260,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'a',
         label: 'Ⓐ 빈칸 (스키마의 특징)',
-        placeholder: '예: 정적',
+        placeholder: '정답 입력',
         modelAnswer: '정적',
         matchMode: 'exact',
         accepted: ['정적', '정적인', 'static']
@@ -268,7 +268,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'b',
         label: 'Ⓑ 빈칸 (인스턴스의 특징)',
-        placeholder: '예: 동적',
+        placeholder: '정답 입력',
         modelAnswer: '동적',
         matchMode: 'exact',
         accepted: ['동적', '동적인', 'dynamic']
@@ -290,7 +290,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'a',
         label: 'Ⓐ 빈칸 (행)',
-        placeholder: '예: 투플',
+        placeholder: '정답 입력',
         modelAnswer: '투플(tuple)',
         matchMode: 'exact',
         accepted: ['투플', '튜플', 'tuple', '투플(tuple)', '튜플(tuple)']
@@ -298,7 +298,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'b',
         label: 'Ⓑ 빈칸 (열)',
-        placeholder: '예: 속성',
+        placeholder: '정답 입력',
         modelAnswer: '속성(attribute)',
         matchMode: 'exact',
         accepted: ['속성', 'attribute', '속성(attribute)']
@@ -306,7 +306,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'c',
         label: 'Ⓒ 빈칸 (릴레이션)',
-        placeholder: '예: 테이블',
+        placeholder: '정답 입력',
         modelAnswer: '테이블(table)',
         matchMode: 'exact',
         accepted: ['테이블', 'table', '테이블(table)']
@@ -325,7 +325,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: '(1) 관계 데이터 모델에서 릴레이션을 구성하는 모든 속성의 개수를 무엇이라 하는가?',
-        placeholder: '예: 차수',
+        placeholder: '정답 입력',
         modelAnswer: '차수(degree)',
         matchMode: 'exact',
         accepted: ['차수', 'degree', '차수(degree)', '디그리']
@@ -352,7 +352,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 's1',
         label: '(1) 널(NULL) 값은 숫자 0이나 공백 문자와 같은 의미로 해석해야 한다.',
-        placeholder: 'O 또는 X',
+        placeholder: 'O 또는 X 입력',
         modelAnswer: 'X',
         matchMode: 'exact',
         accepted: ['x', '×', '거짓', '틀림']
@@ -360,7 +360,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 's2',
         label: '(2) 슈퍼키는 후보키이기도 하다.',
-        placeholder: 'O 또는 X',
+        placeholder: 'O 또는 X 입력',
         modelAnswer: 'X',
         matchMode: 'exact',
         accepted: ['x', '×', '거짓', '틀림']
@@ -368,7 +368,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 's3',
         label: '(3) 기본키는 후보키이기도 하다.',
-        placeholder: 'O 또는 X',
+        placeholder: 'O 또는 X 입력',
         modelAnswer: 'O',
         matchMode: 'exact',
         accepted: ['o', '○', '참', '맞음']
@@ -376,7 +376,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 's4',
         label: '(4) 기본키로 외래키를 사용할 수 있다.',
-        placeholder: 'O 또는 X',
+        placeholder: 'O 또는 X 입력',
         modelAnswer: 'O',
         matchMode: 'exact',
         accepted: ['o', '○', '참', '맞음']
@@ -384,7 +384,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 's5',
         label: '(5) 외래키는 널(NULL) 값이 허용되지 않는다.',
-        placeholder: 'O 또는 X',
+        placeholder: 'O 또는 X 입력',
         modelAnswer: 'X',
         matchMode: 'exact',
         accepted: ['x', '×', '거짓', '틀림']
@@ -409,7 +409,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'a',
         label: 'Ⓐ 빈칸',
-        placeholder: '예: 슈퍼키',
+        placeholder: '정답 입력',
         modelAnswer: '슈퍼키',
         matchMode: 'exact',
         accepted: ['슈퍼키', '슈퍼 키', 'superkey', 'super key']
@@ -417,7 +417,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'b',
         label: 'Ⓑ 빈칸',
-        placeholder: '예: 최소성',
+        placeholder: '정답 입력',
         modelAnswer: '최소성',
         matchMode: 'exact',
         accepted: ['최소성']
@@ -425,7 +425,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'c',
         label: 'Ⓒ 빈칸',
-        placeholder: '예: 대체키',
+        placeholder: '정답 입력',
         modelAnswer: '대체키',
         matchMode: 'exact',
         accepted: ['대체키', '대체 키', 'alternate key']
@@ -447,7 +447,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'a',
         label: 'Ⓐ 빈칸',
-        placeholder: '예: 기본키',
+        placeholder: '정답 입력',
         modelAnswer: '기본키',
         matchMode: 'exact',
         accepted: ['기본키', '기본 키', 'primary key', 'pk']
@@ -455,7 +455,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'b',
         label: 'Ⓑ 빈칸',
-        placeholder: '예: 외래키',
+        placeholder: '정답 입력',
         modelAnswer: '외래키',
         matchMode: 'exact',
         accepted: ['외래키', '외래 키', 'foreign key', 'fk']
@@ -480,7 +480,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'a',
         label: 'Ⓐ 빈칸',
-        placeholder: '예: 개체 무결성 제약조건',
+        placeholder: '정답 입력',
         modelAnswer: '개체 무결성 제약조건',
         matchMode: 'exact',
         accepted: ['개체 무결성 제약조건', '개체무결성제약조건', '개체 무결성', '개체무결성']
@@ -488,7 +488,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'b',
         label: 'Ⓑ 빈칸',
-        placeholder: '예: 참조 무결성 제약조건',
+        placeholder: '정답 입력',
         modelAnswer: '참조 무결성 제약조건',
         matchMode: 'exact',
         accepted: ['참조 무결성 제약조건', '참조무결성제약조건', '참조 무결성', '참조무결성']
@@ -510,7 +510,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'ans',
         label: '해당하는 속성 집합 모두 입력',
-        placeholder: '예: {이메일, 이름}, {고객아이디, 이름, 전화번호}',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: '{이메일, 이름}, {고객아이디, 이름, 전화번호}',
         matchMode: 'keywords',
         keywordGroups: [['이메일'], ['고객아이디'], ['전화번호']]
@@ -532,7 +532,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'a',
         label: 'Ⓐ 빈칸',
-        placeholder: '예: 자연키',
+        placeholder: '정답 입력',
         modelAnswer: '자연키',
         matchMode: 'exact',
         accepted: ['자연키', '자연 키', 'natural key']
@@ -540,7 +540,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'b',
         label: 'Ⓑ 빈칸',
-        placeholder: '예: 대리키',
+        placeholder: '정답 입력',
         modelAnswer: '대리키',
         matchMode: 'exact',
         accepted: ['대리키', '대리 키', '인조키', 'surrogate key']
@@ -591,7 +591,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'pk',
         label: '(3) 기본키로 가장 적합한 속성은 무엇인가?',
-        placeholder: '예: 사원번호',
+        placeholder: '정답 입력',
         modelAnswer: '사원번호',
         matchMode: 'exact',
         accepted: ['사원번호']
@@ -616,7 +616,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'fkSide',
         label: '(1) 외래키 측(환자 릴레이션)에서 검사해야 하는 연산 2가지 (Insert / Delete / Update 중)',
-        placeholder: '예: Insert, Update',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: 'Insert, Update (삽입, 수정)',
         matchMode: 'keywords',
         keywordGroups: [['insert', '삽입'], ['update', '수정', '변경']]
@@ -624,7 +624,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'pkSide',
         label: '(2) 외래키에 의해 참조되는 기본키 측(의사 릴레이션)에서 검사해야 하는 연산 2가지 (Insert / Delete / Update 중)',
-        placeholder: '예: Delete, Update',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: 'Delete, Update (삭제, 수정)',
         matchMode: 'keywords',
         keywordGroups: [['delete', '삭제'], ['update', '수정', '변경']]
@@ -643,7 +643,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'ans',
         label: '투플의 최대 개수',
-        placeholder: '예: 24',
+        placeholder: '숫자 입력',
         modelAnswer: '24개',
         matchMode: 'exact',
         accepted: ['24', '24개']
@@ -668,7 +668,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'ans',
         label: '외래키로 선언할 수 있는 속성 4가지 모두 입력',
-        placeholder: '예: 지도교수ID, 참여학생, 멘토, 멘티',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: '지도교수ID, 참여학생, 멘토, 멘티',
         matchMode: 'keywords',
         keywordGroups: [['지도교수'], ['참여학생'], ['멘토'], ['멘티']]
@@ -693,7 +693,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: '(1) 좌석 릴레이션에서 외래키로 선언할 수 있는 속성은 무엇인가?',
-        placeholder: '예: 공연번호',
+        placeholder: '정답 입력',
         modelAnswer: '공연번호',
         matchMode: 'exact',
         accepted: ['공연번호']
@@ -701,7 +701,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2',
         label: '(2) 예매 릴레이션에서 외래키로 선언할 수 있는 속성(집합)을 쓰시오.',
-        placeholder: '예: (공연번호, 좌석번호)',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: '(공연번호, 좌석번호)',
         matchMode: 'keywords',
         keywordGroups: [['공연번호'], ['좌석번호']]
@@ -709,7 +709,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q3',
         label: '(3) 예매에 존재하지 않는 (공연번호, 좌석번호) 조합을 삽입하면 어떤 무결성 제약조건을 위반하는지 쓰시오.',
-        placeholder: '예: 참조 무결성 제약조건',
+        placeholder: '정답 입력',
         modelAnswer: '참조 무결성 제약조건',
         matchMode: 'exact',
         accepted: ['참조 무결성 제약조건', '참조무결성제약조건', '참조 무결성', '참조무결성']
@@ -733,7 +733,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'ddl',
         label: '(1) DDL에 해당하는 SQL 명령어 (기호 또는 영문명)',
-        placeholder: '예: A, C, D (또는 CREATE, DROP, ALTER)',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: 'A, C, D (CREATE, DROP, ALTER)',
         matchMode: 'exact',
         accepted: ['a c d', 'acd', 'create drop alter', 'create alter drop', 'a d c']
@@ -741,7 +741,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'dml',
         label: '(2) DML에 해당하는 SQL 명령어 (기호 또는 영문명)',
-        placeholder: '예: B, E, F, G (또는 SELECT, DELETE, INSERT, UPDATE)',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: 'B, E, F, G (SELECT, DELETE, INSERT, UPDATE)',
         matchMode: 'exact',
         accepted: ['b e f g', 'befg', 'select delete insert update', 'select insert update delete', 'b f g e']
@@ -763,7 +763,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: '(1) 고객 테이블을 생성한 후 주소 속성이 누락되어 테이블 구조를 변경해 속성을 추가할 때 사용하는 SQL 명령어는?',
-        placeholder: '예: ALTER',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'ALTER (또는 ALTER TABLE)',
         matchMode: 'exact',
         accepted: ['alter', 'alter table']
@@ -771,7 +771,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2',
         label: '(2) 오라클에서 학생 테이블을 참조하는 제약조건과 함께 학생 테이블을 제거할 때 빈칸에 들어갈 키워드는?',
-        placeholder: '예: CASCADE CONSTRAINTS',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'CASCADE CONSTRAINTS',
         matchMode: 'exact',
         accepted: ['cascade constraints']
@@ -793,7 +793,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: '(1) 특정 속성에 대해 가능한 데이터 값의 범위를 지정해 무결성을 유지하는 키워드',
-        placeholder: '예: CHECK',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'CHECK',
         matchMode: 'exact',
         accepted: ['check']
@@ -801,7 +801,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2',
         label: '(2) 외래키를 지정하여 참조 무결성 제약조건을 설정할 때 사용하는 키워드',
-        placeholder: '예: FOREIGN KEY',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'FOREIGN KEY',
         matchMode: 'exact',
         accepted: ['foreign key', 'foreignkey']
@@ -809,7 +809,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q3',
         label: '(3) CASCADE, SET NULL, NO ACTION, CHECK 중 위 외래키의 [ON DELETE / ON UPDATE 옵션]으로 선택할 수 없는 것은?',
-        placeholder: '예: CHECK',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'CHECK',
         matchMode: 'exact',
         accepted: ['check']
@@ -828,7 +828,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: '(1) 집계함수(AVG, SUM, COUNT, MAX) 중 어떠한 데이터 타입에도 사용이 가능한 함수는?',
-        placeholder: '예: COUNT',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'COUNT',
         matchMode: 'exact',
         accepted: ['count', 'count()']
@@ -836,7 +836,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2',
         label: '(2) SQL 문에서 HAVING 키워드와 함께 사용하는 절은?',
-        placeholder: '예: GROUP BY 절',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'GROUP BY 절',
         matchMode: 'exact',
         accepted: ['group by', 'group by 절', 'groupby', 'groupby절']
@@ -858,7 +858,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: '(1) 위 (1)번 SQL 문을 실행하면 어떤 고객들의 이름이 출력되는가?',
-        placeholder: '예: 고객아이디의 두 번째 문자가 T인 고객들의 이름',
+        placeholder: '핵심 내용을 포함해 서술',
         modelAnswer: '고객아이디의 두 번째 문자가 T인 고객들의 이름',
         matchMode: 'keywords',
         keywordGroups: [['두번째', '두 번째', '2번째'], ['t']]
@@ -866,7 +866,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2',
         label: '(2) 고객 테이블에서 주소가 널 값이 아닌 모든 고객의 이름을 검색할 때 (2)번의 빈칸에 들어갈 조건은?',
-        placeholder: '예: 주소 IS NOT NULL',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: '주소 IS NOT NULL',
         matchMode: 'exact',
         accepted: ['주소 is not null', '주소isnotnull']
@@ -895,7 +895,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'a',
         label: 'Ⓐ 빈칸 (삭제되는 대상)',
-        placeholder: '예: 투플',
+        placeholder: '정답 입력',
         modelAnswer: '투플 (저장된 모든 투플)',
         matchMode: 'exact',
         accepted: ['투플', '튜플', '모든 투플', '모든 튜플', '행', '레코드', '데이터']
@@ -903,7 +903,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'b',
         label: 'Ⓑ 빈칸 (수정되는 범위)',
-        placeholder: '예: 모든 투플',
+        placeholder: '정답 입력',
         modelAnswer: '모든 투플 (전체 투플)',
         matchMode: 'exact',
         accepted: ['모든 투플', '모든 튜플', '전체 투플', '전체 튜플', '모든 행', '전체 행', '전체 직원', '모든 직원']
@@ -925,7 +925,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q1',
         label: "(1) 제품(제품코드, 제품명, 가격, 제조일자) 테이블에 제품코드 100, 제품명 '깨끗세제', 가격 5000인 투플을 삽입하는 SQL 문을 작성하시오.",
-        placeholder: "INSERT INTO 제품(제품코드, 제품명, 가격) VALUES (100, '깨끗세제', 5000);",
+        placeholder: 'SQL 문 직접 작성',
         modelAnswer: "INSERT INTO 제품(제품코드, 제품명, 가격) VALUES (100, '깨끗세제', 5000);",
         matchMode: 'keywords',
         keywordGroups: [['insert into 제품'], ['제품코드'], ['제품명'], ['가격'], ['values'], ['100'], ['깨끗세제'], ['5000']]
@@ -933,7 +933,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2a',
         label: '(2) Ⓐ 빈칸 키워드',
-        placeholder: '예: SET',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'SET',
         matchMode: 'exact',
         accepted: ['set']
@@ -941,7 +941,7 @@ window.EXAM_QUESTIONS = [
       {
         key: 'q2b',
         label: '(2) Ⓑ 빈칸 키워드',
-        placeholder: '예: WHERE',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'WHERE',
         matchMode: 'exact',
         accepted: ['where']
@@ -974,7 +974,7 @@ WHERE 학생.중간성적 >= 50;`
       {
         key: 'a',
         label: 'Ⓐ 빈칸',
-        placeholder: '예: INNER JOIN',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'INNER JOIN',
         matchMode: 'exact',
         accepted: ['inner join', 'join']
@@ -982,7 +982,7 @@ WHERE 학생.중간성적 >= 50;`
       {
         key: 'b',
         label: 'Ⓑ 빈칸',
-        placeholder: '예: ON',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'ON',
         matchMode: 'exact',
         accepted: ['on']
@@ -1019,7 +1019,7 @@ WHERE 학생.중간성적 >= 50;`
       {
         key: 'ans',
         label: '출력되는 성명 모두 입력',
-        placeholder: '예: 김미라, 오형우',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: '김미라, 오형우',
         matchMode: 'keywords',
         keywordGroups: [['김미라'], ['오형우']]
@@ -1109,7 +1109,7 @@ WHERE 학생.중간성적 >= 50;`
       {
         key: 'ans',
         label: '결과 투플 수',
-        placeholder: '예: 4개',
+        placeholder: '숫자 입력',
         modelAnswer: '4개',
         matchMode: 'exact',
         accepted: ['4', '4개']
@@ -1140,7 +1140,7 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
       {
         key: 'q1',
         label: '(1) 빈칸 연산자',
-        placeholder: '예: NOT EXISTS',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'NOT EXISTS',
         matchMode: 'exact',
         accepted: ['not exists', 'notexists']
@@ -1148,7 +1148,7 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
       {
         key: 'q2',
         label: '(2) 빈칸 연산자',
-        placeholder: '예: ALL',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'ALL',
         matchMode: 'exact',
         accepted: ['all']
@@ -1185,7 +1185,7 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
       {
         key: 'q1',
         label: '(1) 위 SQL 문을 실행했을 때 가장 먼저 출력되는 직원은 누구인가?',
-        placeholder: '예: 김도윤',
+        placeholder: '정답 입력',
         modelAnswer: '김도윤',
         matchMode: 'exact',
         accepted: ['김도윤']
@@ -1193,7 +1193,7 @@ WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 
       {
         key: 'q2',
         label: '(2) SELECT ~ FROM ~ WHERE ~ GROUP BY ~ HAVING ~ ORDER BY ~ 구문에서 논리적으로 가장 먼저 처리되는 절은?',
-        placeholder: '예: FROM 절',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'FROM 절',
         matchMode: 'exact',
         accepted: ['from', 'from 절', 'from절']
@@ -1265,7 +1265,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'ans',
         label: 'SQL 문 작성',
-        placeholder: "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;",
+        placeholder: 'SQL 문 직접 작성',
         modelAnswer: "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;",
         matchMode: 'keywords',
         keywordGroups: [['select'], ['도서명'], ['가격'], ['from 도서'], ['where'], ["출판사 = '한빛'", "출판사='한빛'"], ['and'], ['재고량 >= 50', '재고량>=50']]
@@ -1346,7 +1346,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q1',
         label: '(1) 학생 테이블에 최대 20글자 가변 길이 문자열 타입의 연락처 속성을 추가하는 SQL 문을 작성하시오.',
-        placeholder: 'ALTER TABLE 학생 ADD 연락처 VARCHAR(20);',
+        placeholder: 'SQL 문 직접 작성',
         modelAnswer: 'ALTER TABLE 학생 ADD 연락처 VARCHAR(20);',
         matchMode: 'keywords',
         keywordGroups: [['alter table 학생'], ['add'], ['연락처'], ['varchar(20)', 'varchar (20)']]
@@ -1354,7 +1354,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q2',
         label: '(2) 위 SELECT 문을 실행했을 때 가장 먼저 출력되는 학생의 이름은?',
-        placeholder: '예: 홍민호',
+        placeholder: '정답 입력',
         modelAnswer: '홍민호',
         matchMode: 'exact',
         accepted: ['홍민호']
@@ -1379,7 +1379,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q1',
         label: '(1) 위 부속 질의문 빈칸에 들어갈 SQL 문',
-        placeholder: "SELECT 학과 FROM 학생 WHERE 이름 = '김우리'",
+        placeholder: 'SQL 문 직접 작성',
         modelAnswer: "SELECT 학과 FROM 학생 WHERE 이름 = '김우리'",
         matchMode: 'keywords',
         keywordGroups: [['select 학과'], ['from 학생'], ['where'], ["이름 = '김우리'", "이름='김우리'"]]
@@ -1387,7 +1387,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q2',
         label: "(2) 학번이 105인 학생의 학점을 4.5로, 학과를 '전자과'로 변경하는 SQL 문을 작성하시오.",
-        placeholder: "UPDATE 학생 SET 학점 = 4.5, 학과 = '전자과' WHERE 학번 = 105;",
+        placeholder: 'SQL 문 직접 작성',
         modelAnswer: "UPDATE 학생 SET 학점 = 4.5, 학과 = '전자과' WHERE 학번 = 105;",
         matchMode: 'keywords',
         keywordGroups: [['update 학생'], ['set'], ['학점 = 4.5', '학점=4.5'], ["학과 = '전자과'", "학과='전자과'"], ['where'], ['학번 = 105', '학번=105']]
@@ -1409,7 +1409,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'ans',
         label: '빈칸 연산자',
-        placeholder: '예: NOT IN',
+        placeholder: 'SQL 키워드 / 구문 입력',
         modelAnswer: 'NOT IN',
         matchMode: 'exact',
         accepted: ['not in', 'notin']
@@ -1428,7 +1428,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'ans',
         label: 'SQL 문 작성',
-        placeholder: 'UPDATE 연체 SET 연체료 = 연체료 + 1000 WHERE 연체일수 >= 10;',
+        placeholder: 'SQL 문 직접 작성',
         modelAnswer: 'UPDATE 연체 SET 연체료 = 연체료 + 1000 WHERE 연체일수 >= 10;',
         matchMode: 'keywords',
         keywordGroups: [['update 연체'], ['set'], ['연체료 = 연체료 + 1000', '연체료=연체료+1000'], ['where'], ['연체일수 >= 10', '연체일수>=10']]
@@ -1451,8 +1451,8 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
     fields: [
       {
         key: 'ans',
-        label: '설계 순서 (예: D-C-B-E-A)',
-        placeholder: '예: D-C-B-E-A',
+        label: '설계 순서 (기호 또는 단계명)',
+        placeholder: '기호 또는 단계명을 순서대로 입력',
         modelAnswer: 'D-C-B-E-A (요구 사항 분석 → 개념적 설계 → 논리적 설계 → 물리적 설계 → 구현)',
         matchMode: 'exact',
         accepted: [
@@ -1483,7 +1483,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q1',
         label: '(1) 위 보기 중 데이터베이스 설계 시 고려할 사항(유지 목표)으로 적합하지 않은 것은?',
-        placeholder: '예: 데이터 종속성',
+        placeholder: '정답 입력',
         modelAnswer: '데이터 종속성',
         matchMode: 'exact',
         accepted: ['데이터 종속성', '데이터종속성', '종속성']
@@ -1491,7 +1491,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q2',
         label: '(2) (1)번과 반대로, 데이터베이스가 응용 프로그램에 영향을 받지 않도록 유지해야 하는 성질은 무엇인가?',
-        placeholder: '예: 데이터 독립성',
+        placeholder: '정답 입력',
         modelAnswer: '데이터 독립성',
         matchMode: 'exact',
         accepted: ['데이터 독립성', '데이터독립성', '독립성']
@@ -1510,7 +1510,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'ans',
         label: '설계 단계 입력',
-        placeholder: '예: 물리적 설계',
+        placeholder: '정답 입력',
         modelAnswer: '물리적 설계',
         matchMode: 'exact',
         accepted: ['물리적 설계', '물리적설계', '물리 설계', '물리적 설계 단계']
@@ -1535,7 +1535,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'a',
         label: 'Ⓐ 빈칸',
-        placeholder: '예: 개념적 설계',
+        placeholder: '정답 입력',
         modelAnswer: '개념적 설계',
         matchMode: 'exact',
         accepted: ['개념적 설계', '개념적설계', '개념 설계', '개념적 설계 단계']
@@ -1543,7 +1543,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'b',
         label: 'Ⓑ 빈칸',
-        placeholder: '예: 논리적 설계',
+        placeholder: '정답 입력',
         modelAnswer: '논리적 설계',
         matchMode: 'exact',
         accepted: ['논리적 설계', '논리적설계', '논리 설계', '논리적 설계 단계']
@@ -1578,7 +1578,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'ans',
         label: '독립적인 릴레이션으로 표현해야 하는 항목 모두 입력',
-        placeholder: '예: A, B, C, R2',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: 'A, B, C, R2',
         matchMode: 'keywords',
         keywordGroups: [['a'], ['b'], ['c'], ['r2']]
@@ -1607,7 +1607,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'ans',
         label: '학생 릴레이션의 모든 속성 입력',
-        placeholder: '예: 학번, 이름, 지도교수ID, 지도내용, 멘토학번, 멘토링내용',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: '학번, 이름, 지도교수ID, 지도내용, 멘토학번, 멘토링내용',
         matchMode: 'keywords',
         keywordGroups: [['학번'], ['이름'], ['지도교수'], ['지도내용'], ['멘토'], ['멘토링내용']]
@@ -1662,7 +1662,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q1',
         label: '(1) 방향과 카디널리티',
-        placeholder: '예: 부서에서 직원 쪽으로 1:N 관계',
+        placeholder: '핵심 내용을 포함해 서술',
         modelAnswer: '부서에서 직원 쪽으로 1:N 관계',
         matchMode: 'keywords',
         keywordGroups: [['부서'], ['직원'], ['1:n', '1 : n', '일대다', '1:다']]
@@ -1670,7 +1670,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q2',
         label: '(2) 개체 2가지',
-        placeholder: '예: 회원, 도서',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: '회원, 도서',
         matchMode: 'keywords',
         keywordGroups: [['회원'], ['도서']]
@@ -1678,7 +1678,7 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q3',
         label: '(3) 관계의 속성 2가지',
-        placeholder: '예: 수강학기, 성적',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
         modelAnswer: '수강학기, 성적',
         matchMode: 'keywords',
         keywordGroups: [['수강학기'], ['성적']]
@@ -1686,12 +1686,219 @@ DELETE FROM 부서 WHERE 부서코드 = 'P2';`
       {
         key: 'q4',
         label: '(4) 매핑 카디널리티와 참여 특성',
-        placeholder: '예: 부서:직원 = 1:N, 직원 필수 참여, 부서 선택 참여',
+        placeholder: '핵심 내용을 포함해 서술',
         modelAnswer: '부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여',
         matchMode: 'keywords',
         keywordGroups: [['1:n', '1 : n', 'n:1', 'n : 1', '일대다'], ['직원'], ['필수'], ['부서'], ['선택']]
       }
     ],
     explanation: '(1) 부서(1)→직원(N) 관계, (2) 개체는 `회원, 도서`, (3) 수강 관계의 속성은 `수강학기, 성적`, (4) `부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여`입니다.'
+  }
+];
+
+
+window.CONCEPT_NOTES = [
+  // --- Ch.05 (5 cards) ---
+  {
+    id: 'c05-1',
+    ch: '05',
+    badge: 'Ch.05 · 01',
+    title: '릴레이션 기본 용어 & 스키마 vs 인스턴스',
+    bullets: [
+      '릴레이션(테이블)의 행은 [[투플(tuple)]], 열은 [[속성(attribute)]]이라 부른다.',
+      '릴레이션의 전체 속성 개수는 [[차수(degree)]], 전체 투플 개수는 [[카디널리티(cardinality)]]이다.',
+      '하나의 속성이 가질 수 있는 모든 원자 값들의 집합을 [[도메인(domain)]]이라 하며, 삽입 가능한 최대 투플 수는 각 속성 도메인 크기의 곱이다.',
+      '릴레이션 스키마(내포)는 논리적 구조로서 [[정적]]인 특징이 있고, 릴레이션 인스턴스(외연)는 시점별 투플 집합으로서 [[동적]]인 특징이 있다.'
+    ],
+    relatedId: 9
+  },
+  {
+    id: 'c05-2',
+    ch: '05',
+    badge: 'Ch.05 · 02',
+    title: '릴레이션 4대 특성 & NULL의 의미',
+    bullets: [
+      '투플의 유일성: 하나의 릴레이션에는 [[중복 투플 불가]] (모든 투플은 서로 다른 값을 가진다).',
+      '순서 무관성: 하나의 릴레이션에서 [[투플 순서와 속성 순서 모두 무의미]]하다.',
+      '속성의 원자성: 모든 속성의 값은 더는 분해할 수 없는 [[원자 값]]만 허용된다 (예: 자격증 여러 개를 한 칸에 쉼표로 나열하면 위배).',
+      '널(NULL) 값: 아직 모르거나 적합한 값이 없음을 뜻하며, [[숫자 0이나 공백 문자와 같은 의미가 아니다]].'
+    ],
+    relatedId: 13
+  },
+  {
+    id: 'c05-3',
+    ch: '05',
+    badge: 'Ch.05 · 03',
+    title: '키(Key) 체계 완전 정복',
+    bullets: [
+      '[[슈퍼키]]: 투플에 대해 유일성은 만족하지만 최소성은 만족시키지 못할 수 있는 속성 집합 (모든 후보키는 슈퍼키지만 역은 성립 X).',
+      '[[후보키]]: [[유일성과 최소성]]을 모두 만족하는 속성 집합.',
+      '[[기본키(PK)]]: 후보키 중 검색·정렬을 위해 대표로 선택된 키 / [[대체키]]: 기본키로 선택되지 못한 나머지 후보키.',
+      '[[외래키(FK)]]: 다른(또는 자기 자신) 릴레이션의 기본키를 참조하는 키. 대응 기본키와 [[도메인은 같아야 하지만 이름은 달라도 됨]]. 기본키로 사용 가능하며, [[NULL 값 허용]] 가능.',
+      '[[자연키]]는 업무상 의미를 가진 속성 키, [[대리키]]는 식별을 위해 시스템이 별도로 부여한 키이다.'
+    ],
+    relatedId: 14
+  },
+  {
+    id: 'c05-4',
+    ch: '05',
+    badge: 'Ch.05 · 04',
+    title: '무결성 제약조건 2대 핵심',
+    bullets: [
+      '[[개체 무결성 제약조건]]: 기본키를 구성하는 모든 속성은 [[널(NULL) 값을 가질 수 없고]] 중복될 수 없다.',
+      '[[참조 무결성 제약조건]]: 외래키는 참조할 수 없는 값을 가질 수 없다 (참조되는 릴레이션의 기본키 값과 일치하거나 NULL이어야 함).',
+      '단, 기본키가 아닌 일반 속성(예: 보유 자격증)에 NULL이 들어가는 것은 개체 무결성 위배가 아니다.'
+    ],
+    relatedId: 16
+  },
+  {
+    id: 'c05-5',
+    ch: '05',
+    badge: 'Ch.05 · 05',
+    title: '참조 무결성 제약조건 검사 연산 표',
+    bullets: [
+      '외래키 측(참조하는 릴레이션)은 새로운 값을 넣거나 바꿀 때([[Insert, Update]]) 존재 여부를 검사한다.',
+      '기본키 측(참조되는 릴레이션)은 기존 값을 지우거나 바꿀 때([[Delete, Update]]) 참조 중인 자식이 있는지 검사한다.'
+    ],
+    table: {
+      headers: ['구분', 'Insert', 'Delete', 'Update'],
+      rows: [
+        ['참조되는 기본키 측', '✕', '◯ (검사)', '◯ (검사)'],
+        ['외래키 측 (참조하는 측)', '◯ (검사)', '✕', '◯ (검사)']
+      ]
+    },
+    relatedId: 20
+  },
+
+  // --- Ch.07 (6 cards) ---
+  {
+    id: 'c07-1',
+    ch: '07',
+    badge: 'Ch.07 · 01',
+    title: 'DDL vs DML 분류 & 테이블 구조 변경',
+    bullets: [
+      '데이터 정의어(DDL): 테이블 스키마를 생성·변경·제거하는 [[CREATE, ALTER, DROP]].',
+      '데이터 조작어(DML): 투플을 조회·삽입·수정·삭제하는 [[SELECT, INSERT, UPDATE, DELETE]].',
+      '누락된 속성 추가: [[ALTER TABLE 테이블명 ADD 속성명 데이터타입;]] (최대 N글자 가변 문자열은 VARCHAR(N)).',
+      '오라클에서 참조 제약조건과 함께 테이블 삭제: DROP TABLE 테이블명 [[CASCADE CONSTRAINTS]];.'
+    ],
+    relatedId: 24
+  },
+  {
+    id: 'c07-2',
+    ch: '07',
+    badge: 'Ch.07 · 02',
+    title: 'CREATE TABLE 제약조건 & 외래키 옵션',
+    bullets: [
+      '기본값 지정은 [[DEFAULT]], 값의 범위나 조건 제약은 [[CHECK]], 외래키 지정은 [[FOREIGN KEY]] 키워드를 사용한다.',
+      '외래키 ON DELETE / ON UPDATE 옵션으로 가능한 4가지: [[CASCADE, SET NULL, SET DEFAULT, NO ACTION]] (주의: [[CHECK는 옵션 불가]]).',
+      '[[ON DELETE CASCADE]]가 설정된 경우 부모 투플이 삭제되면 이를 참조하던 자식 투플도 연쇄 삭제된다.'
+    ],
+    relatedId: 26
+  },
+  {
+    id: 'c07-3',
+    ch: '07',
+    badge: 'Ch.07 · 03',
+    title: 'SELECT 논리적 실행 순서 · 패턴 · NULL',
+    bullets: [
+      '논리적 처리 순서: [[FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY]] (가장 먼저 처리되는 절은 FROM 절).',
+      '중복 제거는 [[DISTINCT]] 키워드를 사용하며, 다중 정렬 시 콤마(,)로 우선순위(ASC/DESC)를 나열한다.',
+      '문자열 패턴 비교: `_`는 임의의 1글자, `%`는 0글자 이상 (예: [[LIKE \'_T%\']]는 두 번째 문자가 T인 문자열).',
+      '널(NULL) 비교는 `= NULL`이나 `!= NULL`이 아니라 반드시 [[IS NULL / IS NOT NULL]]을 사용한다.'
+    ],
+    relatedId: 28
+  },
+  {
+    id: 'c07-4',
+    ch: '07',
+    badge: 'Ch.07 · 04',
+    title: '집계함수 & GROUP BY / HAVING 함정',
+    bullets: [
+      '집계함수(SUM, AVG, MAX, MIN, COUNT) 중 모든 데이터 타입에 공통으로 사용 가능한 함수는 [[COUNT]]이다.',
+      '[[COUNT(*)]]는 NULL을 포함한 전체 행 수를 세고, [[COUNT(속성)]]은 NULL을 제외한 행 수만 센다.',
+      '그룹화 조건은 WHERE가 아니라 [[GROUP BY]]와 함께 [[HAVING]] 절에 작성해야 한다.',
+      '주의: GROUP BY를 쓸 때 SELECT 절에 [[GROUP BY에 없는 일반 속성]]을 함께 적으면 오류가 발생한다.'
+    ],
+    relatedId: 27
+  },
+  {
+    id: 'c07-5',
+    ch: '07',
+    badge: 'Ch.07 · 05',
+    title: '조인 · 부속 질의 · 관계 대수 변환',
+    bullets: [
+      '표준 내부 조인은 [[FROM A INNER JOIN B ON 조인조건]] 형식을 사용한다.',
+      '[[LEFT OUTER JOIN]]은 오른쪽과 매칭되지 않는 왼쪽 테이블의 행도 NULL로 채워 결과에 모두 포함한다.',
+      '특정 과목 미수강 학생 검색: `!=` + `IN`이 아니라 반드시 [[NOT IN]] 또는 [[NOT EXISTS]]를 사용해야 한다.',
+      '모든 값보다 큰 조건은 [[> ALL]]을 사용한다.',
+      "관계 대수 변환: [[π → SELECT, σ → WHERE, ∧ → AND]] (조건 연결 시 `'한빛', AND`처럼 쉼표 넣지 않도록 주의!)."
+    ],
+    relatedId: 34
+  },
+  {
+    id: 'c07-6',
+    ch: '07',
+    badge: 'Ch.07 · 06',
+    title: 'INSERT · UPDATE · DELETE 핵심 문법',
+    bullets: [
+      '부분 속성 삽입: [[INSERT INTO 테이블(속성1, 속성2, ...) VALUES (값1, 값2, ...);]].',
+      '조건부 수정: [[UPDATE 테이블 SET 속성1 = 값1, 속성2 = 값2 WHERE 조건;]] (기존 값 증가는 `연체료 = 연체료 + 1000`).',
+      'WHERE 절 없는 DELETE: 테이블 구조는 남고 [[저장된 모든 투플만 삭제]]된다 (DROP TABLE과 다름).',
+      'WHERE 절 없는 UPDATE: 테이블 내 [[모든 투플]]의 해당 속성 값이 일괄 수정된다.'
+    ],
+    relatedId: 29
+  },
+
+  // --- Ch.09 (4 cards) ---
+  {
+    id: 'c09-1',
+    ch: '09',
+    badge: 'Ch.09 · 01',
+    title: '데이터베이스 설계 5단계 & 설계 목표',
+    bullets: [
+      '설계 5단계 순서: [[요구 사항 분석 → 개념적 설계 → 논리적 설계 → 물리적 설계 → 구현]].',
+      '설계 시 고려 사항: 데이터 무결성, 데이터 일관성, 데이터 보안성, 회복성, 효율성 및 [[데이터 독립성]] 유지.',
+      '함정 주의: [[데이터 종속성]]은 설계 시 유지해야 할 목표가 아니다 (반대로 독립성을 유지해야 함).'
+    ],
+    relatedId: 44
+  },
+  {
+    id: 'c09-2',
+    ch: '09',
+    badge: 'Ch.09 · 02',
+    title: '설계 단계별 핵심 산출물 구분',
+    bullets: [
+      '[[개념적 설계]]: 사용자의 요구 사항을 특정 DBMS에 독립적인 개념적 스키마([[E-R 다이어그램]])로 표현한다.',
+      '[[논리적 설계]]: 개념적 구조로부터 특정 목표 DBMS가 처리할 수 있는 [[논리적 스키마(릴레이션 스키마)]]를 생성한다.',
+      '[[물리적 설계]]: 저장 장치에 실제로 저장하기 위한 [[저장 레코드 형식, 인덱스 구조, 접근 경로]] 등을 결정한다.',
+      '[[구현]]: 목표 DBMS에서 SQL(DDL 등) 문을 실행하여 실제 데이터베이스를 생성한다.'
+    ],
+    relatedId: 47
+  },
+  {
+    id: 'c09-3',
+    ch: '09',
+    badge: 'Ch.09 · 03',
+    title: 'E-R 다이어그램 → 릴레이션 변환 규칙',
+    bullets: [
+      '모든 [[개체(Entity)]]는 각각 독립적인 릴레이션으로 변환한다.',
+      '[[1:N 관계]]는 별도 릴레이션을 만들지 않고, [[N측 개체 릴레이션에 1측 기본키(외래키)와 관계의 속성을 통합]]한다.',
+      '[[N:M 관계]]는 반드시 [[별도의 독립적인 릴레이션]]으로 표현하며, 양쪽 기본키를 외래키이자 복합 기본키로 사용한다.',
+      '자기 자신을 참조하는 1:N 순환 관계(예: 멘토-멘티) 역시 N측 릴레이션에 외래키(`멘토학번`)와 관계 속성을 포함한다.'
+    ],
+    relatedId: 48
+  },
+  {
+    id: 'c09-4',
+    ch: '09',
+    badge: 'Ch.09 · 04',
+    title: '요구 사항 분석: 개체 · 관계 속성 · 참여 특성',
+    bullets: [
+      '독립적으로 관리되는 핵심 대상은 [[개체(Entity)]]이다 (예: 도서관의 회원, 도서).',
+      '두 개체가 관계를 맺을 때 비로소 발생하는 정보는 [[관계의 속성]]이다 (예: 수강 관계의 수강학기, 성적).',
+      '매핑 카디널리티가 `1:N`일 때 "반드시 소속되어야 한다"는 [[필수 참여]], "없을 수도 있다"는 [[선택 참여]]로 판별한다.'
+    ],
+    relatedId: 50
   }
 ];

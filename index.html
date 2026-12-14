@@ -20,6 +20,7 @@
         <a href="#sec-ch05" class="nav-link">01 관계 모델</a>
         <a href="#sec-ch07" class="nav-link">02 SQL</a>
         <a href="#sec-ch09" class="nav-link">03 DB 설계</a>
+        <a href="#concept-lab" class="nav-link">개념 공부</a>
         <a href="#quiz-arena" class="nav-link">퀴즈 아레나</a>
       </div>
 
@@ -150,9 +151,14 @@
             <span class="keyword-chip">슈퍼키 · 후보키 · 외래키</span>
             <span class="keyword-chip">개체 · 참조 무결성</span>
           </div>
-          <button type="button" class="btn btn-editorial-cta" data-jump-chapter="05">
-            Ch.05 18문항 바로 풀기 →
-          </button>
+          <div class="editorial-cta-row">
+            <button type="button" class="btn btn-editorial-cta" data-jump-chapter="05">
+              Ch.05 18문항 바로 풀기 →
+            </button>
+            <button type="button" class="btn btn-editorial-sub" data-jump-concept="05">
+              📖 개념 요약 보기
+            </button>
+          </div>
         </div>
 
         <div class="editorial-visual" data-parallax-speed="1">
@@ -187,9 +193,14 @@
             <span class="keyword-chip">LEFT OUTER JOIN</span>
             <span class="keyword-chip">NOT EXISTS · ALL</span>
           </div>
-          <button type="button" class="btn btn-editorial-cta" data-jump-chapter="07">
-            Ch.07 24문항 바로 풀기 →
-          </button>
+          <div class="editorial-cta-row">
+            <button type="button" class="btn btn-editorial-cta" data-jump-chapter="07">
+              Ch.07 24문항 바로 풀기 →
+            </button>
+            <button type="button" class="btn btn-editorial-sub" data-jump-concept="07">
+              📖 개념 요약 보기
+            </button>
+          </div>
         </div>
 
         <div class="editorial-visual" data-parallax-speed="1.15">
@@ -222,9 +233,14 @@
             <span class="keyword-chip">1:N · N:M 변환 규칙</span>
             <span class="keyword-chip">필수 · 선택 참여 특성</span>
           </div>
-          <button type="button" class="btn btn-editorial-cta" data-jump-chapter="09">
-            Ch.09 8문항 바로 풀기 →
-          </button>
+          <div class="editorial-cta-row">
+            <button type="button" class="btn btn-editorial-cta" data-jump-chapter="09">
+              Ch.09 8문항 바로 풀기 →
+            </button>
+            <button type="button" class="btn btn-editorial-sub" data-jump-concept="09">
+              📖 개념 요약 보기
+            </button>
+          </div>
         </div>
 
         <div class="editorial-visual" data-parallax-speed="1.05">
@@ -239,6 +255,35 @@
       </div>
     </section>
   </div>
+
+  <!-- Concept Study Hub: 핵심 개념 요약 & 빈칸 암기 -->
+  <section id="concept-lab" class="concept-section">
+    <div class="concept-inner">
+      <div class="concept-header">
+        <div class="concept-title-wrap">
+          <span class="editorial-num arena-num">📖</span>
+          <div>
+            <span class="editorial-eyebrow">CONCEPT STUDY HUB · ACTIVE RECALL</span>
+            <h2 class="concept-title">기말고사 핵심 개념 요약 &amp; 빈칸 암기</h2>
+            <p class="concept-subtitle">시험에 자주 나오는 키워드를 가리고 직접 떠올려 본 뒤, 바로 관련 문제로 넘어가 확인하세요.</p>
+          </div>
+        </div>
+        <div class="concept-toolbar">
+          <div class="segmented" id="concept-tabs" role="tablist" aria-label="개념 단원 필터">
+            <button type="button" class="seg-btn active" data-concept-ch="all">전체 (15)</button>
+            <button type="button" class="seg-btn" data-concept-ch="05">Ch.05 관계 모델 (5)</button>
+            <button type="button" class="seg-btn" data-concept-ch="07">Ch.07 SQL (6)</button>
+            <button type="button" class="seg-btn" data-concept-ch="09">Ch.09 DB 설계 (4)</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-toggle-blind">
+            🙈 핵심 키워드 가리기 (암기 모드)
+          </button>
+        </div>
+      </div>
+
+      <div id="concept-grid" class="concept-grid"></div>
+    </div>
+  </section>
 
   <!-- Section 04: Interactive Quiz Arena -->
   <section id="quiz-arena" class="arena-section">
