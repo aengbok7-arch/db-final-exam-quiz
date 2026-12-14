@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DB.LAB · 데이터베이스 개론 기말고사 3D 퀴즈 랩</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Translucent Pill Navigation -->
+  <header class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="주 내비게이션">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-badge">DB</span>
+        <span class="brand-wordmark">DB.LAB</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#hero" class="nav-link">홈</a>
+        <a href="#sec-ch05" class="nav-link">01 관계 모델</a>
+        <a href="#sec-ch07" class="nav-link">02 SQL</a>
+        <a href="#sec-ch09" class="nav-link">03 DB 설계</a>
+        <a href="#quiz-arena" class="nav-link">퀴즈 아레나</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="stat-pill" title="진행률">
+          <span class="stat-label">풀이</span>
+          <strong id="header-progress">0 / 45</strong>
+        </div>
+        <div class="stat-pill stat-pill-score" title="현재 점수">
+          <span class="stat-label">정답</span>
+          <strong id="header-score">0 / 45</strong>
+        </div>
+        <div class="stat-pill stat-pill-timer hidden" id="timer-pill" title="시험 경과 시간">
+          <span class="stat-label">시간</span>
+          <strong id="header-timer">00:00</strong>
+        </div>
+        <button type="button" class="btn btn-glass-warn" id="btn-open-traps">
+          ⚠️ 함정 노트
+        </button>
+        <button type="button" class="btn btn-icon-pill" id="btn-theme" aria-label="테마 전환" title="다크/라이트 모드">
+          🌙
+        </button>
+        <button type="button" class="btn btn-pill-cta" id="btn-nav-exam">
+          시험 시작 →
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Depth-Layered 3D Parallax Hero (KERNEL / UNFOLD Inspired) -->
+  <section id="hero" class="hero-stage mood-sand">
+    <!-- Layer 0: Deep Backdrop -->
+    <div class="hero-backdrop-layer" id="hero-backdrop-layer">
+      <img
+        src="assets/hero-backdrop.png"
+        alt="사막 능선 미니멀 건축 배경"
+        class="hero-backdrop-img"
+        id="hero-backdrop-img"
+      />
+      <div class="hero-ambient-tint" id="hero-ambient-tint"></div>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <!-- Layer 1: Mid-Back Giant Display Typography (Behind 3D Object) -->
+    <div class="hero-display-layer" id="hero-display-layer" aria-hidden="true">
+      <span class="hero-display-kicker" id="hero-display-kicker">CHAPTER 05 · RELATIONAL DATA MODEL</span>
+      <div class="hero-display-word" id="hero-display-word">RELATIONAL</div>
+    </div>
+
+    <!-- Layer 2: Foreground Transparent 3D Sculpture -->
+    <div class="hero-object-layer" id="hero-object-layer">
+      <div class="hero-object-frame" id="hero-object-frame">
+        <img
+          src="assets/obj-ch05-relation-cutout.png"
+          alt="관계 데이터 모델 3D 오브젝트"
+          class="hero-3d-img"
+          id="hero-3d-img"
+        />
+      </div>
+    </div>
+
+    <!-- Layer 3: Floating Frosted-Glass UI Cards -->
+    <div class="hero-ui-layer">
+      <div class="hero-glass-card hero-info-card">
+        <span class="editorial-tag">2026 기말고사 유형변형</span>
+        <h1 class="hero-card-title">데이터베이스 개론 3D 퀴즈 랩</h1>
+        <p class="hero-card-sub">Ch.05 관계 모델 · Ch.07 SQL · Ch.09 설계 · 총 45문항</p>
+        <div class="hero-card-ctas">
+          <button type="button" class="btn btn-hero-white" id="btn-hero-study">
+            바로 문제 풀기 →
+          </button>
+          <button type="button" class="btn btn-hero-glass" id="btn-hero-exam">
+            실전 시험 모드
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-glass-card hero-swatch-card">
+        <div class="swatch-header">
+          <span class="swatch-title">테마 &amp; 핵심 챕터</span>
+          <span class="swatch-active-name" id="swatch-active-name">Sand · Ch.05</span>
+        </div>
+        <div class="swatch-grid" id="swatch-grid">
+          <button type="button" class="swatch-btn active" data-swatch="sand">
+            <span class="swatch-thumb-wrap">
+              <img src="assets/obj-ch05-relation-cutout.png" alt="Sand Ch.05" class="swatch-thumb" />
+            </span>
+            <span class="swatch-label">Sand · Ch.05</span>
+          </button>
+          <button type="button" class="swatch-btn" data-swatch="aegean">
+            <span class="swatch-thumb-wrap">
+              <img src="assets/obj-ch07-sql-cutout.png" alt="Aegean Ch.07" class="swatch-thumb" />
+            </span>
+            <span class="swatch-label">Aegean · Ch.07</span>
+          </button>
+          <button type="button" class="swatch-btn" data-swatch="graphite">
+            <span class="swatch-thumb-wrap">
+              <img src="assets/obj-ch09-design-cutout.png" alt="Graphite Ch.09" class="swatch-thumb" />
+            </span>
+            <span class="swatch-label">Graphite · Ch.09</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <a href="#sec-ch05" class="hero-scroll-pill" id="btn-scroll-down">
+      Scroll Down ↓
+    </a>
+  </section>
+
+  <!-- Scroll-Animated Editorial Chapters (01, 02, 03 — Maison Crumbs Inspired) -->
+  <div class="editorial-flow">
+    <!-- Chapter 05 -->
+    <section id="sec-ch05" class="editorial-section">
+      <div class="editorial-inner">
+        <div class="editorial-copy">
+          <div class="editorial-num-row">
+            <span class="editorial-num">01</span>
+            <span class="editorial-eyebrow">CHAPTER 05 · RELATIONAL MODEL</span>
+          </div>
+          <h2 class="editorial-heading">릴레이션의 구조와<br />무결성 제약조건</h2>
+          <p class="editorial-desc">
+            투플·속성·도메인·차수·카디널리티의 정확한 정의부터 슈퍼키·후보키·기본키·외래키의 포함 관계,
+            그리고 개체·참조 무결성을 위반하는 삽입·삭제·수정 연산까지 완벽하게 점검합니다.
+          </p>
+          <div class="keyword-chips">
+            <span class="keyword-chip">차수 vs 카디널리티</span>
+            <span class="keyword-chip">슈퍼키 · 후보키 · 외래키</span>
+            <span class="keyword-chip">개체 · 참조 무결성</span>
+          </div>
+          <button type="button" class="btn btn-editorial-cta" data-jump-chapter="05">
+            Ch.05 17문항 바로 풀기 →
+          </button>
+        </div>
+
+        <div class="editorial-visual" data-parallax-speed="1">
+          <div class="editorial-glow glow-sand"></div>
+          <img
+            src="assets/obj-ch05-relation-cutout.png"
+            alt="Ch.05 관계 데이터 모델 3D 조형물"
+            class="editorial-3d-obj parallax-obj"
+            data-parallax-dir="1"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 07 -->
+    <section id="sec-ch07" class="editorial-section editorial-alt">
+      <div class="editorial-inner editorial-reverse">
+        <div class="editorial-copy">
+          <div class="editorial-num-row">
+            <span class="editorial-num">02</span>
+            <span class="editorial-eyebrow">CHAPTER 07 · SQL &amp; RELATIONAL ALGEBRA</span>
+          </div>
+          <h2 class="editorial-heading">DDL · DML 실전 쿼리와<br />조인 · 집계 마스터</h2>
+          <p class="editorial-desc">
+            <code class="inline-code">CREATE / ALTER / DROP</code>과 <code class="inline-code">ON DELETE CASCADE</code>,
+            관계 대수(π, σ)의 SQL 변환, <code class="inline-code">COUNT(*) vs COUNT(속성)</code>,
+            <code class="inline-code">LEFT OUTER JOIN</code>, <code class="inline-code">GROUP BY · HAVING</code>,
+            부속 질의(<code class="inline-code">IN / NOT EXISTS / ALL</code>)를 집중 훈련합니다.
+          </p>
+          <div class="keyword-chips">
+            <span class="keyword-chip">GROUP BY · HAVING</span>
+            <span class="keyword-chip">LEFT OUTER JOIN</span>
+            <span class="keyword-chip">NOT EXISTS · ALL</span>
+          </div>
+          <button type="button" class="btn btn-editorial-cta" data-jump-chapter="07">
+            Ch.07 21문항 바로 풀기 →
+          </button>
+        </div>
+
+        <div class="editorial-visual" data-parallax-speed="1.15">
+          <div class="editorial-glow glow-aegean"></div>
+          <img
+            src="assets/obj-ch07-sql-cutout.png"
+            alt="Ch.07 SQL 3D 조형물"
+            class="editorial-3d-obj parallax-obj"
+            data-parallax-dir="-1"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 09 -->
+    <section id="sec-ch09" class="editorial-section">
+      <div class="editorial-inner">
+        <div class="editorial-copy">
+          <div class="editorial-num-row">
+            <span class="editorial-num">03</span>
+            <span class="editorial-eyebrow">CHAPTER 09 · DATABASE DESIGN</span>
+          </div>
+          <h2 class="editorial-heading">설계 5단계와<br />E-R → 릴레이션 변환</h2>
+          <p class="editorial-desc">
+            요구 사항 분석에서 구현까지의 5단계 핵심 산출물, 1:N과 N:M 관계의 릴레이션 변환 규칙,
+            그리고 필수·선택 참여 특성과 관계의 속성을 실전 요구 사항으로 판별합니다.
+          </p>
+          <div class="keyword-chips">
+            <span class="keyword-chip">설계 5단계 순서</span>
+            <span class="keyword-chip">1:N · N:M 변환 규칙</span>
+            <span class="keyword-chip">필수 · 선택 참여 특성</span>
+          </div>
+          <button type="button" class="btn btn-editorial-cta" data-jump-chapter="09">
+            Ch.09 7문항 바로 풀기 →
+          </button>
+        </div>
+
+        <div class="editorial-visual" data-parallax-speed="1.05">
+          <div class="editorial-glow glow-graphite"></div>
+          <img
+            src="assets/obj-ch09-design-cutout.png"
+            alt="Ch.09 데이터베이스 설계 3D 조형물"
+            class="editorial-3d-obj parallax-obj"
+            data-parallax-dir="1"
+          />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Section 04: Interactive Quiz Arena -->
+  <section id="quiz-arena" class="arena-section">
+    <div class="arena-header-banner">
+      <div class="arena-banner-inner">
+        <div class="arena-banner-left">
+          <span class="editorial-num arena-num">04</span>
+          <div>
+            <span class="editorial-eyebrow">INTERACTIVE QUIZ ARENA</span>
+            <h2 class="arena-title">기말고사 유형변형 실전 문제은행</h2>
+          </div>
+        </div>
+        <div class="arena-banner-note">
+          원본 45문항 · 정답 보존 / 유형 변형 · 자동 저장
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <div class="toolbar-group" role="group" aria-label="학습 모드">
+          <span class="group-label">모드</span>
+          <div class="segmented" id="mode-switch">
+            <button type="button" class="seg-btn active" data-mode="study">바로 채점 학습</button>
+            <button type="button" class="seg-btn" data-mode="exam">실전 시험</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group" role="group" aria-label="문항 유형 필터">
+          <span class="group-label">유형</span>
+          <div class="segmented" id="type-filter">
+            <button type="button" class="seg-btn active" data-type="all">전체 (45)</button>
+            <button type="button" class="seg-btn" data-type="mc">객관식 (20)</button>
+            <button type="button" class="seg-btn" data-type="short">단답형 (25)</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group" role="group" aria-label="단원 필터">
+          <span class="group-label">단원</span>
+          <select id="chapter-filter" class="select-control" aria-label="단원 선택">
+            <option value="all">전체 단원</option>
+            <option value="05">Ch.05 관계 데이터 모델</option>
+            <option value="07">Ch.07 SQL</option>
+            <option value="09">Ch.09 데이터베이스 설계</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-outline" id="btn-wrong-only">
+            오답만 보기 (<span id="wrong-count">0</span>)
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-shuffle">
+            문제 섞기
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset">
+            전체 초기화
+          </button>
+          <button type="button" class="btn btn-primary hidden" id="btn-submit-exam">
+            시험 제출 및 채점
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-layout">
+      <section class="workspace">
+        <div id="quiz-view">
+          <div id="empty-state" class="card empty-state hidden">
+            <h2>표시할 문제가 없습니다</h2>
+            <p id="empty-state-msg">선택한 필터 조건에 해당하는 문항이 없습니다.</p>
+            <button type="button" class="btn btn-primary" id="btn-clear-filters">필터 초기화</button>
+          </div>
+
+          <article id="question-card" class="card question-card">
+            <div class="q-meta-row">
+              <div class="q-badges">
+                <span class="badge badge-num" id="q-number">Q01</span>
+                <span class="badge badge-part" id="q-part">PART 1 · 객관식</span>
+                <span class="badge badge-chapter" id="q-chapter">Ch.05 관계 데이터 모델</span>
+                <span class="badge badge-source" id="q-source">원본 Ch05-24</span>
+              </div>
+              <div class="q-position" id="q-position">1 / 45</div>
+            </div>
+
+            <h2 class="q-prompt" id="q-prompt"></h2>
+
+            <div id="q-stimulus" class="q-stimulus hidden"></div>
+
+            <div id="q-mc-area" class="q-mc-area hidden"></div>
+
+            <div id="q-short-area" class="q-short-area hidden"></div>
+
+            <div id="q-feedback" class="q-feedback hidden">
+              <div class="feedback-header">
+                <div class="feedback-status" id="feedback-status"></div>
+                <div class="self-grade-controls hidden" id="self-grade-controls">
+                  <span class="self-grade-label">자가 채점:</span>
+                  <button type="button" class="btn btn-xs btn-success-outline" id="btn-mark-correct">맞음 처리</button>
+                  <button type="button" class="btn btn-xs btn-danger-outline" id="btn-mark-wrong">틀림 처리</button>
+                </div>
+              </div>
+              <div class="feedback-answer" id="feedback-answer"></div>
+              <div class="feedback-explanation" id="feedback-explanation"></div>
+            </div>
+
+            <div class="q-nav-footer">
+              <button type="button" class="btn btn-outline" id="btn-prev">← 이전 문제</button>
+              <div class="kbd-hint">단축키: <kbd>←</kbd> <kbd>→</kbd> 이동 · 객관식 <kbd>1</kbd>~<kbd>4</kbd> · 단답형 <kbd>Enter</kbd> 채점</div>
+              <button type="button" class="btn btn-primary" id="btn-next">다음 문제 →</button>
+            </div>
+          </article>
+        </div>
+
+        <section id="result-view" class="card result-view hidden">
+          <div class="result-header">
+            <div>
+              <span class="badge badge-part">실전 시험 결과 리포트</span>
+              <h2 class="result-title">채점 결과 요약</h2>
+              <p class="result-subtitle" id="result-subtitle"></p>
+            </div>
+            <div class="result-score-box">
+              <div class="result-big-score" id="result-big-score">0 / 45</div>
+              <div class="result-pct" id="result-pct">0%</div>
+            </div>
+          </div>
+
+          <div class="result-breakdown-grid" id="result-breakdown"></div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-review-wrong">오답만 다시 풀기</button>
+            <button type="button" class="btn btn-outline" id="btn-back-to-quiz">문제로 돌아가기</button>
+          </div>
+
+          <div class="result-wrong-section">
+            <h3>오답 및 미응시 문항 목록</h3>
+            <div id="result-wrong-list" class="result-wrong-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card omr-card">
+          <div class="omr-header">
+            <h3>OMR 문항 탐색기</h3>
+            <span class="omr-legend-mini" id="omr-filter-info">45문항</span>
+          </div>
+          <div class="omr-legend">
+            <span class="legend-item"><i class="dot dot-unanswered"></i>미풀이</span>
+            <span class="legend-item"><i class="dot dot-answered"></i>입력됨</span>
+            <span class="legend-item"><i class="dot dot-correct"></i>정답</span>
+            <span class="legend-item"><i class="dot dot-wrong"></i>오답</span>
+          </div>
+          <div class="omr-grid" id="omr-grid"></div>
+        </div>
+
+        <div class="card accuracy-card">
+          <h3>단원별 정답 현황</h3>
+          <div id="chapter-stats" class="chapter-stats"></div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- 필기 함정 노트 모달 -->
+  <div id="trap-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trap-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="trap-modal-title">⚠️ 원본 사진 필기 함정 노트</h2>
+          <p class="modal-desc">교재 사진의 연필 체크와 실제 정답이 달랐던 핵심 함정 포인트 4가지입니다.</p>
+        </div>
+        <button type="button" class="btn btn-icon" id="btn-close-traps" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="trap-list"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="btn-close-traps-bottom">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
