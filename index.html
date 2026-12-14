@@ -3,307 +3,847 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DB.LAB · 데이터베이스 개론 기말고사 3D 퀴즈 랩</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>데이터베이스 개론 기말고사 문제은행 &amp; 개념 요약</title>
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-code: #0f172a;
+      --text-code: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1b2640;
+      --surface-code: #080d18;
+      --text-code: #e2e8f0;
+      --border: #253352;
+      --border-strong: #364970;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(16, 185, 129, 0.4);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --danger-border: rgba(239, 68, 68, 0.4);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --warning-border: rgba(245, 158, 11, 0.4);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, "D2Coding", monospace;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .main-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .main-tab-btn:hover {
+      color: var(--text);
+    }
+
+    .main-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .stat-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--text-soft);
+      font-size: 11.5px;
+    }
+
+    .stat-pill-score strong { color: var(--primary); }
+    .stat-pill-timer { cursor: default; }
+    .stat-pill-timer strong { color: var(--warning); font-variant-numeric: tabular-nums; }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .btn-outline.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-outline:hover,
+    .btn-danger-outline.is-active-grade {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-success-outline {
+      background: transparent;
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .btn-success-outline:hover,
+    .btn-success-outline.is-active-grade {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .btn-icon {
+      padding: 6px 11px;
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: var(--text);
+      border-radius: 999px;
+    }
+
+    .btn-xs { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+
+    /* Containers */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .select-control {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .toolbar-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiz Layout */
+    .main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-card { padding: 24px 26px; }
+
+    .q-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-num { background: var(--primary); color: #fff; }
+    .badge-part { background: var(--primary-soft); color: var(--primary); }
+    .badge-chapter { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-source { background: var(--surface-alt); color: var(--text-soft); border: 1px dashed var(--border-strong); }
+    .q-position { font-size: 13px; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+
+    .q-prompt {
+      margin: 0 0 18px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .inline-code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      color: var(--primary);
+    }
+
+    /* Stimulus */
+    .q-stimulus { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+
+    .stimulus-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+
+    .stimulus-box ul { margin: 0; padding-left: 20px; }
+    .stimulus-box li + li { margin-top: 4px; }
+    .stimulus-title { font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 8px; }
+
+    .tables-wrap { display: flex; gap: 16px; flex-wrap: wrap; }
+    .table-block { flex: 1 1 240px; overflow-x: auto; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      text-align: center;
+    }
+
+    .data-table th { background: var(--primary-soft); color: var(--text); font-weight: 700; }
+    .pk-col { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+
+    .sql-pre {
+      margin: 0;
+      background: var(--surface-code);
+      color: var(--text-code);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .algebra-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      font-size: 17px;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    }
+
+    .er-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .er-entity { padding: 6px 16px; border: 2px solid var(--primary); background: var(--surface); font-weight: 700; border-radius: 4px; }
+    .er-rel { padding: 5px 14px; border: 2px solid var(--warning); background: var(--warning-soft); font-weight: 700; border-radius: 999px; }
+    .er-card { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+
+    /* Multiple Choice */
+    .q-mc-area { display: flex; flex-direction: column; gap: 10px; }
+
+    .mc-option {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: all 0.15s ease;
+    }
+
+    .mc-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mc-option.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .mc-option.is-correct { border-color: var(--success); background: var(--success-soft); }
+    .mc-option.is-wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .mc-option:disabled { cursor: default; }
+
+    .mc-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mc-option.selected .mc-num { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .mc-option.is-correct .mc-num { background: var(--success); border-color: var(--success); color: #fff; }
+    .mc-option.is-wrong .mc-num { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .mc-body { flex: 1; min-width: 0; }
+
+    .mc-code {
+      margin: 0;
+      background: var(--surface-code);
+      color: var(--text-code);
+      padding: 10px 12px;
+      border-radius: 7px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Short Answer */
+    .q-short-area { display: flex; flex-direction: column; gap: 12px; }
+    .short-field { display: flex; flex-direction: column; gap: 6px; }
+    .short-field label { font-size: 13.5px; font-weight: 700; color: var(--text-muted); }
+
+    .short-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .short-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .short-input.field-correct { border-color: var(--success); background: var(--success-soft); }
+    .short-input.field-wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+    .short-actions { display: flex; align-items: center; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+    .exam-hint-note {
+      font-size: 13px;
+      color: var(--text-soft);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Feedback */
+    .q-feedback {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .q-feedback.correct { background: var(--success-soft); border-color: var(--success-border); }
+    .q-feedback.wrong { background: var(--danger-soft); border-color: var(--danger-border); }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .feedback-status { font-size: 15.5px; font-weight: 800; }
+    .q-feedback.correct .feedback-status { color: var(--success); }
+    .q-feedback.wrong .feedback-status { color: var(--danger); }
+
+    .self-grade-controls { display: flex; align-items: center; gap: 6px; }
+    .self-grade-label { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+    .feedback-answer { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+    .feedback-explanation { font-size: 14px; color: var(--text-muted); }
+
+    /* Footer Nav */
+    .q-nav-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint { font-size: 12px; color: var(--text-soft); }
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+    }
+
+    /* Sidebar */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 76px; }
+    .omr-card, .accuracy-card { padding: 18px; }
+    .omr-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .omr-header h3, .accuracy-card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+    .omr-header h3 { margin: 0; }
+    .omr-legend-mini { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+    .omr-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 11.5px; color: var(--text-soft); }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .dot-unanswered { background: var(--surface-alt); border: 1px solid var(--border-strong); }
+    .dot-answered { background: var(--primary-soft); border: 1px solid var(--primary); }
+    .dot-correct { background: var(--success); }
+    .dot-wrong { background: var(--danger); }
+
+    .omr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+    .omr-btn {
+      padding: 7px 0;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .omr-btn:hover { border-color: var(--primary); }
+    .omr-btn.is-answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .omr-btn.is-correct { background: var(--success); border-color: var(--success); color: #fff; }
+    .omr-btn.is-wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .omr-btn.is-current { box-shadow: 0 0 0 2.5px var(--text); }
+
+    .chapter-stats { display: flex; flex-direction: column; gap: 12px; }
+    .ch-stat-item { display: flex; flex-direction: column; gap: 5px; }
+    .ch-stat-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .progress-bar { height: 8px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Result View */
+    .result-view { padding: 26px; }
+    .result-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .result-title { margin: 8px 0 4px; font-size: 22px; }
+    .result-subtitle { margin: 0; color: var(--text-soft); font-size: 14px; }
+    .result-score-box { text-align: right; background: var(--primary-soft); border: 1px solid var(--primary); padding: 14px 22px; border-radius: var(--radius); }
+    .result-big-score { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .result-pct { font-size: 14px; font-weight: 700; color: var(--text-muted); }
+    .result-breakdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 20px 0; }
+    .breakdown-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+    .breakdown-card .b-label { font-size: 12.5px; color: var(--text-soft); font-weight: 700; }
+    .breakdown-card .b-val { margin-top: 4px; font-size: 19px; font-weight: 800; }
+    .result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .result-wrong-section h3 { margin: 0 0 12px; font-size: 16px; }
+    .result-wrong-list { display: flex; flex-direction: column; gap: 10px; }
+    .wrong-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface-alt); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .wrong-item-info { flex: 1; min-width: 220px; }
+    .wrong-item-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+    .wrong-item-ans { font-size: 13px; color: var(--text-soft); }
+
+    .empty-state { padding: 48px 24px; text-align: center; }
+    .empty-state h2 { margin: 0 0 8px; }
+    .empty-state p { color: var(--text-soft); margin: 0 0 18px; }
+
+    /* Concept Lab */
+    .concept-header-card {
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .concept-title { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+    .concept-subtitle { margin: 0; font-size: 13.5px; color: var(--text-soft); }
+    .concept-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .concept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .concept-card { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .concept-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .concept-card-title { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .concept-bullets { margin: 0; padding-left: 18px; font-size: 14.2px; color: var(--text-muted); line-height: 1.72; }
+    .concept-bullets li + li { margin-top: 7px; }
+    .concept-table-wrap { margin-top: 12px; overflow-x: auto; }
+    .concept-card-foot { padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+
+    .cloze-term {
+      display: inline;
+      padding: 1px 7px;
+      margin: 0 1px;
+      border-radius: 6px;
+      border: 1px solid rgba(79, 70, 229, 0.25);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.94em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cloze-term:hover { filter: brightness(0.95); }
+
+    /* Masked individually in normal mode OR masked by global blind mode */
+    .cloze-term.is-masked,
+    .concept-grid.is-blind .cloze-term:not(.is-revealed) {
+      background: var(--text);
+      color: transparent;
+      border-color: var(--text);
+      user-select: none;
+    }
+
+    .concept-grid.is-blind .cloze-term.is-revealed {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    /* Traps Tab */
+    .traps-wrap { display: flex; flex-direction: column; gap: 14px; max-width: 900px; margin: 0 auto; }
+    .traps-intro { padding: 20px 24px; }
+    .traps-intro h2 { margin: 0 0 6px; font-size: 20px; }
+    .traps-intro p { margin: 0; font-size: 14px; color: var(--text-soft); }
+
+    .trap-card {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+
+    .trap-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .trap-card-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .trap-card-desc { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    /* In-Page Confirm Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-dialog h3 { margin: 0 0 8px; font-size: 18px; }
+    .modal-dialog p { margin: 0 0 20px; font-size: 14.5px; color: var(--text-muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (max-width: 960px) {
+      .main-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .omr-grid { grid-template-columns: repeat(10, 1fr); }
+      .concept-grid { grid-template-columns: 1fr; }
+      .toolbar-actions { margin-left: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .question-card { padding: 18px 16px; }
+      .omr-grid { grid-template-columns: repeat(5, 1fr); }
+      .kbd-hint { display: none; }
+    }
+
+  </style>
 </head>
 <body>
-  <!-- Floating Translucent Pill Navigation -->
-  <header class="floating-nav-wrap">
-    <nav class="floating-nav" aria-label="주 내비게이션">
-      <a href="#hero" class="nav-brand">
-        <span class="brand-badge">DB</span>
-        <span class="brand-wordmark">DB.LAB</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#hero" class="nav-link">홈</a>
-        <a href="#sec-ch05" class="nav-link">01 관계 모델</a>
-        <a href="#sec-ch07" class="nav-link">02 SQL</a>
-        <a href="#sec-ch09" class="nav-link">03 DB 설계</a>
-        <a href="#concept-lab" class="nav-link">개념 공부</a>
-        <a href="#quiz-arena" class="nav-link">퀴즈 아레나</a>
+  <!-- 1. 상단 고정 내비게이션 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">DB</div>
+        <div>
+          <h1 class="brand-title">데이터베이스 개론 기말고사 랩</h1>
+          <p class="brand-sub">Ch.05 관계 모델 · Ch.07 SQL · Ch.09 설계 (총 50문항)</p>
+        </div>
       </div>
 
-      <div class="nav-actions">
-        <div class="stat-pill" title="진행률">
+      <nav class="main-tabs" role="tablist" aria-label="메인 메뉴">
+        <button type="button" class="main-tab-btn active" data-main-tab="quiz">📝 문제 풀기 (50)</button>
+        <button type="button" class="main-tab-btn" data-main-tab="concept">📖 개념 공부 (15)</button>
+        <button type="button" class="main-tab-btn" data-main-tab="traps">⚠️ 함정 노트 (4)</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="stat-pill" id="pill-progress" title="문제 풀기로 이동">
           <span class="stat-label">풀이</span>
           <strong id="header-progress">0 / 50</strong>
-        </div>
-        <div class="stat-pill stat-pill-score" title="현재 점수">
+        </button>
+        <button type="button" class="stat-pill stat-pill-score" id="pill-score" title="문제 풀기로 이동">
           <span class="stat-label">정답</span>
           <strong id="header-score">0 / 50</strong>
-        </div>
+        </button>
         <div class="stat-pill stat-pill-timer hidden" id="timer-pill" title="시험 경과 시간">
           <span class="stat-label">시간</span>
           <strong id="header-timer">00:00</strong>
         </div>
-        <button type="button" class="btn btn-glass-warn" id="btn-open-traps">
-          ⚠️ 함정 노트
-        </button>
-        <button type="button" class="btn btn-icon-pill" id="btn-theme" aria-label="테마 전환" title="다크/라이트 모드">
+        <button type="button" class="btn btn-icon" id="btn-theme" aria-label="테마 전환" title="다크/라이트 모드">
           🌙
         </button>
-        <button type="button" class="btn btn-pill-cta" id="btn-nav-exam">
-          시험 시작 →
-        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- Depth-Layered 3D Parallax Hero (KERNEL / UNFOLD Inspired) -->
-  <section id="hero" class="hero-stage mood-sand">
-    <!-- Layer 0: Deep Backdrop -->
-    <div class="hero-backdrop-layer" id="hero-backdrop-layer">
-      <img
-        src="assets/hero-backdrop.png"
-        alt="사막 능선 미니멀 건축 배경"
-        class="hero-backdrop-img"
-        id="hero-backdrop-img"
-      />
-      <div class="hero-ambient-tint" id="hero-ambient-tint"></div>
-      <div class="hero-vignette"></div>
-    </div>
-
-    <!-- Layer 1: Mid-Back Giant Display Typography (Behind 3D Object) -->
-    <div class="hero-display-layer" id="hero-display-layer" aria-hidden="true">
-      <span class="hero-display-kicker" id="hero-display-kicker">CHAPTER 05 · RELATIONAL DATA MODEL</span>
-      <div class="hero-display-word" id="hero-display-word">RELATIONAL</div>
-    </div>
-
-    <!-- Layer 2: Foreground Transparent 3D Sculpture -->
-    <div class="hero-object-layer" id="hero-object-layer">
-      <div class="hero-object-frame" id="hero-object-frame">
-        <img
-          src="assets/obj-ch05-relation-cutout.png"
-          alt="관계 데이터 모델 3D 오브젝트"
-          class="hero-3d-img"
-          id="hero-3d-img"
-        />
-      </div>
-    </div>
-
-    <!-- Layer 3: Floating Frosted-Glass UI Cards -->
-    <div class="hero-ui-layer">
-      <div class="hero-glass-card hero-info-card">
-        <span class="editorial-tag">2026 기말고사 유형변형</span>
-        <h1 class="hero-card-title">데이터베이스 개론 3D 퀴즈 랩</h1>
-        <p class="hero-card-sub">Ch.05 관계 모델 · Ch.07 SQL · Ch.09 설계 · 총 50문항 (객관식 8 + 단답·빈칸 42)</p>
-        <div class="hero-card-ctas">
-          <button type="button" class="btn btn-hero-white" id="btn-hero-study">
-            바로 문제 풀기 →
-          </button>
-          <button type="button" class="btn btn-hero-glass" id="btn-hero-exam">
-            실전 시험 모드
-          </button>
-        </div>
-      </div>
-
-      <div class="hero-glass-card hero-swatch-card">
-        <div class="swatch-header">
-          <span class="swatch-title">테마 &amp; 핵심 챕터</span>
-          <span class="swatch-active-name" id="swatch-active-name">Sand · Ch.05</span>
-        </div>
-        <div class="swatch-grid" id="swatch-grid">
-          <button type="button" class="swatch-btn active" data-swatch="sand">
-            <span class="swatch-thumb-wrap">
-              <img src="assets/obj-ch05-relation-cutout.png" alt="Sand Ch.05" class="swatch-thumb" />
-            </span>
-            <span class="swatch-label">Sand · Ch.05</span>
-          </button>
-          <button type="button" class="swatch-btn" data-swatch="aegean">
-            <span class="swatch-thumb-wrap">
-              <img src="assets/obj-ch07-sql-cutout.png" alt="Aegean Ch.07" class="swatch-thumb" />
-            </span>
-            <span class="swatch-label">Aegean · Ch.07</span>
-          </button>
-          <button type="button" class="swatch-btn" data-swatch="graphite">
-            <span class="swatch-thumb-wrap">
-              <img src="assets/obj-ch09-design-cutout.png" alt="Graphite Ch.09" class="swatch-thumb" />
-            </span>
-            <span class="swatch-label">Graphite · Ch.09</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <a href="#sec-ch05" class="hero-scroll-pill" id="btn-scroll-down">
-      Scroll Down ↓
-    </a>
-  </section>
-
-  <!-- Scroll-Animated Editorial Chapters (01, 02, 03 — Maison Crumbs Inspired) -->
-  <div class="editorial-flow">
-    <!-- Chapter 05 -->
-    <section id="sec-ch05" class="editorial-section">
-      <div class="editorial-inner">
-        <div class="editorial-copy">
-          <div class="editorial-num-row">
-            <span class="editorial-num">01</span>
-            <span class="editorial-eyebrow">CHAPTER 05 · RELATIONAL MODEL</span>
-          </div>
-          <h2 class="editorial-heading">릴레이션의 구조와<br />무결성 제약조건</h2>
-          <p class="editorial-desc">
-            투플·속성·도메인·차수·카디널리티의 정확한 정의부터 슈퍼키·후보키·기본키·외래키의 포함 관계,
-            그리고 개체·참조 무결성을 위반하는 삽입·삭제·수정 연산까지 완벽하게 점검합니다.
-          </p>
-          <div class="keyword-chips">
-            <span class="keyword-chip">차수 vs 카디널리티</span>
-            <span class="keyword-chip">슈퍼키 · 후보키 · 외래키</span>
-            <span class="keyword-chip">개체 · 참조 무결성</span>
-          </div>
-          <div class="editorial-cta-row">
-            <button type="button" class="btn btn-editorial-cta" data-jump-chapter="05">
-              Ch.05 18문항 바로 풀기 →
-            </button>
-            <button type="button" class="btn btn-editorial-sub" data-jump-concept="05">
-              📖 개념 요약 보기
-            </button>
-          </div>
-        </div>
-
-        <div class="editorial-visual" data-parallax-speed="1">
-          <div class="editorial-glow glow-sand"></div>
-          <img
-            src="assets/obj-ch05-relation-cutout.png"
-            alt="Ch.05 관계 데이터 모델 3D 조형물"
-            class="editorial-3d-obj parallax-obj"
-            data-parallax-dir="1"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 07 -->
-    <section id="sec-ch07" class="editorial-section editorial-alt">
-      <div class="editorial-inner editorial-reverse">
-        <div class="editorial-copy">
-          <div class="editorial-num-row">
-            <span class="editorial-num">02</span>
-            <span class="editorial-eyebrow">CHAPTER 07 · SQL &amp; RELATIONAL ALGEBRA</span>
-          </div>
-          <h2 class="editorial-heading">DDL · DML 실전 쿼리와<br />조인 · 집계 마스터</h2>
-          <p class="editorial-desc">
-            <code class="inline-code">CREATE / ALTER / DROP</code>과 <code class="inline-code">ON DELETE CASCADE</code>,
-            관계 대수(π, σ)의 SQL 변환, <code class="inline-code">COUNT(*) vs COUNT(속성)</code>,
-            <code class="inline-code">LEFT OUTER JOIN</code>, <code class="inline-code">GROUP BY · HAVING</code>,
-            부속 질의(<code class="inline-code">IN / NOT EXISTS / ALL</code>)를 집중 훈련합니다.
-          </p>
-          <div class="keyword-chips">
-            <span class="keyword-chip">GROUP BY · HAVING</span>
-            <span class="keyword-chip">LEFT OUTER JOIN</span>
-            <span class="keyword-chip">NOT EXISTS · ALL</span>
-          </div>
-          <div class="editorial-cta-row">
-            <button type="button" class="btn btn-editorial-cta" data-jump-chapter="07">
-              Ch.07 24문항 바로 풀기 →
-            </button>
-            <button type="button" class="btn btn-editorial-sub" data-jump-concept="07">
-              📖 개념 요약 보기
-            </button>
-          </div>
-        </div>
-
-        <div class="editorial-visual" data-parallax-speed="1.15">
-          <div class="editorial-glow glow-aegean"></div>
-          <img
-            src="assets/obj-ch07-sql-cutout.png"
-            alt="Ch.07 SQL 3D 조형물"
-            class="editorial-3d-obj parallax-obj"
-            data-parallax-dir="-1"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 09 -->
-    <section id="sec-ch09" class="editorial-section">
-      <div class="editorial-inner">
-        <div class="editorial-copy">
-          <div class="editorial-num-row">
-            <span class="editorial-num">03</span>
-            <span class="editorial-eyebrow">CHAPTER 09 · DATABASE DESIGN</span>
-          </div>
-          <h2 class="editorial-heading">설계 5단계와<br />E-R → 릴레이션 변환</h2>
-          <p class="editorial-desc">
-            요구 사항 분석에서 구현까지의 5단계 핵심 산출물, 1:N과 N:M 관계의 릴레이션 변환 규칙,
-            그리고 필수·선택 참여 특성과 관계의 속성을 실전 요구 사항으로 판별합니다.
-          </p>
-          <div class="keyword-chips">
-            <span class="keyword-chip">설계 5단계 순서</span>
-            <span class="keyword-chip">1:N · N:M 변환 규칙</span>
-            <span class="keyword-chip">필수 · 선택 참여 특성</span>
-          </div>
-          <div class="editorial-cta-row">
-            <button type="button" class="btn btn-editorial-cta" data-jump-chapter="09">
-              Ch.09 8문항 바로 풀기 →
-            </button>
-            <button type="button" class="btn btn-editorial-sub" data-jump-concept="09">
-              📖 개념 요약 보기
-            </button>
-          </div>
-        </div>
-
-        <div class="editorial-visual" data-parallax-speed="1.05">
-          <div class="editorial-glow glow-graphite"></div>
-          <img
-            src="assets/obj-ch09-design-cutout.png"
-            alt="Ch.09 데이터베이스 설계 3D 조형물"
-            class="editorial-3d-obj parallax-obj"
-            data-parallax-dir="1"
-          />
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- Concept Study Hub: 핵심 개념 요약 & 빈칸 암기 -->
-  <section id="concept-lab" class="concept-section">
-    <div class="concept-inner">
-      <div class="concept-header">
-        <div class="concept-title-wrap">
-          <span class="editorial-num arena-num">📖</span>
-          <div>
-            <span class="editorial-eyebrow">CONCEPT STUDY HUB · ACTIVE RECALL</span>
-            <h2 class="concept-title">기말고사 핵심 개념 요약 &amp; 빈칸 암기</h2>
-            <p class="concept-subtitle">시험에 자주 나오는 키워드를 가리고 직접 떠올려 본 뒤, 바로 관련 문제로 넘어가 확인하세요.</p>
-          </div>
-        </div>
-        <div class="concept-toolbar">
-          <div class="segmented" id="concept-tabs" role="tablist" aria-label="개념 단원 필터">
-            <button type="button" class="seg-btn active" data-concept-ch="all">전체 (15)</button>
-            <button type="button" class="seg-btn" data-concept-ch="05">Ch.05 관계 모델 (5)</button>
-            <button type="button" class="seg-btn" data-concept-ch="07">Ch.07 SQL (6)</button>
-            <button type="button" class="seg-btn" data-concept-ch="09">Ch.09 DB 설계 (4)</button>
-          </div>
-          <button type="button" class="btn btn-outline" id="btn-toggle-blind">
-            🙈 핵심 키워드 가리기 (암기 모드)
-          </button>
-        </div>
-      </div>
-
-      <div id="concept-grid" class="concept-grid"></div>
-    </div>
-  </section>
-
-  <!-- Section 04: Interactive Quiz Arena -->
-  <section id="quiz-arena" class="arena-section">
-    <div class="arena-header-banner">
-      <div class="arena-banner-inner">
-        <div class="arena-banner-left">
-          <span class="editorial-num arena-num">04</span>
-          <div>
-            <span class="editorial-eyebrow">INTERACTIVE QUIZ ARENA</span>
-            <h2 class="arena-title">기말고사 유형변형 실전 문제은행</h2>
-          </div>
-        </div>
-        <div class="arena-banner-note">
-          원본 50문항 · 단답·빈칸 중심 (84%) · 자동 저장
-        </div>
-      </div>
-    </div>
-
-    <div class="toolbar">
-      <div class="toolbar-inner">
+  <div class="container">
+    <!-- 2. 탭 1: 문제 풀기 -->
+    <section id="tab-quiz">
+      <div class="toolbar">
         <div class="toolbar-group" role="group" aria-label="학습 모드">
           <span class="group-label">모드</span>
           <div class="segmented" id="mode-switch">
@@ -344,127 +884,3014 @@
           <button type="button" class="btn btn-primary hidden" id="btn-submit-exam">
             시험 제출 및 채점
           </button>
+          <button type="button" class="btn btn-primary hidden" id="btn-view-result">
+            📊 결과 리포트 보기
+          </button>
+          <button type="button" class="btn btn-outline hidden" id="btn-retake-exam">
+            🔄 새 시험 다시 시작
+          </button>
         </div>
       </div>
-    </div>
 
-    <main class="main-layout">
-      <section class="workspace">
-        <div id="quiz-view">
-          <div id="empty-state" class="card empty-state hidden">
-            <h2>표시할 문제가 없습니다</h2>
-            <p id="empty-state-msg">선택한 필터 조건에 해당하는 문항이 없습니다.</p>
-            <button type="button" class="btn btn-primary" id="btn-clear-filters">필터 초기화</button>
-          </div>
-
-          <article id="question-card" class="card question-card">
-            <div class="q-meta-row">
-              <div class="q-badges">
-                <span class="badge badge-num" id="q-number">Q01</span>
-                <span class="badge badge-part" id="q-part">PART 1 · 객관식</span>
-                <span class="badge badge-chapter" id="q-chapter">Ch.05 관계 데이터 모델</span>
-                <span class="badge badge-source" id="q-source">원본 Ch05-24</span>
-              </div>
-              <div class="q-position" id="q-position">1 / 45</div>
+      <div class="main-layout">
+        <div class="workspace">
+          <div id="quiz-view">
+            <div id="empty-state" class="card empty-state hidden">
+              <h2>표시할 문제가 없습니다</h2>
+              <p id="empty-state-msg">선택한 필터 조건에 해당하는 문항이 없습니다.</p>
+              <button type="button" class="btn btn-primary" id="btn-clear-filters">필터 초기화</button>
             </div>
 
-            <h2 class="q-prompt" id="q-prompt"></h2>
-
-            <div id="q-stimulus" class="q-stimulus hidden"></div>
-
-            <div id="q-mc-area" class="q-mc-area hidden"></div>
-
-            <div id="q-short-area" class="q-short-area hidden"></div>
-
-            <div id="q-feedback" class="q-feedback hidden">
-              <div class="feedback-header">
-                <div class="feedback-status" id="feedback-status"></div>
-                <div class="self-grade-controls hidden" id="self-grade-controls">
-                  <span class="self-grade-label">자가 채점:</span>
-                  <button type="button" class="btn btn-xs btn-success-outline" id="btn-mark-correct">맞음 처리</button>
-                  <button type="button" class="btn btn-xs btn-danger-outline" id="btn-mark-wrong">틀림 처리</button>
+            <article id="question-card" class="card question-card">
+              <div class="q-meta-row">
+                <div class="q-badges">
+                  <span class="badge badge-num" id="q-number">Q01</span>
+                  <span class="badge badge-part" id="q-part">PART 1 · 객관식</span>
+                  <span class="badge badge-chapter" id="q-chapter">Ch.05 관계 데이터 모델</span>
+                  <span class="badge badge-source" id="q-source">원본 Ch05-26</span>
                 </div>
+                <div class="q-position" id="q-position">1 / 50</div>
               </div>
-              <div class="feedback-answer" id="feedback-answer"></div>
-              <div class="feedback-explanation" id="feedback-explanation"></div>
+
+              <h2 class="q-prompt" id="q-prompt"></h2>
+              <div id="q-stimulus" class="q-stimulus hidden"></div>
+              <div id="q-mc-area" class="q-mc-area hidden"></div>
+              <div id="q-short-area" class="q-short-area hidden"></div>
+
+              <div id="q-feedback" class="q-feedback hidden">
+                <div class="feedback-header">
+                  <div class="feedback-status" id="feedback-status"></div>
+                  <div class="self-grade-controls hidden" id="self-grade-controls">
+                    <span class="self-grade-label">자가 채점:</span>
+                    <button type="button" class="btn btn-xs btn-success-outline" id="btn-mark-correct">맞음 처리</button>
+                    <button type="button" class="btn btn-xs btn-danger-outline" id="btn-mark-wrong">틀림 처리</button>
+                  </div>
+                </div>
+                <div class="feedback-answer" id="feedback-answer"></div>
+                <div class="feedback-explanation" id="feedback-explanation"></div>
+              </div>
+
+              <div class="q-nav-footer">
+                <button type="button" class="btn btn-outline" id="btn-prev">← 이전 문제</button>
+                <div class="kbd-hint">단축키: <kbd>←</kbd> <kbd>→</kbd> 이동 · 객관식 <kbd>1</kbd>~<kbd>4</kbd> · 단답형 <kbd>Enter</kbd> 채점</div>
+                <button type="button" class="btn btn-primary" id="btn-next">다음 문제 →</button>
+              </div>
+            </article>
+          </div>
+
+          <section id="result-view" class="card result-view hidden">
+            <div class="result-header">
+              <div>
+                <span class="badge badge-part">실전 시험 결과 리포트</span>
+                <h2 class="result-title">채점 결과 요약</h2>
+                <p class="result-subtitle" id="result-subtitle"></p>
+              </div>
+              <div class="result-score-box">
+                <div class="result-big-score" id="result-big-score">0 / 50</div>
+                <div class="result-pct" id="result-pct">0%</div>
+              </div>
             </div>
 
-            <div class="q-nav-footer">
-              <button type="button" class="btn btn-outline" id="btn-prev">← 이전 문제</button>
-              <div class="kbd-hint">단축키: <kbd>←</kbd> <kbd>→</kbd> 이동 · 객관식 <kbd>1</kbd>~<kbd>4</kbd> · 단답형 <kbd>Enter</kbd> 채점</div>
-              <button type="button" class="btn btn-primary" id="btn-next">다음 문제 →</button>
+            <div class="result-breakdown-grid" id="result-breakdown"></div>
+
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="btn-review-wrong">오답만 다시 풀기</button>
+              <button type="button" class="btn btn-outline" id="btn-back-to-quiz">문제로 돌아가기</button>
+              <button type="button" class="btn btn-outline" id="btn-result-retake">🔄 새 시험 다시 시작</button>
             </div>
-          </article>
-        </div>
 
-        <section id="result-view" class="card result-view hidden">
-          <div class="result-header">
-            <div>
-              <span class="badge badge-part">실전 시험 결과 리포트</span>
-              <h2 class="result-title">채점 결과 요약</h2>
-              <p class="result-subtitle" id="result-subtitle"></p>
+            <div class="result-wrong-section">
+              <h3>오답 및 미응시 문항 목록</h3>
+              <div id="result-wrong-list" class="result-wrong-list"></div>
             </div>
-            <div class="result-score-box">
-              <div class="result-big-score" id="result-big-score">0 / 45</div>
-              <div class="result-pct" id="result-pct">0%</div>
+          </section>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card omr-card">
+            <div class="omr-header">
+              <h3>OMR 문항 탐색기</h3>
+              <span class="omr-legend-mini" id="omr-filter-info">50문항</span>
             </div>
+            <div class="omr-legend">
+              <span class="legend-item"><i class="dot dot-unanswered"></i>미풀이</span>
+              <span class="legend-item"><i class="dot dot-answered"></i>입력됨</span>
+              <span class="legend-item"><i class="dot dot-correct"></i>정답</span>
+              <span class="legend-item"><i class="dot dot-wrong"></i>오답</span>
+            </div>
+            <div class="omr-grid" id="omr-grid"></div>
           </div>
 
-          <div class="result-breakdown-grid" id="result-breakdown"></div>
-
-          <div class="result-actions">
-            <button type="button" class="btn btn-primary" id="btn-review-wrong">오답만 다시 풀기</button>
-            <button type="button" class="btn btn-outline" id="btn-back-to-quiz">문제로 돌아가기</button>
+          <div class="card accuracy-card">
+            <h3>단원별 정답 현황</h3>
+            <div id="chapter-stats" class="chapter-stats"></div>
           </div>
-
-          <div class="result-wrong-section">
-            <h3>오답 및 미응시 문항 목록</h3>
-            <div id="result-wrong-list" class="result-wrong-list"></div>
-          </div>
-        </section>
-      </section>
-
-      <aside class="sidebar">
-        <div class="card omr-card">
-          <div class="omr-header">
-            <h3>OMR 문항 탐색기</h3>
-            <span class="omr-legend-mini" id="omr-filter-info">50문항</span>
-          </div>
-          <div class="omr-legend">
-            <span class="legend-item"><i class="dot dot-unanswered"></i>미풀이</span>
-            <span class="legend-item"><i class="dot dot-answered"></i>입력됨</span>
-            <span class="legend-item"><i class="dot dot-correct"></i>정답</span>
-            <span class="legend-item"><i class="dot dot-wrong"></i>오답</span>
-          </div>
-          <div class="omr-grid" id="omr-grid"></div>
-        </div>
-
-        <div class="card accuracy-card">
-          <h3>단원별 정답 현황</h3>
-          <div id="chapter-stats" class="chapter-stats"></div>
-        </div>
-      </aside>
-    </main>
-  </section>
-
-  <!-- 필기 함정 노트 모달 -->
-  <div id="trap-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trap-modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <h2 id="trap-modal-title">⚠️ 원본 사진 필기 함정 노트</h2>
-          <p class="modal-desc">교재 사진의 연필 체크와 실제 정답이 달랐던 핵심 함정 포인트 4가지입니다.</p>
-        </div>
-        <button type="button" class="btn btn-icon" id="btn-close-traps" aria-label="닫기">✕</button>
+        </aside>
       </div>
-      <div class="modal-body" id="trap-list"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" id="btn-close-traps-bottom">확인</button>
+    </section>
+
+    <!-- 3. 탭 2: 핵심 개념 공부 -->
+    <section id="tab-concept" class="hidden">
+      <div class="card concept-header-card">
+        <div>
+          <h2 class="concept-title">📖 기말고사 핵심 개념 요약 &amp; 빈칸 암기</h2>
+          <p class="concept-subtitle">강조된 키워드를 클릭하면 언제든 가리고 암기 테스트를 할 수 있고, 카드 하단 버튼으로 바로 관련 문제로 이동합니다.</p>
+        </div>
+        <div class="concept-toolbar">
+          <div class="segmented" id="concept-tabs" role="tablist" aria-label="개념 단원 필터">
+            <button type="button" class="seg-btn active" data-concept-ch="all">전체 (15)</button>
+            <button type="button" class="seg-btn" data-concept-ch="05">Ch.05 관계 모델 (5)</button>
+            <button type="button" class="seg-btn" data-concept-ch="07">Ch.07 SQL (6)</button>
+            <button type="button" class="seg-btn" data-concept-ch="09">Ch.09 DB 설계 (4)</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-toggle-blind">
+            🙈 핵심 키워드 모두 가리기 (암기 모드)
+          </button>
+        </div>
+      </div>
+
+      <div id="concept-grid" class="concept-grid"></div>
+    </section>
+
+    <!-- 4. 탭 3: 필기 함정 노트 -->
+    <section id="tab-traps" class="hidden">
+      <div class="traps-wrap">
+        <div class="card traps-intro">
+          <h2>⚠️ 원본 사진 필기 함정 노트</h2>
+          <p>교재 사진의 연필 체크와 실제 정답이 달랐던 핵심 함정 포인트 4가지입니다. 바로가기 버튼으로 해당 문제를 바로 풀어보세요.</p>
+        </div>
+        <div id="trap-list" class="traps-wrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 인페이지 확인 모달 (window.confirm 대신 사용) -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog">
+      <h3 id="confirm-title">확인</h3>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirm-cancel">취소</button>
+        <button type="button" class="btn btn-primary" id="confirm-ok">확인</button>
       </div>
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <!-- 3. DATA -->
+  <script>
+window.TRAP_NOTES = [
+  {
+    id: 'trap-1',
+    title: 'Ch07-06 · 모든 데이터 타입에 사용 가능한 집계함수',
+    desc: '교재 사진 필기에는 MAX에 표시되어 있으나, 문자·날짜·숫자 등 모든 데이터 타입에 공통으로 사용할 수 있는 집계함수는 COUNT입니다.',
+    targetQuestionId: 27
+  },
+  {
+    id: 'trap-2',
+    title: 'Ch07-17 & 20 · COUNT(*) vs COUNT(속성) 및 LEFT OUTER JOIN 투플 수',
+    desc: 'Ch07-17은 COUNT(*)=4, COUNT(나이)=3 (NULL 제외)입니다. Ch07-20은 LEFT OUTER JOIN이므로 예약이 없는 객실 R103도 결과에 포함되어 총 4개 투플이 출력됩니다.',
+    targetQuestionId: 33
+  },
+  {
+    id: 'trap-3',
+    title: "Ch07-30 · 관계 대수 → SQL 변환 시 쉼표(,) 오타 주의",
+    desc: "WHERE 절에서 두 조건을 연결할 때 `출판사 = '한빛', AND 재고량 >= 50`처럼 '한빛' 뒤에 쉼표(,)를 넣으면 SQL 문법 오류가 발생합니다. 반드시 쉼표 없이 `AND`로 연결하세요.",
+    targetQuestionId: 38
+  },
+  {
+    id: 'trap-4',
+    title: 'Ch09-12 & 13 · 관계의 속성 및 매핑 카디널리티·참여 특성',
+    desc: 'Ch09-12에서 학생-과목 수강 관계의 속성은 `수강학기, 성적`입니다. Ch09-13에서는 `부서 : 직원 = 1 : N`, `직원 필수 참여`, `부서 선택 참여`가 정답입니다.',
+    targetQuestionId: 50
+  }
+];
+
+window.EXAM_QUESTIONS = [
+  // ================= PART 1. 객관식 (8문항, Q01 ~ Q08) =================
+  {
+    id: 1,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '05',
+    source: 'Ch05-26',
+    prompt: '다음 중 릴레이션의 특성으로 옳지 않은 것은?',
+    options: [
+      '하나의 릴레이션에서 투플 사이의 순서는 없다.',
+      '하나의 릴레이션에서 속성의 순서는 중요한 의미를 지닌다.',
+      '하나의 릴레이션에 있는 모든 투플은 서로 다른 값을 가진다.',
+      '모든 속성의 값은 논리적으로 더는 분해할 수 없는 원자 값만 허용된다.'
+    ],
+    answer: 1,
+    explanation: '릴레이션은 집합의 성질을 가지므로 투플의 순서뿐 아니라 속성의 순서도 무의미합니다.'
+  },
+  {
+    id: 2,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '05',
+    source: 'Ch05-27',
+    prompt: '다음 외래키(Foreign Key)에 대한 설명 중 적합한 것만 모두 고른 것은?',
+    stimulus: [
+      {
+        type: 'list',
+        items: [
+          'Ⓐ 외래키와 이에 대응되는 기본키는 이름이 같아야 한다.',
+          'Ⓑ 외래키와 이에 대응되는 기본키는 도메인이 같아야 한다.',
+          'Ⓒ 여러 후보키 중에서 기본키로 선택되지 못한 후보키들이다.',
+          'Ⓓ 외래키를 가진 릴레이션과 대응되는 기본키를 가진 릴레이션은 반드시 달라야 한다.',
+          'Ⓔ 릴레이션 R1에 속한 속성 집합이 다른 릴레이션 R2의 기본키를 참조하는 것을 의미한다.',
+          'Ⓕ 외래키를 가진 릴레이션을 \'참조하는 릴레이션\', 대응되는 기본키를 가진 릴레이션을 \'참조되는 릴레이션\'이라 한다.'
+        ]
+      }
+    ],
+    options: ['Ⓐ, Ⓑ, Ⓔ', 'Ⓑ, Ⓒ, Ⓕ', 'Ⓑ, Ⓔ, Ⓕ', 'Ⓑ, Ⓓ, Ⓔ, Ⓕ'],
+    answer: 2,
+    explanation: '외래키와 기본키는 도메인이 같아야 하지만 속성 이름은 달라도 됩니다(Ⓐ X). 같은 릴레이션 내 기본키를 자기 참조할 수도 있으며(Ⓓ X), Ⓒ는 대체키에 대한 설명입니다.'
+  },
+  {
+    id: 3,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '05',
+    source: 'Ch05-35',
+    prompt: '다음 직원 릴레이션(기본키: 직원번호)을 관계 데이터 모델의 릴레이션 특성 및 제약조건 관점에서 검토할 때, 문제점을 바르게 지적한 것은?',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '직원 릴레이션',
+            pkHeaders: ['직원번호'],
+            headers: ['직원번호', '직원이름', '부서', '보유 자격증', '입사일'],
+            rows: [
+              ['E001', '김정수', '영업팀', '정보처리기사, SQLD', '2026-03-02'],
+              ['E002', '이충호', '인사팀', 'SQLD', '2024-05-01'],
+              ['E003', '강준규', '기획팀', 'NULL', '2025-10-05'],
+              ['NULL', '김정수', '홍보팀', '빅데이터분석기사', '2026-09-01']
+            ]
+          }
+        ]
+      }
+    ],
+    options: [
+      '직원이름에 \'김정수\'가 중복되어 개체 무결성 제약조건을 위반한다.',
+      'E003 투플의 보유 자격증이 NULL이므로 개체 무결성 제약조건을 위반한다.',
+      'E001 투플의 보유 자격증에 다중 값이 들어 있어 속성의 원자성 특성을 위반하고, 마지막 투플의 직원번호가 NULL이므로 개체 무결성 제약조건을 위반한다.',
+      '입사일이 날짜순으로 정렬되어 있지 않아 릴레이션의 투플 순서 특성을 위반한다.'
+    ],
+    answer: 2,
+    explanation: '모든 속성 값은 원자 값이어야 하므로 `정보처리기사, SQLD`는 원자성 위배이며, 기본키 `직원번호`에 NULL이 들어가 개체 무결성 제약조건을 위반합니다(`보유 자격증`의 NULL은 허용됨).'
+  },
+  {
+    id: 4,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '07',
+    source: 'Ch07-18',
+    prompt: '다음 진료 테이블에서 진료과별 진료 건수와 평균 진료비를 검색하려고 한다. 오류가 발생할 가능성이 가장 높은 SQL 문은?',
+    stimulus: [
+      { type: 'box', text: '진료(진료번호, 환자번호, 진료과, 의사이름, 진료비)' }
+    ],
+    codeOptions: true,
+    options: [
+      'SELECT 진료과, COUNT(*)\nFROM 진료\nGROUP BY 진료과;',
+      'SELECT 진료과, AVG(진료비)\nFROM 진료\nGROUP BY 진료과;',
+      'SELECT 진료과, 의사이름, COUNT(*)\nFROM 진료\nGROUP BY 진료과;',
+      'SELECT 진료과, MAX(진료비)\nFROM 진료\nGROUP BY 진료과;'
+    ],
+    answer: 2,
+    explanation: '`GROUP BY 진료과`를 사용할 때 `SELECT` 절에는 그룹화 기준 속성(`진료과`)과 집계함수만 올 수 있습니다. `GROUP BY`에 없는 일반 속성 `의사이름`을 넣으면 오류가 발생합니다.'
+  },
+  {
+    id: 5,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '07',
+    source: 'Ch07-33(1)',
+    prompt: '다음 조건을 만족하도록 의사(의사번호(PK), 의사이름, 소속, 근무연수) 테이블을 생성하는 SQL 문으로 가장 적절한 것은?',
+    stimulus: [
+      {
+        type: 'list',
+        items: [
+          "소속 속성의 값을 입력하지 않으면 자동으로 '내과'가 지정된다.",
+          '근무연수는 1년 이상 40년 이하 범위의 값을 가진다.'
+        ]
+      }
+    ],
+    codeOptions: true,
+    options: [
+      "CREATE TABLE 의사 (\n  의사번호 CHAR(4) NOT NULL,\n  의사이름 VARCHAR(20),\n  소속 VARCHAR(20) CHECK '내과',\n  근무연수 INT DEFAULT (근무연수 >= 1 AND 근무연수 <= 40),\n  PRIMARY KEY(의사번호)\n);",
+      "CREATE TABLE 의사 (\n  의사번호 CHAR(4) NOT NULL,\n  의사이름 VARCHAR(20),\n  소속 VARCHAR(20) DEFAULT '내과',\n  근무연수 INT CHECK (근무연수 >= 1 AND 근무연수 <= 40),\n  PRIMARY KEY(의사번호)\n);",
+      "CREATE TABLE 의사 (\n  의사번호 CHAR(4) NOT NULL,\n  의사이름 VARCHAR(20),\n  소속 VARCHAR(20) DEFAULT '내과',\n  근무연수 INT CHECK (근무연수 > 1 AND 근무연수 < 40),\n  PRIMARY KEY(의사번호)\n);",
+      "CREATE TABLE 의사 (\n  의사번호 CHAR(4) NOT NULL,\n  의사이름 VARCHAR(20),\n  소속 VARCHAR(20) NOT NULL '내과',\n  근무연수 INT UNIQUE (근무연수 >= 1 AND 근무연수 <= 40),\n  PRIMARY KEY(의사번호)\n);"
+    ],
+    answer: 1,
+    explanation: "기본값 지정은 `DEFAULT '내과'`, 값의 범위 제한(1년 이상 40년 이하)은 `CHECK (근무연수 >= 1 AND 근무연수 <= 40)`를 사용합니다."
+  },
+  {
+    id: 6,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '07',
+    source: 'Ch07-34(2)',
+    prompt: '수강(학번, 과목번호, 중간성적, 기말성적, 학점) 테이블에서 3명 이상의 학생이 수강하는 과목에 대해 과목별 등록 학생의 수(학생수)와 기말성적의 평균(성적평균)을 검색하는 SQL 문으로 옳은 것은?',
+    codeOptions: true,
+    options: [
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nWHERE COUNT(*) >= 3\nGROUP BY 과목번호;',
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nGROUP BY 과목번호\nHAVING COUNT(*) >= 3;',
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nGROUP BY 과목번호\nHAVING COUNT(*) > 3;',
+      'SELECT 과목번호, COUNT(*) AS 학생수, AVG(기말성적) AS 성적평균\nFROM 수강\nHAVING COUNT(*) >= 3;'
+    ],
+    answer: 1,
+    explanation: '그룹별 집계 조건(`COUNT(*) >= 3`)은 `WHERE` 절이 아니라 `GROUP BY 과목번호`와 함께 `HAVING` 절에 작성해야 합니다.'
+  },
+  {
+    id: 7,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '07',
+    source: 'Ch07-35(1)',
+    prompt: '도서관 대출 관리 시스템에서 아직 반납하지 않은 대출 건(반납일자가 NULL)에 대해 회원이름, 도서명, 대출일자를 대출일자가 빠른 순으로 검색하는 SQL 문으로 옳은 것은?',
+    stimulus: [
+      {
+        type: 'box',
+        text: '회원(회원번호, 회원이름, 가입일자, 등급)\n도서(도서번호, 도서명, 분야, 출판사, 보유권수)\n대출(대출번호, 회원번호, 도서번호, 대출일자, 반납일자)'
+      }
+    ],
+    codeOptions: true,
+    options: [
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 = NULL\nORDER BY 대출.대출일자 ASC;',
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 DESC;',
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 회원.회원번호 = 대출.회원번호\n  AND 도서.도서번호 = 대출.도서번호\n  AND 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 ASC;',
+      'SELECT 회원.회원이름, 도서.도서명, 대출.대출일자\nFROM 회원, 도서, 대출\nWHERE 대출.반납일자 IS NULL\nORDER BY 대출.대출일자 ASC;'
+    ],
+    answer: 2,
+    explanation: 'NULL 비교는 `= NULL`이 아니라 `IS NULL`을 써야 하며, 대출일자가 빠른 순은 오름차순(`ASC`), 그리고 3개 테이블의 조인 조건을 반드시 명시해야 합니다.'
+  },
+  {
+    id: 8,
+    part: 'PART 1',
+    type: 'mc',
+    ch: '09',
+    source: 'Ch09-08',
+    prompt: '다음 E-R 관계를 릴레이션 스키마로 변환할 때, 옳게 변환된 릴레이션은? (단, PK는 기본키, FK는 외래키를 의미한다.)',
+    stimulus: [
+      {
+        type: 'list',
+        items: [
+          '학생(학번, 이름) —(n)——<지도>——(1)— 교수(교번, 이름)',
+          '교수(교번, 이름) —(1)——<강의>——(n)— 과목(과목번호, 과목명)',
+          '학생(학번, 이름) —(n)——<수강(성적)>——(m)— 과목(과목번호, 과목명)'
+        ]
+      }
+    ],
+    options: [
+      '학생(학번(PK), 이름, 교번(FK))',
+      '교수(교번(PK), 이름, 과목번호(FK))',
+      '과목(과목번호(PK), 과목명, 학번(FK))',
+      '수강(학번(PK, FK), 과목번호(FK)) — 성적 누락 및 과목번호 PK 누락'
+    ],
+    answer: 0,
+    explanation: '1:n 관계(<지도>, <강의>)는 n측인 `학생(교번 FK)`과 `과목(교번 FK)`에 외래키가 들어가며, n:m 관계(<수강>)는 `(학번, 과목번호)`가 복합 PK 겸 FK이고 관계 속성 `성적`을 포함해야 합니다.'
+  },
+
+  // ================= PART 2. 단답형 · 빈칸 채우기 (42문항, Q09 ~ Q50) =================
+  // --- Ch.05 관계 데이터 모델 (15문항, Q09 ~ Q23) ---
+  {
+    id: 9,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-01, 24',
+    prompt: '관계 데이터 모델의 기본 개념에 대한 다음 두 물음에 답하시오.',
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 개체에 관한 데이터를 릴레이션이라 불리는 테이블 형태로 저장하고, 릴레이션들 사이의 관계는 기본키와 이를 참조하는 외래키로 표현하는 논리적 데이터 모델은?',
+        placeholder: '정답 입력',
+        modelAnswer: '관계 데이터 모델',
+        matchMode: 'exact',
+        accepted: ['관계 데이터 모델', '관계데이터모델', '관계 모델', '관계형 데이터 모델']
+      },
+      {
+        key: 'q2',
+        label: '(2) 관계 데이터 모델에서 하나의 속성이 가질 수 있는 모든 값들의 집합을 무엇이라 하는가?',
+        placeholder: '정답 입력',
+        modelAnswer: '도메인',
+        matchMode: 'exact',
+        accepted: ['도메인', 'domain']
+      }
+    ],
+    explanation: '테이블(릴레이션)과 기본키·외래키 중심 모델은 `관계 데이터 모델`, 한 속성이 가질 수 있는 값들의 집합은 `도메인`입니다.'
+  },
+  {
+    id: 10,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-02',
+    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ에 알맞은 용어를 쓰시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '릴레이션 스키마는 릴레이션의 논리적 구조로 릴레이션 내포라고도 하며 ( Ⓐ )인 특징이 있고,\n릴레이션 인스턴스는 어느 한 시점에 존재하는 투플들의 집합으로 릴레이션 외연이라고도 하며 ( Ⓑ )인 특징이 있다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸 (스키마의 특징)',
+        placeholder: '정답 입력',
+        modelAnswer: '정적',
+        matchMode: 'exact',
+        accepted: ['정적', '정적인', 'static']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (인스턴스의 특징)',
+        placeholder: '정답 입력',
+        modelAnswer: '동적',
+        matchMode: 'exact',
+        accepted: ['동적', '동적인', 'dynamic']
+      }
+    ],
+    explanation: '릴레이션 스키마는 잘 변하지 않으므로 정적(내포) 특징을, 릴레이션 인스턴스는 삽입·삭제·수정에 따라 수시로 변하므로 동적(외연) 특징을 가집니다.'
+  },
+  {
+    id: 11,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-05',
+    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ, Ⓒ에 알맞은 용어를 쓰시오.',
+    stimulus: [
+      { type: 'box', text: '관계 데이터 모델 관련 용어 중 행은 ( Ⓐ ), 열은 ( Ⓑ ), 그리고 ( Ⓒ )는 릴레이션이라 부른다.' }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸 (행)',
+        placeholder: '정답 입력',
+        modelAnswer: '투플(tuple)',
+        matchMode: 'exact',
+        accepted: ['투플', '튜플', 'tuple', '투플(tuple)', '튜플(tuple)']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (열)',
+        placeholder: '정답 입력',
+        modelAnswer: '속성(attribute)',
+        matchMode: 'exact',
+        accepted: ['속성', 'attribute', '속성(attribute)']
+      },
+      {
+        key: 'c',
+        label: 'Ⓒ 빈칸 (릴레이션)',
+        placeholder: '정답 입력',
+        modelAnswer: '테이블(table)',
+        matchMode: 'exact',
+        accepted: ['테이블', 'table', '테이블(table)']
+      }
+    ],
+    explanation: '관계 데이터 모델에서 행은 투플(tuple), 열은 속성(attribute), 테이블(table)은 릴레이션(relation)입니다.'
+  },
+  {
+    id: 12,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-06, 10',
+    prompt: '다음 두 물음에 답하시오.',
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 관계 데이터 모델에서 릴레이션을 구성하는 모든 속성의 개수를 무엇이라 하는가?',
+        placeholder: '정답 입력',
+        modelAnswer: '차수(degree)',
+        matchMode: 'exact',
+        accepted: ['차수', 'degree', '차수(degree)', '디그리']
+      },
+      {
+        key: 'q2',
+        label: '(2) 한 릴레이션의 스키마가 속성 5개, 후보키 3개를 가지고 인스턴스가 10개의 투플을 갖는다면 카디널리티는 얼마인가?',
+        placeholder: '숫자 입력',
+        modelAnswer: '10',
+        matchMode: 'exact',
+        accepted: ['10', '10개']
+      }
+    ],
+    explanation: '속성 개수는 차수(degree), 투플 개수는 카디널리티(cardinality)입니다. 10개의 투플을 가지면 카디널리티는 10입니다.'
+  },
+  {
+    id: 13,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-11, 25',
+    prompt: '다음 각 문장을 읽고 맞으면 O, 틀리면 X를 입력하시오.',
+    fields: [
+      {
+        key: 's1',
+        label: '(1) 널(NULL) 값은 숫자 0이나 공백 문자와 같은 의미로 해석해야 한다.',
+        placeholder: 'O 또는 X 입력',
+        modelAnswer: 'X',
+        matchMode: 'exact',
+        accepted: ['x', '×', '거짓', '틀림']
+      },
+      {
+        key: 's2',
+        label: '(2) 슈퍼키는 후보키이기도 하다.',
+        placeholder: 'O 또는 X 입력',
+        modelAnswer: 'X',
+        matchMode: 'exact',
+        accepted: ['x', '×', '거짓', '틀림']
+      },
+      {
+        key: 's3',
+        label: '(3) 기본키는 후보키이기도 하다.',
+        placeholder: 'O 또는 X 입력',
+        modelAnswer: 'O',
+        matchMode: 'exact',
+        accepted: ['o', '○', '참', '맞음']
+      },
+      {
+        key: 's4',
+        label: '(4) 기본키로 외래키를 사용할 수 있다.',
+        placeholder: 'O 또는 X 입력',
+        modelAnswer: 'O',
+        matchMode: 'exact',
+        accepted: ['o', '○', '참', '맞음']
+      },
+      {
+        key: 's5',
+        label: '(5) 외래키는 널(NULL) 값이 허용되지 않는다.',
+        placeholder: 'O 또는 X 입력',
+        modelAnswer: 'X',
+        matchMode: 'exact',
+        accepted: ['x', '×', '거짓', '틀림']
+      }
+    ],
+    explanation: '(1) NULL은 0이나 공백이 아닙니다(X). (2) 후보키는 슈퍼키지만 슈퍼키가 모두 후보키는 아닙니다(X). (3) 기본키는 후보키 중 선택됩니다(O). (4) 외래키가 기본키 역할을 겸할 수 있습니다(O). (5) 외래키는 NULL이 허용될 수 있습니다(X).'
+  },
+  {
+    id: 14,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-12, 20, 29',
+    prompt: '관계 데이터 모델의 키에 대한 다음 설명을 읽고 빈칸 Ⓐ, Ⓑ, Ⓒ를 채우시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '( Ⓐ )는 유일성은 만족하지만 최소성은 만족시키지 못할 수 있는 속성(집합)이다.\n후보키는 유일성과 ( Ⓑ )을 모두 만족하는 속성(집합)이다.\n기본키는 후보키들 중에서 선택된 키이고, 기본키로 선택되지 못한 키를 ( Ⓒ )라고 한다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '슈퍼키',
+        matchMode: 'exact',
+        accepted: ['슈퍼키', '슈퍼 키', 'superkey', 'super key']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '최소성',
+        matchMode: 'exact',
+        accepted: ['최소성']
+      },
+      {
+        key: 'c',
+        label: 'Ⓒ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '대체키',
+        matchMode: 'exact',
+        accepted: ['대체키', '대체 키', 'alternate key']
+      }
+    ],
+    explanation: '유일성만 만족하는 키는 `슈퍼키`, 후보키의 두 성질은 유일성과 `최소성`, 기본키로 선택되지 못한 후보키는 `대체키`입니다.'
+  },
+  {
+    id: 15,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-13',
+    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ에 알맞은 키 용어를 쓰시오.',
+    stimulus: [
+      { type: 'box', text: '투플을 유일하게 구별하는 속성 또는 속성들의 집합으로 투플을 검색하거나 정렬할 때 주로 사용하는 키는 ( Ⓐ ), 릴레이션들 사이의 관계를 표현하는 키는 ( Ⓑ )다.' }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '기본키',
+        matchMode: 'exact',
+        accepted: ['기본키', '기본 키', 'primary key', 'pk']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '외래키',
+        matchMode: 'exact',
+        accepted: ['외래키', '외래 키', 'foreign key', 'fk']
+      }
+    ],
+    explanation: '검색/정렬에 주로 사용하는 대표 키는 `기본키`, 릴레이션 간 관계를 표현하는 키는 `외래키`입니다.'
+  },
+  {
+    id: 16,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-15, 17, 28',
+    prompt: '관계 데이터 모델의 무결성 제약조건에 대한 다음 설명을 읽고 빈칸 Ⓐ, Ⓑ를 채우시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '기본키를 구성하는 모든 속성은 널 값을 가질 수 없음을 의미하는 무결성 제약조건을 ( Ⓐ )이라고 한다.\n릴레이션 R1의 투플이 릴레이션 R2에 있는 투플을 참조하는 경우, 참조되는 투플이 반드시 릴레이션 R2에 존재해야 함을 의미하는 무결성 제약조건을 ( Ⓑ )이라고 한다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '개체 무결성 제약조건',
+        matchMode: 'exact',
+        accepted: ['개체 무결성 제약조건', '개체무결성제약조건', '개체 무결성', '개체무결성']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '참조 무결성 제약조건',
+        matchMode: 'exact',
+        accepted: ['참조 무결성 제약조건', '참조무결성제약조건', '참조 무결성', '참조무결성']
+      }
+    ],
+    explanation: '기본키의 NOT NULL 조건은 `개체 무결성 제약조건`, 외래키의 참조 일관성 조건은 `참조 무결성 제약조건`입니다.'
+  },
+  {
+    id: 17,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-21',
+    prompt: '고객 릴레이션의 속성이 고객아이디(PK), 회원번호, 이메일, 이름, 전화번호이고, 회원번호와 이메일은 모든 고객마다 다르다고 가정한다. 아래 보기 중 슈퍼키이지만 후보키는 아닌 것을 모두 쓰시오.',
+    stimulus: [
+      { type: 'box', text: '{회원번호},  {고객아이디},  {이메일, 이름},  {이름, 전화번호},  {고객아이디, 이름, 전화번호}' }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '해당하는 속성 집합 모두 입력',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: '{이메일, 이름}, {고객아이디, 이름, 전화번호}',
+        matchMode: 'keywords',
+        keywordGroups: [['이메일'], ['고객아이디'], ['전화번호']]
+      }
+    ],
+    explanation: '{회원번호}, {고객아이디}는 후보키이고, {이름, 전화번호}는 슈퍼키가 아닙니다. 유일성은 만족하지만 최소성을 만족하지 못하는 `{이메일, 이름}`과 `{고객아이디, 이름, 전화번호}`가 정답입니다.'
+  },
+  {
+    id: 18,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-22',
+    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ에 알맞은 키 용어를 쓰시오.',
+    stimulus: [
+      { type: 'box', text: '업무상 의미를 가진 속성을 키로 사용하는 것은 ( Ⓐ )이고, 식별을 위해 시스템이 별도로 부여한 키는 ( Ⓑ )이다.' }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '자연키',
+        matchMode: 'exact',
+        accepted: ['자연키', '자연 키', 'natural key']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '대리키',
+        matchMode: 'exact',
+        accepted: ['대리키', '대리 키', '인조키', 'surrogate key']
+      }
+    ],
+    explanation: '업무적 의미가 있는 속성 키는 `자연키`, 시스템이 인위적으로 부여한 식별 키는 `대리키`입니다.'
+  },
+  {
+    id: 19,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-30',
+    prompt: '다음 사원 릴레이션을 보고 각 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '사원 릴레이션',
+            headers: ['사원번호', '사원이름', '나이', '주소', '직급'],
+            rows: [
+              ['E001', '홍준화', '30', '서울시 마포구', '대리'],
+              ['E002', '김연주', '28', '서울시 영등포구', '사원'],
+              ['E003', '이명기', '32', '서울시 강남구', '과장']
+            ]
+          }
+        ]
+      }
+    ],
+    fields: [
+      {
+        key: 'deg',
+        label: '(1) 차수(degree)는 얼마인가?',
+        placeholder: '숫자 입력',
+        modelAnswer: '5',
+        matchMode: 'exact',
+        accepted: ['5', '5개']
+      },
+      {
+        key: 'card',
+        label: '(2) 카디널리티(cardinality)는 얼마인가?',
+        placeholder: '숫자 입력',
+        modelAnswer: '3',
+        matchMode: 'exact',
+        accepted: ['3', '3개']
+      },
+      {
+        key: 'pk',
+        label: '(3) 기본키로 가장 적합한 속성은 무엇인가?',
+        placeholder: '정답 입력',
+        modelAnswer: '사원번호',
+        matchMode: 'exact',
+        accepted: ['사원번호']
+      }
+    ],
+    explanation: '열이 5개이므로 차수는 5, 행이 3개이므로 카디널리티는 3, 동명이인이나 중복 직급 우려 없이 고유한 속성은 `사원번호`입니다.'
+  },
+  {
+    id: 20,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-31, 32',
+    prompt: '아래 환자(담당의사 FK)와 의사(의사번호 PK) 릴레이션에서 참조 무결성 제약조건 만족 여부를 검사해야 하는 연산을 각각 쓰시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '환자(환자번호(PK), 환자이름, 나이, 담당의사(FK))\n의사(의사번호(PK), 의사이름, 소속)'
+      }
+    ],
+    fields: [
+      {
+        key: 'fkSide',
+        label: '(1) 외래키 측(환자 릴레이션)에서 검사해야 하는 연산 2가지 (Insert / Delete / Update 중)',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: 'Insert, Update (삽입, 수정)',
+        matchMode: 'keywords',
+        keywordGroups: [['insert', '삽입'], ['update', '수정', '변경']]
+      },
+      {
+        key: 'pkSide',
+        label: '(2) 외래키에 의해 참조되는 기본키 측(의사 릴레이션)에서 검사해야 하는 연산 2가지 (Insert / Delete / Update 중)',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: 'Delete, Update (삭제, 수정)',
+        matchMode: 'keywords',
+        keywordGroups: [['delete', '삭제'], ['update', '수정', '변경']]
+      }
+    ],
+    explanation: '외래키 측에서는 `Insert, Update` 시, 참조되는 기본키 측에서는 `Delete, Update` 시 참조 무결성 검사가 필요합니다.'
+  },
+  {
+    id: 21,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-33',
+    prompt: 'A, B, C 속성으로 구성된 한 릴레이션에서 A 속성의 도메인은 2개 값, B 속성의 도메인은 3개 값, C 속성의 도메인은 4개 값을 갖는다면 이 릴레이션에 삽입될 수 있는 투플의 최대 개수는 얼마인가?',
+    fields: [
+      {
+        key: 'ans',
+        label: '투플의 최대 개수',
+        placeholder: '숫자 입력',
+        modelAnswer: '24개',
+        matchMode: 'exact',
+        accepted: ['24', '24개']
+      }
+    ],
+    explanation: '중복 투플이 허용되지 않으므로 2 × 3 × 4 = 24개가 최대 개수입니다.'
+  },
+  {
+    id: 22,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-34',
+    prompt: '대학에서 학생은 교수에게 진로 지도를 받고, 학생들 간에도 멘토링을 실시할 때, 아래 스키마와 조건에서 외래키로 선언할 수 있는 속성을 모두 나열하시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '학생(학번, 이름, 학과)\n교수(교수ID, 이름, 학과)\n지도(지도교수ID, 참여학생, 내용)\n멘토링(멘토, 멘티, 내용)'
+      }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '외래키로 선언할 수 있는 속성 4가지 모두 입력',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: '지도교수ID, 참여학생, 멘토, 멘티',
+        matchMode: 'keywords',
+        keywordGroups: [['지도교수'], ['참여학생'], ['멘토'], ['멘티']]
+      }
+    ],
+    explanation: '`지도`의 `지도교수ID`(→ 교수.교수ID), `참여학생`(→ 학생.학번)과 `멘토링`의 `멘토`(→ 학생.학번), `멘티`(→ 학생.학번) 총 4개 속성이 외래키가 됩니다.'
+  },
+  {
+    id: 23,
+    part: 'PART 2',
+    type: 'short',
+    ch: '05',
+    source: 'Ch05-37',
+    prompt: '다음 공연 예매 데이터베이스 스키마를 보고 각 물음에 답하시오. (공연 PK: 공연번호, 좌석 PK: (공연번호, 좌석번호), 예매는 좌석만 참조)',
+    stimulus: [
+      {
+        type: 'box',
+        text: '공연(공연번호(PK), 공연명, 공연일시)\n좌석(공연번호(PK), 좌석번호(PK), 등급)\n예매(예매번호(PK), 공연번호, 좌석번호, 예매자명, 예매일자)'
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 좌석 릴레이션에서 외래키로 선언할 수 있는 속성은 무엇인가?',
+        placeholder: '정답 입력',
+        modelAnswer: '공연번호',
+        matchMode: 'exact',
+        accepted: ['공연번호']
+      },
+      {
+        key: 'q2',
+        label: '(2) 예매 릴레이션에서 외래키로 선언할 수 있는 속성(집합)을 쓰시오.',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: '(공연번호, 좌석번호)',
+        matchMode: 'keywords',
+        keywordGroups: [['공연번호'], ['좌석번호']]
+      },
+      {
+        key: 'q3',
+        label: '(3) 예매에 존재하지 않는 (공연번호, 좌석번호) 조합을 삽입하면 어떤 무결성 제약조건을 위반하는지 쓰시오.',
+        placeholder: '정답 입력',
+        modelAnswer: '참조 무결성 제약조건',
+        matchMode: 'exact',
+        accepted: ['참조 무결성 제약조건', '참조무결성제약조건', '참조 무결성', '참조무결성']
+      }
+    ],
+    explanation: '좌석의 `공연번호`는 공연을 참조하고, 예매는 좌석의 복합 기본키 `(공연번호, 좌석번호)` 전체를 외래키로 참조합니다. 존재하지 않는 조합을 삽입하면 `참조 무결성 제약조건` 위반입니다.'
+  },
+
+  // --- Ch.07 SQL (20문항, Q24 ~ Q43) ---
+  {
+    id: 24,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-01, 29',
+    prompt: '다음 SQL 명령어들을 DDL과 DML로 분류해 알파벳 기호(또는 명령어)를 모두 쓰시오.',
+    stimulus: [
+      { type: 'box', text: 'Ⓐ CREATE   Ⓑ SELECT   Ⓒ DROP   Ⓓ ALTER\nⒺ DELETE   Ⓕ INSERT   Ⓖ UPDATE' }
+    ],
+    fields: [
+      {
+        key: 'ddl',
+        label: '(1) DDL에 해당하는 SQL 명령어 (기호 또는 영문명)',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: 'A, C, D (CREATE, DROP, ALTER)',
+        matchMode: 'exact',
+        accepted: ['a c d', 'acd', 'create drop alter', 'create alter drop', 'a d c']
+      },
+      {
+        key: 'dml',
+        label: '(2) DML에 해당하는 SQL 명령어 (기호 또는 영문명)',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: 'B, E, F, G (SELECT, DELETE, INSERT, UPDATE)',
+        matchMode: 'exact',
+        accepted: ['b e f g', 'befg', 'select delete insert update', 'select insert update delete', 'b f g e']
+      }
+    ],
+    explanation: 'DDL은 테이블 구조를 다루는 `CREATE(A), DROP(C), ALTER(D)`이고, DML은 데이터를 다루는 `SELECT(B), DELETE(E), INSERT(F), UPDATE(G)`입니다.'
+  },
+  {
+    id: 25,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-02, 03',
+    prompt: '다음 두 물음에 답하시오.',
+    stimulus: [
+      { type: 'sql', code: '-- (2) 오라클 기준 빈칸 채우기\nDROP TABLE 학생 (                    );' }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 고객 테이블을 생성한 후 주소 속성이 누락되어 테이블 구조를 변경해 속성을 추가할 때 사용하는 SQL 명령어는?',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'ALTER (또는 ALTER TABLE)',
+        matchMode: 'exact',
+        accepted: ['alter', 'alter table']
+      },
+      {
+        key: 'q2',
+        label: '(2) 오라클에서 학생 테이블을 참조하는 제약조건과 함께 학생 테이블을 제거할 때 빈칸에 들어갈 키워드는?',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'CASCADE CONSTRAINTS',
+        matchMode: 'exact',
+        accepted: ['cascade constraints']
+      }
+    ],
+    explanation: '구조 변경 명령어는 `ALTER`, 오라클에서 참조 제약조건과 함께 테이블을 삭제할 때 붙이는 옵션은 `CASCADE CONSTRAINTS`입니다.'
+  },
+  {
+    id: 26,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-04, 05, 16',
+    prompt: '테이블 생성(CREATE TABLE) 시 제약조건과 관련된 다음 세 물음에 답하시오.',
+    stimulus: [
+      { type: 'sql', code: 'FOREIGN KEY (속성_리스트) REFERENCES 테이블_이름(속성_리스트)\n[ON DELETE 옵션] [ON UPDATE 옵션]' }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 특정 속성에 대해 가능한 데이터 값의 범위를 지정해 무결성을 유지하는 키워드',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'CHECK',
+        matchMode: 'exact',
+        accepted: ['check']
+      },
+      {
+        key: 'q2',
+        label: '(2) 외래키를 지정하여 참조 무결성 제약조건을 설정할 때 사용하는 키워드',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'FOREIGN KEY',
+        matchMode: 'exact',
+        accepted: ['foreign key', 'foreignkey']
+      },
+      {
+        key: 'q3',
+        label: '(3) CASCADE, SET NULL, NO ACTION, CHECK 중 위 외래키의 [ON DELETE / ON UPDATE 옵션]으로 선택할 수 없는 것은?',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'CHECK',
+        matchMode: 'exact',
+        accepted: ['check']
+      }
+    ],
+    explanation: '값의 범위 지정은 `CHECK`, 외래키 지정은 `FOREIGN KEY`, 그리고 `ON DELETE/ON UPDATE` 옵션에는 `CASCADE, SET NULL, SET DEFAULT, NO ACTION`만 가능하며 `CHECK`는 사용할 수 없습니다.'
+  },
+  {
+    id: 27,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-06, 08',
+    prompt: 'SQL 집계함수와 절에 관한 다음 두 물음에 답하시오.',
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 집계함수(AVG, SUM, COUNT, MAX) 중 어떠한 데이터 타입에도 사용이 가능한 함수는?',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'COUNT',
+        matchMode: 'exact',
+        accepted: ['count', 'count()']
+      },
+      {
+        key: 'q2',
+        label: '(2) SQL 문에서 HAVING 키워드와 함께 사용하는 절은?',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'GROUP BY 절',
+        matchMode: 'exact',
+        accepted: ['group by', 'group by 절', 'groupby', 'groupby절']
+      }
+    ],
+    explanation: '⚠️ 주의! 모든 데이터 타입에 사용 가능한 집계함수는 `COUNT`입니다(`MAX` 아님). `HAVING`은 반드시 `GROUP BY` 절과 함께 씁니다.'
+  },
+  {
+    id: 28,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-07, 09',
+    prompt: '다음 두 물음에 답하시오.',
+    stimulus: [
+      { type: 'sql', code: "-- (1)\nSELECT 고객명 FROM 고객 WHERE 고객아이디 LIKE '_T%';\n\n-- (2)\nSELECT 고객이름 FROM 고객 WHERE (                 );" }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 위 (1)번 SQL 문을 실행하면 어떤 고객들의 이름이 출력되는가?',
+        placeholder: '핵심 내용을 포함해 서술',
+        modelAnswer: '고객아이디의 두 번째 문자가 T인 고객들의 이름',
+        matchMode: 'keywords',
+        keywordGroups: [['두번째', '두 번째', '2번째'], ['t']]
+      },
+      {
+        key: 'q2',
+        label: '(2) 고객 테이블에서 주소가 널 값이 아닌 모든 고객의 이름을 검색할 때 (2)번의 빈칸에 들어갈 조건은?',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: '주소 IS NOT NULL',
+        matchMode: 'exact',
+        accepted: ['주소 is not null', '주소isnotnull']
+      }
+    ],
+    explanation: "`'_T%'`는 첫 글자 임의(`_`), 두 번째 글자 `T`를 뜻합니다. NULL 여부는 반드시 `IS NULL` / `IS NOT NULL`로 검사합니다."
+  },
+  {
+    id: 29,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-10, 23, 24',
+    prompt: 'WHERE 절이 생략된 DELETE와 UPDATE 문에 대한 다음 문장의 빈칸 Ⓐ, Ⓑ를 채우시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: 'DELETE FROM 대출;\nUPDATE 급여 SET 기본급 = 기본급 * 1.05;'
+      },
+      {
+        type: 'box',
+        text: '• `DELETE FROM 대출;`을 실행하면 대출 테이블 구조는 남아 있고 저장된 모든 ( Ⓐ )만 삭제된다 (DROP TABLE과 다름).\n• `UPDATE 급여 SET 기본급 = 기본급 * 1.05;`를 실행하면 급여 테이블의 ( Ⓑ )에 대해 기본급이 수정된다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸 (삭제되는 대상)',
+        placeholder: '정답 입력',
+        modelAnswer: '투플 (저장된 모든 투플)',
+        matchMode: 'exact',
+        accepted: ['투플', '튜플', '모든 투플', '모든 튜플', '행', '레코드', '데이터']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸 (수정되는 범위)',
+        placeholder: '정답 입력',
+        modelAnswer: '모든 투플 (전체 투플)',
+        matchMode: 'exact',
+        accepted: ['모든 투플', '모든 튜플', '전체 투플', '전체 튜플', '모든 행', '전체 행', '전체 직원', '모든 직원']
+      }
+    ],
+    explanation: '`WHERE` 절 없는 `DELETE`는 테이블 구조는 남기고 모든 투플만 삭제하며, `WHERE` 절 없는 `UPDATE`는 모든 투플의 속성 값을 일괄 수정합니다.'
+  },
+  {
+    id: 30,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-11, 12',
+    prompt: '데이터 삽입(INSERT)과 수정(UPDATE)에 관한 다음 물음에 답하시오.',
+    stimulus: [
+      { type: 'sql', code: "-- (2) 빈칸 채우기\nUPDATE 학생 ( Ⓐ ) 점수 = 점수 + 5 ( Ⓑ ) 성명 = '홍길동';" }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: "(1) 제품(제품코드, 제품명, 가격, 제조일자) 테이블에 제품코드 100, 제품명 '깨끗세제', 가격 5000인 투플을 삽입하는 SQL 문을 작성하시오.",
+        placeholder: 'SQL 문 직접 작성',
+        modelAnswer: "INSERT INTO 제품(제품코드, 제품명, 가격) VALUES (100, '깨끗세제', 5000);",
+        matchMode: 'keywords',
+        keywordGroups: [['insert into 제품'], ['제품코드'], ['제품명'], ['가격'], ['values'], ['100'], ['깨끗세제'], ['5000']]
+      },
+      {
+        key: 'q2a',
+        label: '(2) Ⓐ 빈칸 키워드',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'SET',
+        matchMode: 'exact',
+        accepted: ['set']
+      },
+      {
+        key: 'q2b',
+        label: '(2) Ⓑ 빈칸 키워드',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'WHERE',
+        matchMode: 'exact',
+        accepted: ['where']
+      }
+    ],
+    explanation: '특정 속성만 삽입할 때는 `INSERT INTO 제품(제품코드, 제품명, 가격) VALUES (...);`, 수정은 `UPDATE 학생 SET ... WHERE ...;` 순서입니다.'
+  },
+  {
+    id: 31,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-13',
+    prompt: '아래 두 SQL 문이 동일한 결과 테이블을 반환하도록 빈칸 Ⓐ, Ⓑ에 들어갈 키워드를 쓰시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: `-- (1)
+SELECT 학생.이름, 학과.이름
+FROM 학생, 학과
+WHERE 학생.중간성적 >= 50 AND 학생.소속학과 = 학과.학과번호;
+
+-- (2)
+SELECT 학생.이름, 학과.이름
+FROM 학생 ( Ⓐ ) 학과 ( Ⓑ ) 학생.소속학과 = 학과.학과번호
+WHERE 학생.중간성적 >= 50;`
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'INNER JOIN',
+        matchMode: 'exact',
+        accepted: ['inner join', 'join']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'ON',
+        matchMode: 'exact',
+        accepted: ['on']
+      }
+    ],
+    explanation: '표준 내부 조인은 `FROM 테이블1 INNER JOIN 테이블2 ON 조인조건`으로 작성합니다.'
+  },
+  {
+    id: 32,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-14',
+    prompt: '다음 사원 테이블에서 아래 SQL 문을 실행했을 때 출력되는 성명을 모두 쓰시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '사원 테이블',
+            headers: ['사원번호', '성명', '소속부서'],
+            rows: [
+              ['25', '김미라', '총무과'],
+              ['56', '박이준', '자재과'],
+              ['23', '이형주', '자재과'],
+              ['43', '오형우', '총무과']
+            ]
+          }
+        ]
+      },
+      { type: 'sql', code: "SELECT 성명 FROM 사원\nWHERE 소속부서 = (SELECT 소속부서 FROM 사원 WHERE 성명 = '오형우');" }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '출력되는 성명 모두 입력',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: '김미라, 오형우',
+        matchMode: 'keywords',
+        keywordGroups: [['김미라'], ['오형우']]
+      }
+    ],
+    explanation: "오형우의 소속부서가 `'총무과'`이므로 총무과 소속 사원인 `김미라, 오형우`가 모두 출력됩니다."
+  },
+  {
+    id: 33,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-17',
+    prompt: '다음 회원 테이블에서 아래 SQL 문을 실행했을 때 출력되는 전체회원수와 나이입력회원수 값을 각각 쓰시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '회원 테이블',
+            headers: ['회원번호', '회원이름', '등급', '나이'],
+            rows: [
+              ['M001', '김하늘', '일반', '21'],
+              ['M002', '이서준', '우수', '25'],
+              ['M003', '박지민', '일반', 'NULL'],
+              ['M004', '최유진', '우수', '31']
+            ]
+          }
+        ]
+      },
+      { type: 'sql', code: 'SELECT COUNT(*) AS 전체회원수, COUNT(나이) AS 나이입력회원수\nFROM 회원;' }
+    ],
+    fields: [
+      {
+        key: 'total',
+        label: '전체회원수',
+        placeholder: '숫자 입력',
+        modelAnswer: '4',
+        matchMode: 'exact',
+        accepted: ['4', '4명', '4개']
+      },
+      {
+        key: 'ageCount',
+        label: '나이입력회원수',
+        placeholder: '숫자 입력',
+        modelAnswer: '3',
+        matchMode: 'exact',
+        accepted: ['3', '3명', '3개']
+      }
+    ],
+    explanation: '`COUNT(*)`는 NULL 포함 4명, `COUNT(나이)`는 NULL 제외 3명입니다.'
+  },
+  {
+    id: 34,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-20',
+    prompt: '다음 객실 테이블과 예약 테이블에 대해 아래 SQL 문을 실행했을 때 결과 테이블의 투플 수는 몇 개인가?',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '객실 테이블',
+            headers: ['객실번호', '객실유형'],
+            rows: [
+              ['R101', '스탠다드'],
+              ['R102', '디럭스'],
+              ['R103', '스위트']
+            ]
+          },
+          {
+            title: '예약 테이블',
+            headers: ['예약번호', '객실번호', '투숙객명'],
+            rows: [
+              ['B001', 'R101', '정소민'],
+              ['B002', 'R101', '강민재'],
+              ['B003', 'R102', '윤서연']
+            ]
+          }
+        ]
+      },
+      { type: 'sql', code: 'SELECT 객실.객실번호, 객실.객실유형, 예약.예약번호\nFROM 객실 LEFT OUTER JOIN 예약 ON 객실.객실번호 = 예약.객실번호;' }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '결과 투플 수',
+        placeholder: '숫자 입력',
+        modelAnswer: '4개',
+        matchMode: 'exact',
+        accepted: ['4', '4개']
+      }
+    ],
+    explanation: '`LEFT OUTER JOIN`이므로 예약이 없는 `R103`도 포함되어 총 4개(`R101-B001`, `R101-B002`, `R102-B003`, `R103-NULL`)입니다.'
+  },
+  {
+    id: 35,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-21, 25',
+    prompt: '다음 두 SQL 문의 빈칸에 알맞은 연산자를 각각 쓰시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: `-- (1) 어떤 동아리에도 가입하지 않은 학생의 이름 검색
+SELECT 이름 FROM 학생
+WHERE (            ) (SELECT * FROM 가입 WHERE 학생.학번 = 가입.학번);
+
+-- (2) 오프라인 강좌의 모든 수강료보다 비싼 온라인 강좌 검색
+SELECT 강좌명, 수강료 FROM 강좌
+WHERE 운영방식 = '온라인' AND 수강료 > (     ) (SELECT 수강료 FROM 강좌 WHERE 운영방식 = '오프라인');`
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 빈칸 연산자',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'NOT EXISTS',
+        matchMode: 'exact',
+        accepted: ['not exists', 'notexists']
+      },
+      {
+        key: 'q2',
+        label: '(2) 빈칸 연산자',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'ALL',
+        matchMode: 'exact',
+        accepted: ['all']
+      }
+    ],
+    explanation: '존재하지 않는 행을 찾을 때는 `NOT EXISTS`, 모든 값보다 클 때는 `> ALL`을 사용합니다.'
+  },
+  {
+    id: 36,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-22, 26',
+    prompt: '다음 두 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '직원 테이블',
+            headers: ['직원번호', '직원이름', '부서명', '근무연수'],
+            rows: [
+              ['E001', '김도윤', '인사팀', '3'],
+              ['E002', '이민서', '개발팀', '5'],
+              ['E003', '박서준', '개발팀', '2'],
+              ['E004', '최하은', '기획팀', '7']
+            ]
+          }
+        ]
+      },
+      { type: 'sql', code: '-- (1)\nSELECT 직원이름 FROM 직원 ORDER BY 부서명 DESC, 근무연수 ASC;' }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 위 SQL 문을 실행했을 때 가장 먼저 출력되는 직원은 누구인가?',
+        placeholder: '정답 입력',
+        modelAnswer: '김도윤',
+        matchMode: 'exact',
+        accepted: ['김도윤']
+      },
+      {
+        key: 'q2',
+        label: '(2) SELECT ~ FROM ~ WHERE ~ GROUP BY ~ HAVING ~ ORDER BY ~ 구문에서 논리적으로 가장 먼저 처리되는 절은?',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'FROM 절',
+        matchMode: 'exact',
+        accepted: ['from', 'from 절', 'from절']
+      }
+    ],
+    explanation: '`부서명 DESC`이므로 `인사팀`(ㅇ)인 `김도윤`이 첫 번째로 출력되며, SELECT 문의 논리적 실행 순서는 `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`입니다.'
+  },
+  {
+    id: 37,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-28',
+    prompt: '다음 SQL 문을 모두 실행한 뒤, 마지막 DELETE 문을 성공적으로 실행했을 때 부서 테이블과 사원 테이블의 카디널리티를 각각 쓰시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: `CREATE TABLE 부서 (
+  부서코드 CHAR(3) NOT NULL,
+  부서명 VARCHAR(10),
+  PRIMARY KEY(부서코드)
+);
+CREATE TABLE 사원 (
+  사원번호 INT NOT NULL,
+  소속부서 CHAR(3),
+  PRIMARY KEY(사원번호),
+  FOREIGN KEY(소속부서) REFERENCES 부서(부서코드) ON DELETE CASCADE
+);
+INSERT INTO 부서 VALUES ('P1', '개발부');
+INSERT INTO 부서 VALUES ('P2', '홍보부');
+INSERT INTO 사원 VALUES (100, 'P1');
+INSERT INTO 사원 VALUES (200, 'P2');
+INSERT INTO 사원 VALUES (300, 'P2');
+
+DELETE FROM 부서 WHERE 부서코드 = 'P2';`
+      }
+    ],
+    fields: [
+      {
+        key: 'dept',
+        label: '(1) DELETE 실행 후 부서 테이블의 카디널리티',
+        placeholder: '숫자 입력',
+        modelAnswer: '1',
+        matchMode: 'exact',
+        accepted: ['1', '1개']
+      },
+      {
+        key: 'emp',
+        label: '(2) DELETE 실행 후 사원 테이블의 카디널리티',
+        placeholder: '숫자 입력',
+        modelAnswer: '1',
+        matchMode: 'exact',
+        accepted: ['1', '1개']
+      }
+    ],
+    explanation: '`ON DELETE CASCADE` 때문에 `P2` 삭제 시 사원 `200`, `300`도 연쇄 삭제되어 부서 1개(`P1`), 사원 1개(`100`)가 남습니다.'
+  },
+  {
+    id: 38,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-30',
+    prompt: '다음의 관계 대수를 SQL 문으로 작성하시오.',
+    stimulus: [
+      { type: 'algebra', text: "π<sub>도서명, 가격</sub>(σ<sub>출판사='한빛' ∧ 재고량≥50</sub>(도서))" }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: 'SQL 문 작성',
+        placeholder: 'SQL 문 직접 작성',
+        modelAnswer: "SELECT 도서명, 가격 FROM 도서 WHERE 출판사 = '한빛' AND 재고량 >= 50;",
+        matchMode: 'keywords',
+        keywordGroups: [['select'], ['도서명'], ['가격'], ['from 도서'], ['where'], ["출판사 = '한빛'", "출판사='한빛'"], ['and'], ['재고량 >= 50', '재고량>=50']]
+      }
+    ],
+    explanation: "⚠️ 주의! `출판사 = '한빛'` 뒤에 쉼표(`,`)를 쓰지 말고 바로 `AND 재고량 >= 50;`으로 연결해야 합니다."
+  },
+  {
+    id: 39,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-31',
+    prompt: '제품 테이블에 제조업체가 대한식품인 제품 50개, 민국푸드인 제품 30개, 한빛제과인 제품 50개가 저장되어 있을 때, 각 SQL 문의 실행 결과 투플 수를 쓰시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: "(1) SELECT 제조업체 FROM 제품;\n(2) SELECT DISTINCT 제조업체 FROM 제품;\n(3) SELECT 제품명 FROM 제품 WHERE 제조업체 = '대한식품';"
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 투플 수',
+        placeholder: '숫자 입력',
+        modelAnswer: '130',
+        matchMode: 'exact',
+        accepted: ['130', '130개']
+      },
+      {
+        key: 'q2',
+        label: '(2) 투플 수',
+        placeholder: '숫자 입력',
+        modelAnswer: '3',
+        matchMode: 'exact',
+        accepted: ['3', '3개']
+      },
+      {
+        key: 'q3',
+        label: '(3) 투플 수',
+        placeholder: '숫자 입력',
+        modelAnswer: '50',
+        matchMode: 'exact',
+        accepted: ['50', '50개']
+      }
+    ],
+    explanation: '(1) 중복 허용 전체 130개, (2) `DISTINCT` 중복 제거 3개, (3) 대한식품 조건 50개입니다.'
+  },
+  {
+    id: 40,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-32(1),(3)',
+    prompt: '다음 학생 테이블을 보고 두 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '학생 테이블',
+            headers: ['학번', '이름', '학점', '학과'],
+            rows: [
+              ['101', '이진아', '3.5', '컴퓨터공학과'],
+              ['102', '양기섭', '4.1', '컴퓨터공학과'],
+              ['103', '박수정', '3.7', '호텔관광경영학과'],
+              ['104', '홍민호', '2.8', '호텔관광경영학과'],
+              ['105', '오연주', '3.2', '호텔관광경영학과'],
+              ['106', '김우리', '2.5', '건축학과'],
+              ['107', '조유근', '4.3', '건축학과']
+            ]
+          }
+        ]
+      },
+      { type: 'sql', code: '-- (2)\nSELECT 이름 FROM 학생 ORDER BY 학과 DESC, 학점 ASC;' }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 학생 테이블에 최대 20글자 가변 길이 문자열 타입의 연락처 속성을 추가하는 SQL 문을 작성하시오.',
+        placeholder: 'SQL 문 직접 작성',
+        modelAnswer: 'ALTER TABLE 학생 ADD 연락처 VARCHAR(20);',
+        matchMode: 'keywords',
+        keywordGroups: [['alter table 학생'], ['add'], ['연락처'], ['varchar(20)', 'varchar (20)']]
+      },
+      {
+        key: 'q2',
+        label: '(2) 위 SELECT 문을 실행했을 때 가장 먼저 출력되는 학생의 이름은?',
+        placeholder: '정답 입력',
+        modelAnswer: '홍민호',
+        matchMode: 'exact',
+        accepted: ['홍민호']
+      }
+    ],
+    explanation: '(1) 가변 길이 문자열은 `VARCHAR(20)`으로 추가합니다. (2) `학과 DESC`에서 `호텔관광경영학과`(ㅎ)가 최상단이고, 그중 `학점 ASC` 최저점(2.8)은 `홍민호`입니다.'
+  },
+  {
+    id: 41,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-32(4),(5)',
+    prompt: '위 40번의 학생 테이블을 기준으로 다음 두 SQL 문 작성/빈칸 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'sql',
+        code: '-- (1) 김우리 학생과 같은 학과에 속한 학생들의 평균 학점 검색\nSELECT AVG(학점) AS 평균학점\nFROM 학생\nWHERE 학과 = (                                        );'
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 위 부속 질의문 빈칸에 들어갈 SQL 문',
+        placeholder: 'SQL 문 직접 작성',
+        modelAnswer: "SELECT 학과 FROM 학생 WHERE 이름 = '김우리'",
+        matchMode: 'keywords',
+        keywordGroups: [['select 학과'], ['from 학생'], ['where'], ["이름 = '김우리'", "이름='김우리'"]]
+      },
+      {
+        key: 'q2',
+        label: "(2) 학번이 105인 학생의 학점을 4.5로, 학과를 '전자과'로 변경하는 SQL 문을 작성하시오.",
+        placeholder: 'SQL 문 직접 작성',
+        modelAnswer: "UPDATE 학생 SET 학점 = 4.5, 학과 = '전자과' WHERE 학번 = 105;",
+        matchMode: 'keywords',
+        keywordGroups: [['update 학생'], ['set'], ['학점 = 4.5', '학점=4.5'], ["학과 = '전자과'", "학과='전자과'"], ['where'], ['학번 = 105', '학번=105']]
+      }
+    ],
+    explanation: "(1) 부속 질의로 `'김우리'`의 학과를 조회합니다. (2) `UPDATE` 문에서 여러 속성을 변경할 때는 `SET 속성1 = 값1, 속성2 = 값2`처럼 쉼표로 구분합니다."
+  },
+  {
+    id: 42,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-34(4)',
+    prompt: "학생(학번, 이름, 학년)과 수강(학번, 과목번호, 중간성적, 기말성적, 학점) 테이블에서 과목번호가 'A003'인 과목을 수강하지 않는 학생을 IN 계열 연산자로 검색하려 한다. 빈칸에 알맞은 연산자를 쓰시오.",
+    stimulus: [
+      { type: 'sql', code: "SELECT 이름, 학년 FROM 학생\nWHERE 학번 (          ) (SELECT 학번 FROM 수강 WHERE 과목번호 = 'A003');" }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '빈칸 연산자',
+        placeholder: 'SQL 키워드 / 구문 입력',
+        modelAnswer: 'NOT IN',
+        matchMode: 'exact',
+        accepted: ['not in', 'notin']
+      }
+    ],
+    explanation: "`A003`을 수강한 학번 목록에 포함되지 않는 학생을 찾아야 하므로 `NOT IN`을 사용해야 합니다."
+  },
+  {
+    id: 43,
+    part: 'PART 2',
+    type: 'short',
+    ch: '07',
+    source: 'Ch07-35(6)',
+    prompt: '도서관 대출 관리 시스템의 연체(연체번호, 대출번호, 연체일수, 연체료) 테이블에서 연체일수가 10일 이상인 연체 건에 대해 연체료를 1,000원씩 추가하는 SQL 문을 작성하시오.',
+    fields: [
+      {
+        key: 'ans',
+        label: 'SQL 문 작성',
+        placeholder: 'SQL 문 직접 작성',
+        modelAnswer: 'UPDATE 연체 SET 연체료 = 연체료 + 1000 WHERE 연체일수 >= 10;',
+        matchMode: 'keywords',
+        keywordGroups: [['update 연체'], ['set'], ['연체료 = 연체료 + 1000', '연체료=연체료+1000'], ['where'], ['연체일수 >= 10', '연체일수>=10']]
+      }
+    ],
+    explanation: '기존 값에 1,000을 더해야 하므로 `SET 연체료 = 연체료 + 1000`으로 작성하고 `WHERE 연체일수 >= 10` 조건을 붙입니다.'
+  },
+
+  // --- Ch.09 데이터베이스 설계 (7문항, Q44 ~ Q50) ---
+  {
+    id: 44,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-01',
+    prompt: '다음은 데이터베이스를 설계하기 위한 5단계이다. 순서대로 기호(또는 단계명)를 나열하시오.',
+    stimulus: [
+      { type: 'box', text: 'Ⓐ 구현   Ⓑ 논리적 설계   Ⓒ 개념적 설계   Ⓓ 요구 사항 분석   Ⓔ 물리적 설계' }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '설계 순서 (기호 또는 단계명)',
+        placeholder: '기호 또는 단계명을 순서대로 입력',
+        modelAnswer: 'D-C-B-E-A (요구 사항 분석 → 개념적 설계 → 논리적 설계 → 물리적 설계 → 구현)',
+        matchMode: 'exact',
+        accepted: [
+          'd-c-b-e-a',
+          'd c b e a',
+          'dcbea',
+          '요구 사항 분석 개념적 설계 논리적 설계 물리적 설계 구현',
+          '요구사항분석 개념적설계 논리적설계 물리적설계 구현'
+        ]
+      }
+    ],
+    explanation: '데이터베이스 설계 5단계: `요구 사항 분석(D) → 개념적 설계(C) → 논리적 설계(B) → 물리적 설계(E) → 구현(A)`.'
+  },
+  {
+    id: 45,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-02',
+    prompt: '데이터베이스 설계 시 고려 사항에 대한 다음 두 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '보기: 데이터 무결성, 데이터 일관성, 데이터 보안성, 데이터 종속성'
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 위 보기 중 데이터베이스 설계 시 고려할 사항(유지 목표)으로 적합하지 않은 것은?',
+        placeholder: '정답 입력',
+        modelAnswer: '데이터 종속성',
+        matchMode: 'exact',
+        accepted: ['데이터 종속성', '데이터종속성', '종속성']
+      },
+      {
+        key: 'q2',
+        label: '(2) (1)번과 반대로, 데이터베이스가 응용 프로그램에 영향을 받지 않도록 유지해야 하는 성질은 무엇인가?',
+        placeholder: '정답 입력',
+        modelAnswer: '데이터 독립성',
+        matchMode: 'exact',
+        accepted: ['데이터 독립성', '데이터독립성', '독립성']
+      }
+    ],
+    explanation: '데이터베이스 설계에서는 무결성·일관성·보안성·회복성·효율성과 함께 `데이터 독립성`(종속성 X)을 유지하도록 설계해야 합니다.'
+  },
+  {
+    id: 46,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-03',
+    prompt: '데이터베이스를 저장 장치에 실제로 저장하기 위한 저장 레코드 형식과 인덱스 구조를 설계하고, 접근 경로 등을 결정하는 데이터베이스 설계 단계는 무엇인가?',
+    fields: [
+      {
+        key: 'ans',
+        label: '설계 단계 입력',
+        placeholder: '정답 입력',
+        modelAnswer: '물리적 설계',
+        matchMode: 'exact',
+        accepted: ['물리적 설계', '물리적설계', '물리 설계', '물리적 설계 단계']
+      }
+    ],
+    explanation: '저장 레코드 형식, 인덱스 구조, 접근 경로 등을 결정하는 단계는 `물리적 설계`입니다.'
+  },
+  {
+    id: 47,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-04, 05, 06',
+    prompt: '다음 문장의 빈칸 Ⓐ, Ⓑ에 알맞은 데이터베이스 설계 단계를 쓰시오.',
+    stimulus: [
+      {
+        type: 'box',
+        text: '사용자의 요구 사항을 DBMS에 독립적인 개념적 스키마(E-R 다이어그램)로 표현하는 단계는 ( Ⓐ )이고,\n이를 바탕으로 특정 목표 DBMS가 처리할 수 있는 스키마를 생성하는 단계는 ( Ⓑ )이다.'
+      }
+    ],
+    fields: [
+      {
+        key: 'a',
+        label: 'Ⓐ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '개념적 설계',
+        matchMode: 'exact',
+        accepted: ['개념적 설계', '개념적설계', '개념 설계', '개념적 설계 단계']
+      },
+      {
+        key: 'b',
+        label: 'Ⓑ 빈칸',
+        placeholder: '정답 입력',
+        modelAnswer: '논리적 설계',
+        matchMode: 'exact',
+        accepted: ['논리적 설계', '논리적설계', '논리 설계', '논리적 설계 단계']
+      }
+    ],
+    explanation: 'DBMS 독립적인 E-R 모델링 단계는 `개념적 설계`, 목표 DBMS에 맞는 스키마(릴레이션)를 만드는 단계는 `논리적 설계`입니다.'
+  },
+  {
+    id: 48,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-07',
+    prompt: '다음 E-R 다이어그램을 관계 데이터 모델로 변환하려 한다. 독립적인 릴레이션으로 표현해야만 하는 것을 모두 쓰시오.',
+    stimulus: [
+      {
+        type: 'er',
+        nodes: [
+          { kind: 'entity', text: 'A' },
+          { kind: 'card', text: '— (1) —' },
+          { kind: 'rel', text: 'R1' },
+          { kind: 'card', text: '— (n) —' },
+          { kind: 'entity', text: 'B' },
+          { kind: 'card', text: '— (n) —' },
+          { kind: 'rel', text: 'R2' },
+          { kind: 'card', text: '— (m) —' },
+          { kind: 'entity', text: 'C' }
+        ]
+      }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '독립적인 릴레이션으로 표현해야 하는 항목 모두 입력',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: 'A, B, C, R2',
+        matchMode: 'keywords',
+        keywordGroups: [['a'], ['b'], ['c'], ['r2']]
+      }
+    ],
+    explanation: '개체 `A, B, C`와 다대다(n:m) 관계인 `R2`만 독립적인 릴레이션으로 표현합니다(`1:n` 관계 R1은 B에 외래키로 통합).'
+  },
+  {
+    id: 49,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-09',
+    prompt: '다음 요구 사항을 릴레이션 스키마로 설계할 때, 학생 릴레이션에 포함되어야 할 속성들을 모두 나열하시오.',
+    stimulus: [
+      {
+        type: 'list',
+        items: [
+          '기본 속성: 학생(학번, 이름), 교수(교수ID, 이름)',
+          '대학에서 1, 2학년 학생은 교수로부터 지도를 받는다 (교수 : 학생 = 1 : N, 관계 속성: 지도내용).',
+          '멘티인 1학년 학생이 멘토인 2학년 학생으로부터 조언을 받는다 (멘토 : 멘티 = 1 : N, 관계 속성: 멘토링내용).'
+        ]
+      }
+    ],
+    fields: [
+      {
+        key: 'ans',
+        label: '학생 릴레이션의 모든 속성 입력',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: '학번, 이름, 지도교수ID, 지도내용, 멘토학번, 멘토링내용',
+        matchMode: 'keywords',
+        keywordGroups: [['학번'], ['이름'], ['지도교수'], ['지도내용'], ['멘토'], ['멘토링내용']]
+      }
+    ],
+    explanation: '두 1:N 관계 모두에서 N측이 학생이므로 학생 릴레이션에 `학번, 이름, 지도교수ID, 지도내용, 멘토학번, 멘토링내용`이 들어갑니다.'
+  },
+  {
+    id: 50,
+    part: 'PART 2',
+    type: 'short',
+    ch: '09',
+    source: 'Ch09-10, 11, 12, 13',
+    prompt: 'E-R 모델링 요구 사항 분석에 관한 다음 네 물음에 답하시오.',
+    stimulus: [
+      {
+        type: 'tables',
+        tables: [
+          {
+            title: '직원 릴레이션 (부서번호 FK)',
+            headers: ['사번', '이름', '부서번호'],
+            rows: [
+              ['111', '박영수', '2'],
+              ['222', '김창식', '1'],
+              ['333', '이민수', '2'],
+              ['444', '최종호', '2'],
+              ['555', '민지혜', '3']
+            ]
+          },
+          {
+            title: '부서 릴레이션',
+            headers: ['번호', '부서명'],
+            rows: [
+              ['1', '총무부'],
+              ['2', '개발실'],
+              ['3', '영업부']
+            ]
+          }
+        ]
+      },
+      {
+        type: 'list',
+        items: [
+          '(1) 위 직원·부서 테이블에서 부서와 직원 간의 관리 관계는 어느 쪽에서 어느 쪽으로 몇 대 몇 관계인가?',
+          '(2) "도서관에서는 회원과 도서를 관리한다. 대출 시 대출일자와 반납예정일을 저장한다." → 개체(Entity) 2가지',
+          '(3) "학생은 여러 과목을 수강하고, 수강하면 수강학기와 성적을 저장한다." → 관계의 속성 2가지',
+          '(4) "직원은 반드시 하나의 부서에 소속되어야 한다. 신설 부서에는 아직 소속 직원이 없을 수도 있다." → 매핑 카디널리티와 참여 특성'
+        ]
+      }
+    ],
+    fields: [
+      {
+        key: 'q1',
+        label: '(1) 방향과 카디널리티',
+        placeholder: '핵심 내용을 포함해 서술',
+        modelAnswer: '부서에서 직원 쪽으로 1:N 관계',
+        matchMode: 'keywords',
+        keywordGroups: [['부서'], ['직원'], ['1:n', '1 : n', '일대다', '1:다']]
+      },
+      {
+        key: 'q2',
+        label: '(2) 개체 2가지',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: '회원, 도서',
+        matchMode: 'keywords',
+        keywordGroups: [['회원'], ['도서']]
+      },
+      {
+        key: 'q3',
+        label: '(3) 관계의 속성 2가지',
+        placeholder: '쉼표(,)로 구분하여 모두 입력',
+        modelAnswer: '수강학기, 성적',
+        matchMode: 'keywords',
+        keywordGroups: [['수강학기'], ['성적']]
+      },
+      {
+        key: 'q4',
+        label: '(4) 매핑 카디널리티와 참여 특성',
+        placeholder: '핵심 내용을 포함해 서술',
+        modelAnswer: '부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여',
+        matchMode: 'keywords',
+        keywordGroups: [['1:n', '1 : n', 'n:1', 'n : 1', '일대다'], ['직원'], ['필수'], ['부서'], ['선택']]
+      }
+    ],
+    explanation: '(1) 부서(1)→직원(N) 관계, (2) 개체는 `회원, 도서`, (3) 수강 관계의 속성은 `수강학기, 성적`, (4) `부서 : 직원 = 1 : N, 직원 필수 참여, 부서 선택 참여`입니다.'
+  }
+];
+
+
+window.CONCEPT_NOTES = [
+  // --- Ch.05 (5 cards) ---
+  {
+    id: 'c05-1',
+    ch: '05',
+    badge: 'Ch.05 · 01',
+    title: '릴레이션 기본 용어 & 스키마 vs 인스턴스',
+    bullets: [
+      '릴레이션(테이블)의 행은 [[투플(tuple)]], 열은 [[속성(attribute)]]이라 부른다.',
+      '릴레이션의 전체 속성 개수는 [[차수(degree)]], 전체 투플 개수는 [[카디널리티(cardinality)]]이다.',
+      '하나의 속성이 가질 수 있는 모든 원자 값들의 집합을 [[도메인(domain)]]이라 하며, 삽입 가능한 최대 투플 수는 각 속성 도메인 크기의 곱이다.',
+      '릴레이션 스키마(내포)는 논리적 구조로서 [[정적]]인 특징이 있고, 릴레이션 인스턴스(외연)는 시점별 투플 집합으로서 [[동적]]인 특징이 있다.'
+    ],
+    relatedId: 9
+  },
+  {
+    id: 'c05-2',
+    ch: '05',
+    badge: 'Ch.05 · 02',
+    title: '릴레이션 4대 특성 & NULL의 의미',
+    bullets: [
+      '투플의 유일성: 하나의 릴레이션에는 [[중복 투플 불가]] (모든 투플은 서로 다른 값을 가진다).',
+      '순서 무관성: 하나의 릴레이션에서 [[투플 순서와 속성 순서 모두 무의미]]하다.',
+      '속성의 원자성: 모든 속성의 값은 더는 분해할 수 없는 [[원자 값]]만 허용된다 (예: 자격증 여러 개를 한 칸에 쉼표로 나열하면 위배).',
+      '널(NULL) 값: 아직 모르거나 적합한 값이 없음을 뜻하며, [[숫자 0이나 공백 문자와 같은 의미가 아니다]].'
+    ],
+    relatedId: 13
+  },
+  {
+    id: 'c05-3',
+    ch: '05',
+    badge: 'Ch.05 · 03',
+    title: '키(Key) 체계 완전 정복',
+    bullets: [
+      '[[슈퍼키]]: 투플에 대해 유일성은 만족하지만 최소성은 만족시키지 못할 수 있는 속성 집합 (모든 후보키는 슈퍼키지만 역은 성립 X).',
+      '[[후보키]]: [[유일성과 최소성]]을 모두 만족하는 속성 집합.',
+      '[[기본키(PK)]]: 후보키 중 검색·정렬을 위해 대표로 선택된 키 / [[대체키]]: 기본키로 선택되지 못한 나머지 후보키.',
+      '[[외래키(FK)]]: 다른(또는 자기 자신) 릴레이션의 기본키를 참조하는 키. 대응 기본키와 [[도메인은 같아야 하지만 이름은 달라도 됨]]. 기본키로 사용 가능하며, [[NULL 값 허용]] 가능.',
+      '[[자연키]]는 업무상 의미를 가진 속성 키, [[대리키]]는 식별을 위해 시스템이 별도로 부여한 키이다.'
+    ],
+    relatedId: 14
+  },
+  {
+    id: 'c05-4',
+    ch: '05',
+    badge: 'Ch.05 · 04',
+    title: '무결성 제약조건 2대 핵심',
+    bullets: [
+      '[[개체 무결성 제약조건]]: 기본키를 구성하는 모든 속성은 [[널(NULL) 값을 가질 수 없고]] 중복될 수 없다.',
+      '[[참조 무결성 제약조건]]: 외래키는 참조할 수 없는 값을 가질 수 없다 (참조되는 릴레이션의 기본키 값과 일치하거나 NULL이어야 함).',
+      '단, 기본키가 아닌 일반 속성(예: 보유 자격증)에 NULL이 들어가는 것은 개체 무결성 위배가 아니다.'
+    ],
+    relatedId: 16
+  },
+  {
+    id: 'c05-5',
+    ch: '05',
+    badge: 'Ch.05 · 05',
+    title: '참조 무결성 제약조건 검사 연산 표',
+    bullets: [
+      '외래키 측(참조하는 릴레이션)은 새로운 값을 넣거나 바꿀 때([[Insert, Update]]) 존재 여부를 검사한다.',
+      '기본키 측(참조되는 릴레이션)은 기존 값을 지우거나 바꿀 때([[Delete, Update]]) 참조 중인 자식이 있는지 검사한다.'
+    ],
+    table: {
+      headers: ['구분', 'Insert', 'Delete', 'Update'],
+      rows: [
+        ['참조되는 기본키 측', '✕', '◯ (검사)', '◯ (검사)'],
+        ['외래키 측 (참조하는 측)', '◯ (검사)', '✕', '◯ (검사)']
+      ]
+    },
+    relatedId: 20
+  },
+
+  // --- Ch.07 (6 cards) ---
+  {
+    id: 'c07-1',
+    ch: '07',
+    badge: 'Ch.07 · 01',
+    title: 'DDL vs DML 분류 & 테이블 구조 변경',
+    bullets: [
+      '데이터 정의어(DDL): 테이블 스키마를 생성·변경·제거하는 [[CREATE, ALTER, DROP]].',
+      '데이터 조작어(DML): 투플을 조회·삽입·수정·삭제하는 [[SELECT, INSERT, UPDATE, DELETE]].',
+      '누락된 속성 추가: [[ALTER TABLE 테이블명 ADD 속성명 데이터타입;]] (최대 N글자 가변 문자열은 VARCHAR(N)).',
+      '오라클에서 참조 제약조건과 함께 테이블 삭제: DROP TABLE 테이블명 [[CASCADE CONSTRAINTS]];.'
+    ],
+    relatedId: 24
+  },
+  {
+    id: 'c07-2',
+    ch: '07',
+    badge: 'Ch.07 · 02',
+    title: 'CREATE TABLE 제약조건 & 외래키 옵션',
+    bullets: [
+      '기본값 지정은 [[DEFAULT]], 값의 범위나 조건 제약은 [[CHECK]], 외래키 지정은 [[FOREIGN KEY]] 키워드를 사용한다.',
+      '외래키 ON DELETE / ON UPDATE 옵션으로 가능한 4가지: [[CASCADE, SET NULL, SET DEFAULT, NO ACTION]] (주의: [[CHECK는 옵션 불가]]).',
+      '[[ON DELETE CASCADE]]가 설정된 경우 부모 투플이 삭제되면 이를 참조하던 자식 투플도 연쇄 삭제된다.'
+    ],
+    relatedId: 26
+  },
+  {
+    id: 'c07-3',
+    ch: '07',
+    badge: 'Ch.07 · 03',
+    title: 'SELECT 논리적 실행 순서 · 패턴 · NULL',
+    bullets: [
+      '논리적 처리 순서: [[FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY]] (가장 먼저 처리되는 절은 FROM 절).',
+      '중복 제거는 [[DISTINCT]] 키워드를 사용하며, 다중 정렬 시 콤마(,)로 우선순위(ASC/DESC)를 나열한다.',
+      '문자열 패턴 비교: `_`는 임의의 1글자, `%`는 0글자 이상 (예: [[LIKE \'_T%\']]는 두 번째 문자가 T인 문자열).',
+      '널(NULL) 비교는 `= NULL`이나 `!= NULL`이 아니라 반드시 [[IS NULL / IS NOT NULL]]을 사용한다.'
+    ],
+    relatedId: 28
+  },
+  {
+    id: 'c07-4',
+    ch: '07',
+    badge: 'Ch.07 · 04',
+    title: '집계함수 & GROUP BY / HAVING 함정',
+    bullets: [
+      '집계함수(SUM, AVG, MAX, MIN, COUNT) 중 모든 데이터 타입에 공통으로 사용 가능한 함수는 [[COUNT]]이다.',
+      '[[COUNT(*)]]는 NULL을 포함한 전체 행 수를 세고, [[COUNT(속성)]]은 NULL을 제외한 행 수만 센다.',
+      '그룹화 조건은 WHERE가 아니라 [[GROUP BY]]와 함께 [[HAVING]] 절에 작성해야 한다.',
+      '주의: GROUP BY를 쓸 때 SELECT 절에 [[GROUP BY에 없는 일반 속성]]을 함께 적으면 오류가 발생한다.'
+    ],
+    relatedId: 27
+  },
+  {
+    id: 'c07-5',
+    ch: '07',
+    badge: 'Ch.07 · 05',
+    title: '조인 · 부속 질의 · 관계 대수 변환',
+    bullets: [
+      '표준 내부 조인은 [[FROM A INNER JOIN B ON 조인조건]] 형식을 사용한다.',
+      '[[LEFT OUTER JOIN]]은 오른쪽과 매칭되지 않는 왼쪽 테이블의 행도 NULL로 채워 결과에 모두 포함한다.',
+      '특정 과목 미수강 학생 검색: `!=` + `IN`이 아니라 반드시 [[NOT IN]] 또는 [[NOT EXISTS]]를 사용해야 한다.',
+      '모든 값보다 큰 조건은 [[> ALL]]을 사용한다.',
+      "관계 대수 변환: [[π → SELECT, σ → WHERE, ∧ → AND]] (조건 연결 시 `'한빛', AND`처럼 쉼표 넣지 않도록 주의!)."
+    ],
+    relatedId: 34
+  },
+  {
+    id: 'c07-6',
+    ch: '07',
+    badge: 'Ch.07 · 06',
+    title: 'INSERT · UPDATE · DELETE 핵심 문법',
+    bullets: [
+      '부분 속성 삽입: [[INSERT INTO 테이블(속성1, 속성2, ...) VALUES (값1, 값2, ...);]].',
+      '조건부 수정: [[UPDATE 테이블 SET 속성1 = 값1, 속성2 = 값2 WHERE 조건;]] (기존 값 증가는 `연체료 = 연체료 + 1000`).',
+      'WHERE 절 없는 DELETE: 테이블 구조는 남고 [[저장된 모든 투플만 삭제]]된다 (DROP TABLE과 다름).',
+      'WHERE 절 없는 UPDATE: 테이블 내 [[모든 투플]]의 해당 속성 값이 일괄 수정된다.'
+    ],
+    relatedId: 29
+  },
+
+  // --- Ch.09 (4 cards) ---
+  {
+    id: 'c09-1',
+    ch: '09',
+    badge: 'Ch.09 · 01',
+    title: '데이터베이스 설계 5단계 & 설계 목표',
+    bullets: [
+      '설계 5단계 순서: [[요구 사항 분석 → 개념적 설계 → 논리적 설계 → 물리적 설계 → 구현]].',
+      '설계 시 고려 사항: 데이터 무결성, 데이터 일관성, 데이터 보안성, 회복성, 효율성 및 [[데이터 독립성]] 유지.',
+      '함정 주의: [[데이터 종속성]]은 설계 시 유지해야 할 목표가 아니다 (반대로 독립성을 유지해야 함).'
+    ],
+    relatedId: 44
+  },
+  {
+    id: 'c09-2',
+    ch: '09',
+    badge: 'Ch.09 · 02',
+    title: '설계 단계별 핵심 산출물 구분',
+    bullets: [
+      '[[개념적 설계]]: 사용자의 요구 사항을 특정 DBMS에 독립적인 개념적 스키마([[E-R 다이어그램]])로 표현한다.',
+      '[[논리적 설계]]: 개념적 구조로부터 특정 목표 DBMS가 처리할 수 있는 [[논리적 스키마(릴레이션 스키마)]]를 생성한다.',
+      '[[물리적 설계]]: 저장 장치에 실제로 저장하기 위한 [[저장 레코드 형식, 인덱스 구조, 접근 경로]] 등을 결정한다.',
+      '[[구현]]: 목표 DBMS에서 SQL(DDL 등) 문을 실행하여 실제 데이터베이스를 생성한다.'
+    ],
+    relatedId: 47
+  },
+  {
+    id: 'c09-3',
+    ch: '09',
+    badge: 'Ch.09 · 03',
+    title: 'E-R 다이어그램 → 릴레이션 변환 규칙',
+    bullets: [
+      '모든 [[개체(Entity)]]는 각각 독립적인 릴레이션으로 변환한다.',
+      '[[1:N 관계]]는 별도 릴레이션을 만들지 않고, [[N측 개체 릴레이션에 1측 기본키(외래키)와 관계의 속성을 통합]]한다.',
+      '[[N:M 관계]]는 반드시 [[별도의 독립적인 릴레이션]]으로 표현하며, 양쪽 기본키를 외래키이자 복합 기본키로 사용한다.',
+      '자기 자신을 참조하는 1:N 순환 관계(예: 멘토-멘티) 역시 N측 릴레이션에 외래키(`멘토학번`)와 관계 속성을 포함한다.'
+    ],
+    relatedId: 48
+  },
+  {
+    id: 'c09-4',
+    ch: '09',
+    badge: 'Ch.09 · 04',
+    title: '요구 사항 분석: 개체 · 관계 속성 · 참여 특성',
+    bullets: [
+      '독립적으로 관리되는 핵심 대상은 [[개체(Entity)]]이다 (예: 도서관의 회원, 도서).',
+      '두 개체가 관계를 맺을 때 비로소 발생하는 정보는 [[관계의 속성]]이다 (예: 수강 관계의 수강학기, 성적).',
+      '매핑 카디널리티가 `1:N`일 때 "반드시 소속되어야 한다"는 [[필수 참여]], "없을 수도 있다"는 [[선택 참여]]로 판별한다.'
+    ],
+    relatedId: 50
+  }
+];
+  </script>
+
+  <!-- 4. APP LOGIC -->
+  <script>
+  (function () {
+    const STORAGE_KEY = 'db_final_exam_quiz_v3';
+    const QUESTIONS = window.EXAM_QUESTIONS || [];
+    const TRAP_NOTES = window.TRAP_NOTES || [];
+    const CONCEPT_NOTES = window.CONCEPT_NOTES || [];
+    const CIRCLED = ['①', '②', '③', '④'];
+    const CHAPTER_NAMES = {
+      '05': 'Ch.05 관계 데이터 모델',
+      '07': 'Ch.07 SQL',
+      '09': 'Ch.09 데이터베이스 설계'
+    };
+
+    const state = {
+      activeTab: 'quiz', // 'quiz' | 'concept' | 'traps'
+      mode: 'study', // 'study' | 'exam'
+      typeFilter: 'all', // 'all' | 'mc' | 'short'
+      chapterFilter: 'all', // 'all' | '05' | '07' | '09'
+      wrongOnly: false,
+      shuffledOrder: null,
+      currentId: 1,
+      answers: {},
+      checked: {},
+      overrides: {},
+      examSubmitted: false,
+      examSeconds: 0,
+      showingResults: false,
+      theme: 'light',
+      conceptChapter: 'all',
+      conceptBlind: false
+    };
+
+    let timerHandle = null;
+    let pendingConfirmCb = null;
+
+    const el = {
+      mainTabs: document.querySelectorAll('[data-main-tab]'),
+      tabQuiz: document.getElementById('tab-quiz'),
+      tabConcept: document.getElementById('tab-concept'),
+      tabTraps: document.getElementById('tab-traps'),
+      pillProgress: document.getElementById('pill-progress'),
+      pillScore: document.getElementById('pill-score'),
+      headerProgress: document.getElementById('header-progress'),
+      headerScore: document.getElementById('header-score'),
+      headerTimer: document.getElementById('header-timer'),
+      timerPill: document.getElementById('timer-pill'),
+      btnTheme: document.getElementById('btn-theme'),
+      modeSwitch: document.getElementById('mode-switch'),
+      typeFilter: document.getElementById('type-filter'),
+      chapterFilter: document.getElementById('chapter-filter'),
+      btnWrongOnly: document.getElementById('btn-wrong-only'),
+      wrongCount: document.getElementById('wrong-count'),
+      btnShuffle: document.getElementById('btn-shuffle'),
+      btnReset: document.getElementById('btn-reset'),
+      btnSubmitExam: document.getElementById('btn-submit-exam'),
+      btnViewResult: document.getElementById('btn-view-result'),
+      btnRetakeExam: document.getElementById('btn-retake-exam'),
+      quizView: document.getElementById('quiz-view'),
+      emptyState: document.getElementById('empty-state'),
+      emptyStateMsg: document.getElementById('empty-state-msg'),
+      btnClearFilters: document.getElementById('btn-clear-filters'),
+      questionCard: document.getElementById('question-card'),
+      qNumber: document.getElementById('q-number'),
+      qPart: document.getElementById('q-part'),
+      qChapter: document.getElementById('q-chapter'),
+      qSource: document.getElementById('q-source'),
+      qPosition: document.getElementById('q-position'),
+      qPrompt: document.getElementById('q-prompt'),
+      qStimulus: document.getElementById('q-stimulus'),
+      qMcArea: document.getElementById('q-mc-area'),
+      qShortArea: document.getElementById('q-short-area'),
+      qFeedback: document.getElementById('q-feedback'),
+      feedbackStatus: document.getElementById('feedback-status'),
+      selfGradeControls: document.getElementById('self-grade-controls'),
+      btnMarkCorrect: document.getElementById('btn-mark-correct'),
+      btnMarkWrong: document.getElementById('btn-mark-wrong'),
+      feedbackAnswer: document.getElementById('feedback-answer'),
+      feedbackExplanation: document.getElementById('feedback-explanation'),
+      btnPrev: document.getElementById('btn-prev'),
+      btnNext: document.getElementById('btn-next'),
+      omrGrid: document.getElementById('omr-grid'),
+      omrFilterInfo: document.getElementById('omr-filter-info'),
+      chapterStats: document.getElementById('chapter-stats'),
+      resultView: document.getElementById('result-view'),
+      resultSubtitle: document.getElementById('result-subtitle'),
+      resultBigScore: document.getElementById('result-big-score'),
+      resultPct: document.getElementById('result-pct'),
+      resultBreakdown: document.getElementById('result-breakdown'),
+      resultWrongList: document.getElementById('result-wrong-list'),
+      btnReviewWrong: document.getElementById('btn-review-wrong'),
+      btnBackToQuiz: document.getElementById('btn-back-to-quiz'),
+      btnResultRetake: document.getElementById('btn-result-retake'),
+      conceptTabs: document.getElementById('concept-tabs'),
+      btnToggleBlind: document.getElementById('btn-toggle-blind'),
+      conceptGrid: document.getElementById('concept-grid'),
+      trapList: document.getElementById('trap-list'),
+      confirmModal: document.getElementById('confirm-modal'),
+      confirmTitle: document.getElementById('confirm-title'),
+      confirmMessage: document.getElementById('confirm-message'),
+      confirmCancel: document.getElementById('confirm-cancel'),
+      confirmOk: document.getElementById('confirm-ok')
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/튜플/g, '투플')
+        .replace(/[;.\u00b7·]/g, ' ')
+        .replace(/[\(\)\{\}\[\],'"`]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeCompact(str) {
+      return normalizeText(str).replace(/\s+/g, '');
+    }
+
+    function checkField(field, userVal) {
+      const raw = String(userVal || '').trim();
+      if (!raw) return false;
+      const norm = normalizeText(raw);
+      const compact = normalizeCompact(raw);
+
+      if (field.matchMode === 'keywords') {
+        return (field.keywordGroups || []).every((group) =>
+          group.some((kw) => {
+            const kwNorm = normalizeText(kw);
+            const kwCompact = normalizeCompact(kw);
+            return norm.includes(kwNorm) || compact.includes(kwCompact);
+          })
+        );
+      }
+
+      return (field.accepted || []).some((ans) => {
+        const aNorm = normalizeText(ans);
+        const aCompact = normalizeCompact(ans);
+        return norm === aNorm || compact === aCompact;
+      });
+    }
+
+    function hasAnswer(q) {
+      const ans = state.answers[q.id];
+      if (q.type === 'mc') return typeof ans === 'number';
+      if (!ans || typeof ans !== 'object') return false;
+      return q.fields.some((f) => String(ans[f.key] || '').trim().length > 0);
+    }
+
+    function isQuestionRevealed(q) {
+      return state.mode === 'exam' ? state.examSubmitted : Boolean(state.checked[q.id]);
+    }
+
+    function evaluateQuestion(q) {
+      if (typeof state.overrides[q.id] === 'boolean') return state.overrides[q.id];
+      if (!hasAnswer(q)) return false;
+      const ans = state.answers[q.id];
+      if (q.type === 'mc') return ans === q.answer;
+      return q.fields.every((f) => checkField(f, ans[f.key]));
+    }
+
+    function getFilteredQuestions() {
+      let list = QUESTIONS.slice();
+      if (state.shuffledOrder && Array.isArray(state.shuffledOrder)) {
+        const posMap = new Map(state.shuffledOrder.map((id, idx) => [id, idx]));
+        list.sort((a, b) => (posMap.get(a.id) ?? 999) - (posMap.get(b.id) ?? 999));
+      }
+      if (state.typeFilter !== 'all') list = list.filter((q) => q.type === state.typeFilter);
+      if (state.chapterFilter !== 'all') list = list.filter((q) => q.ch === state.chapterFilter);
+      if (state.wrongOnly) list = list.filter((q) => isQuestionRevealed(q) && !evaluateQuestion(q));
+      return list;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        Object.assign(state, JSON.parse(saved));
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      el.btnTheme.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function syncTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        el.timerPill.classList.remove('hidden');
+        el.headerTimer.textContent = formatTime(state.examSeconds);
+        timerHandle = setInterval(() => {
+          state.examSeconds += 1;
+          el.headerTimer.textContent = formatTime(state.examSeconds);
+          saveState();
+        }, 1000);
+      } else if (state.mode === 'exam' && state.examSubmitted) {
+        el.timerPill.classList.remove('hidden');
+        el.headerTimer.textContent = formatTime(state.examSeconds);
+      } else {
+        el.timerPill.classList.add('hidden');
+      }
+    }
+
+    function openConfirm(title, message, okLabel, onConfirm) {
+      el.confirmTitle.textContent = title;
+      el.confirmMessage.textContent = message;
+      el.confirmOk.textContent = okLabel || '확인';
+      pendingConfirmCb = onConfirm;
+      el.confirmModal.classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      pendingConfirmCb = null;
+      el.confirmModal.classList.add('hidden');
+    }
+
+    function resetAllProgress(keepTabAndMode) {
+      state.answers = {};
+      state.checked = {};
+      state.overrides = {};
+      state.examSubmitted = false;
+      state.examSeconds = 0;
+      state.showingResults = false;
+      state.wrongOnly = false;
+      state.currentId = 1;
+      if (!keepTabAndMode) {
+        state.typeFilter = 'all';
+        state.chapterFilter = 'all';
+        state.shuffledOrder = null;
+      }
+      syncTimer();
+      saveState();
+      renderAll();
+    }
+
+    function renderMainTabs() {
+      el.mainTabs.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mainTab === state.activeTab);
+      });
+      el.tabQuiz.classList.toggle('hidden', state.activeTab !== 'quiz');
+      el.tabConcept.classList.toggle('hidden', state.activeTab !== 'concept');
+      el.tabTraps.classList.toggle('hidden', state.activeTab !== 'traps');
+    }
+
+    function renderStimulus(stimulusList) {
+      if (!stimulusList || stimulusList.length === 0) {
+        el.qStimulus.classList.add('hidden');
+        el.qStimulus.innerHTML = '';
+        return;
+      }
+      el.qStimulus.classList.remove('hidden');
+      el.qStimulus.innerHTML = stimulusList
+        .map((item) => {
+          if (item.type === 'box') {
+            return `<div class="stimulus-box">${escapeHtml(item.text).replace(/\n/g, '<br>')}</div>`;
+          }
+          if (item.type === 'list') {
+            return `<div class="stimulus-box"><ul>${item.items.map((li) => `<li>${escapeHtml(li)}</li>`).join('')}</ul></div>`;
+          }
+          if (item.type === 'sql') {
+            return `<pre class="sql-pre"><code>${escapeHtml(item.code)}</code></pre>`;
+          }
+          if (item.type === 'algebra') {
+            return `<div class="algebra-box">${item.text}</div>`;
+          }
+          if (item.type === 'er') {
+            return `<div class="er-box">${item.nodes
+              .map((n) => {
+                if (n.kind === 'entity') return `<span class="er-entity">${escapeHtml(n.text)}</span>`;
+                if (n.kind === 'rel') return `<span class="er-rel">${escapeHtml(n.text)}</span>`;
+                return `<span class="er-card">${escapeHtml(n.text)}</span>`;
+              })
+              .join('')}</div>`;
+          }
+          if (item.type === 'tables') {
+            return `<div class="tables-wrap">${item.tables
+              .map((tbl) => {
+                const pks = new Set(tbl.pkHeaders || []);
+                const thead = `<tr>${tbl.headers.map((h) => `<th class="${pks.has(h) ? 'pk-col' : ''}">${escapeHtml(h)}</th>`).join('')}</tr>`;
+                const tbody = tbl.rows.map((r) => `<tr>${r.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('');
+                return `<div class="table-block">${tbl.title ? `<div class="stimulus-title">${escapeHtml(tbl.title)}</div>` : ''}<table class="data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>`;
+              })
+              .join('')}</div>`;
+          }
+          return '';
+        })
+        .join('');
+    }
+
+    function renderMcOptions(q, revealed) {
+      el.qMcArea.classList.remove('hidden');
+      el.qShortArea.classList.add('hidden');
+      const selected = state.answers[q.id];
+      const locked = state.mode === 'exam' && state.examSubmitted;
+
+      el.qMcArea.innerHTML = q.options
+        .map((opt, idx) => {
+          const classes = ['mc-option'];
+          if (selected === idx) classes.push('selected');
+          if (revealed) {
+            if (idx === q.answer) classes.push('is-correct');
+            else if (selected === idx && idx !== q.answer) classes.push('is-wrong');
+          }
+          const bodyHtml = q.codeOptions ? `<pre class="mc-code"><code>${escapeHtml(opt)}</code></pre>` : escapeHtml(opt);
+          return `<button type="button" class="${classes.join(' ')}" data-idx="${idx}" ${locked ? 'disabled' : ''}>
+            <span class="mc-num">${CIRCLED[idx]}</span>
+            <span class="mc-body">${bodyHtml}</span>
+          </button>`;
+        })
+        .join('');
+
+      el.qMcArea.querySelectorAll('.mc-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          state.answers[q.id] = Number(btn.dataset.idx);
+          if (state.mode === 'study') state.checked[q.id] = true;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderShortArea(q, revealed) {
+      el.qShortArea.classList.remove('hidden');
+      el.qMcArea.classList.add('hidden');
+      const currentAns = state.answers[q.id] || {};
+      const locked = state.mode === 'exam' && state.examSubmitted;
+
+      const fieldsHtml = q.fields
+        .map((f) => {
+          const val = currentAns[f.key] || '';
+          let fieldClass = 'short-input';
+          if (revealed) {
+            const ok = typeof state.overrides[q.id] === 'boolean' ? state.overrides[q.id] : checkField(f, val);
+            fieldClass += ok ? ' field-correct' : ' field-wrong';
+          }
+          return `<div class="short-field">
+            <label for="short-${q.id}-${f.key}">${escapeHtml(f.label)}</label>
+            <input type="text" id="short-${q.id}-${f.key}" class="${fieldClass}" data-key="${f.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(f.placeholder || '정답 입력')}" autocomplete="off" ${locked ? 'disabled' : ''} />
+          </div>`;
+        })
+        .join('');
+
+      const footerHtml =
+        state.mode === 'study'
+          ? `<div class="short-actions">
+              <button type="button" class="btn btn-primary" id="btn-check-short">${revealed ? '다시 채점하기' : '정답 확인'}</button>
+              <button type="button" class="btn btn-outline" id="btn-show-answer">정답 바로 보기</button>
+            </div>`
+          : !state.examSubmitted
+          ? `<div class="exam-hint-note">실전 시험 모드: 입력한 답안이 자동 저장됩니다. 상단 <strong>[시험 제출 및 채점]</strong> 버튼으로 일괄 채점하세요.</div>`
+          : '';
+
+      el.qShortArea.innerHTML = fieldsHtml + footerHtml;
+
+      el.qShortArea.querySelectorAll('.short-input').forEach((input) => {
+        input.addEventListener('input', () => {
+          if (!state.answers[q.id] || typeof state.answers[q.id] !== 'object') state.answers[q.id] = {};
+          state.answers[q.id][input.dataset.key] = input.value;
+          if (state.mode === 'study' && state.checked[q.id]) delete state.overrides[q.id];
+          saveState();
+          updateHeaderAndOmrOnly();
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && state.mode === 'study') {
+            e.preventDefault();
+            submitShortAnswer(q);
+          }
+        });
+      });
+
+      const btnCheck = document.getElementById('btn-check-short');
+      if (btnCheck) btnCheck.addEventListener('click', () => submitShortAnswer(q));
+      const btnShow = document.getElementById('btn-show-answer');
+      if (btnShow) {
+        btnShow.addEventListener('click', () => {
+          state.checked[q.id] = true;
+          saveState();
+          renderAll();
+        });
+      }
+    }
+
+    function submitShortAnswer(q) {
+      delete state.overrides[q.id];
+      state.checked[q.id] = true;
+      saveState();
+      renderAll();
+    }
+
+    function renderFeedback(q, revealed) {
+      if (!revealed) {
+        el.qFeedback.classList.add('hidden');
+        return;
+      }
+      const isCorrect = evaluateQuestion(q);
+      el.qFeedback.classList.remove('hidden', 'correct', 'wrong');
+      el.qFeedback.classList.add(isCorrect ? 'correct' : 'wrong');
+      el.feedbackStatus.textContent = isCorrect ? '✓ 정답입니다!' : '✕ 오답입니다.';
+
+      if (q.type === 'short') {
+        el.selfGradeControls.classList.remove('hidden');
+        el.btnMarkCorrect.classList.toggle('is-active-grade', state.overrides[q.id] === true);
+        el.btnMarkWrong.classList.toggle('is-active-grade', state.overrides[q.id] === false);
+      } else {
+        el.selfGradeControls.classList.add('hidden');
+      }
+
+      if (q.type === 'mc') {
+        const optText = q.options[q.answer];
+        el.feedbackAnswer.innerHTML = `정답: ${CIRCLED[q.answer]} ${
+          q.codeOptions ? `<pre class="mc-code" style="margin-top:6px;"><code>${escapeHtml(optText)}</code></pre>` : escapeHtml(optText)
+        }`;
+      } else {
+        const modelLines = q.fields.map((f) => (q.fields.length > 1 ? `${f.label}: ${f.modelAnswer}` : f.modelAnswer)).join(' / ');
+        el.feedbackAnswer.textContent = `모범 답안: ${modelLines}`;
+      }
+      el.feedbackExplanation.textContent = `해설: ${q.explanation}`;
+    }
+
+    function renderToolbarState() {
+      el.modeSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+      el.typeFilter.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.type === state.typeFilter);
+      });
+      el.chapterFilter.value = state.chapterFilter;
+      el.btnWrongOnly.classList.toggle('active', state.wrongOnly);
+      el.btnShuffle.classList.toggle('active', Boolean(state.shuffledOrder));
+
+      el.btnSubmitExam.classList.toggle('hidden', !(state.mode === 'exam' && !state.examSubmitted));
+      el.btnViewResult.classList.toggle('hidden', !(state.mode === 'exam' && state.examSubmitted));
+      el.btnRetakeExam.classList.toggle('hidden', !(state.mode === 'exam' && state.examSubmitted));
+
+      const wrongTotal = QUESTIONS.filter((q) => isQuestionRevealed(q) && !evaluateQuestion(q)).length;
+      el.wrongCount.textContent = String(wrongTotal);
+    }
+
+    function updateHeaderAndOmrOnly() {
+      const answeredTotal = QUESTIONS.filter((q) => hasAnswer(q)).length;
+      const revealedQuestions = QUESTIONS.filter((q) => isQuestionRevealed(q));
+      const correctTotal = revealedQuestions.filter((q) => evaluateQuestion(q)).length;
+
+      el.headerProgress.textContent = `${answeredTotal} / ${QUESTIONS.length}`;
+      el.headerScore.textContent = state.mode === 'exam' && !state.examSubmitted ? '제출 대기' : `${correctTotal} / ${QUESTIONS.length}`;
+
+      const filtered = getFilteredQuestions();
+      const btns = el.omrGrid.querySelectorAll('.omr-btn');
+      if (btns.length === filtered.length) {
+        filtered.forEach((q, i) => {
+          const btn = btns[i];
+          btn.className = 'omr-btn';
+          if (q.id === state.currentId && !state.showingResults) btn.classList.add('is-current');
+          if (isQuestionRevealed(q)) btn.classList.add(evaluateQuestion(q) ? 'is-correct' : 'is-wrong');
+          else if (hasAnswer(q)) btn.classList.add('is-answered');
+        });
+      }
+    }
+
+    function renderOmrAndStats(filtered) {
+      el.omrFilterInfo.textContent = `${filtered.length}문항`;
+      el.omrGrid.innerHTML = filtered
+        .map((q) => {
+          const classes = ['omr-btn'];
+          if (q.id === state.currentId && !state.showingResults) classes.push('is-current');
+          if (isQuestionRevealed(q)) classes.push(evaluateQuestion(q) ? 'is-correct' : 'is-wrong');
+          else if (hasAnswer(q)) classes.push('is-answered');
+          return `<button type="button" class="${classes.join(' ')}" data-id="${q.id}">${String(q.id).padStart(2, '0')}</button>`;
+        })
+        .join('');
+
+      el.omrGrid.querySelectorAll('.omr-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentId = Number(btn.dataset.id);
+          state.showingResults = false;
+          saveState();
+          renderAll();
+        });
+      });
+
+      el.chapterStats.innerHTML = ['05', '07', '09']
+        .map((ch) => {
+          const group = QUESTIONS.filter((q) => q.ch === ch);
+          const correct = group.filter((q) => isQuestionRevealed(q) && evaluateQuestion(q)).length;
+          const pct = Math.round((correct / group.length) * 100);
+          return `<div class="ch-stat-item">
+            <div class="ch-stat-top"><span>${CHAPTER_NAMES[ch]}</span><span>${correct} / ${group.length}</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%"></div></div>
+          </div>`;
+        })
+        .join('');
+    }
+
+    function renderResultView() {
+      el.quizView.classList.add('hidden');
+      el.resultView.classList.remove('hidden');
+
+      const total = QUESTIONS.length;
+      const correctCount = QUESTIONS.filter((q) => evaluateQuestion(q)).length;
+      const pct = Math.round((correctCount / total) * 100);
+      el.resultBigScore.textContent = `${correctCount} / ${total}`;
+      el.resultPct.textContent = `정답률 ${pct}%`;
+      el.resultSubtitle.textContent = `소요 시간 ${formatTime(state.examSeconds)} · 각 문항을 클릭하면 해설 화면으로 이동합니다.`;
+
+      const cards = [
+        { label: '객관식 (PART 1)', list: QUESTIONS.filter((q) => q.type === 'mc') },
+        { label: '단답·빈칸 (PART 2)', list: QUESTIONS.filter((q) => q.type === 'short') },
+        { label: 'Ch.05 관계 데이터 모델', list: QUESTIONS.filter((q) => q.ch === '05') },
+        { label: 'Ch.07 SQL', list: QUESTIONS.filter((q) => q.ch === '07') },
+        { label: 'Ch.09 데이터베이스 설계', list: QUESTIONS.filter((q) => q.ch === '09') }
+      ];
+
+      el.resultBreakdown.innerHTML = cards
+        .map((c) => {
+          const ok = c.list.filter((q) => evaluateQuestion(q)).length;
+          const p = Math.round((ok / c.list.length) * 100);
+          return `<div class="breakdown-card"><div class="b-label">${c.label}</div><div class="b-val">${ok} / ${c.list.length} (${p}%)</div></div>`;
+        })
+        .join('');
+
+      const wrongQuestions = QUESTIONS.filter((q) => !evaluateQuestion(q));
+      if (wrongQuestions.length === 0) {
+        el.resultWrongList.innerHTML = `<div class="stimulus-box">🎉 모든 ${total}문항을 맞혔습니다!</div>`;
+      } else {
+        el.resultWrongList.innerHTML = wrongQuestions
+          .map((q) => {
+            const modelStr = q.type === 'mc' ? `${CIRCLED[q.answer]} ${q.options[q.answer].split('\n')[0]}` : q.fields.map((f) => f.modelAnswer).join(' / ');
+            return `<div class="wrong-item">
+              <div class="wrong-item-info">
+                <div class="wrong-item-title">Q${String(q.id).padStart(2, '0')} · ${escapeHtml(q.prompt)}</div>
+                <div class="wrong-item-ans">정답: ${escapeHtml(modelStr)}</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-jump-wrong" data-id="${q.id}">문제 보기</button>
+            </div>`;
+          })
+          .join('');
+
+        el.resultWrongList.querySelectorAll('.btn-jump-wrong').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.showingResults = false;
+            state.currentId = Number(btn.dataset.id);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+    }
+
+    function formatConceptBullet(text) {
+      let html = escapeHtml(text);
+      html = html.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+      html = html.replace(/\[\[([^\]]+)\]\]/g, '<button type="button" class="cloze-term" title="클릭하여 가리기/확인">$1</button>');
+      return html;
+    }
+
+    function renderConcepts() {
+      el.conceptTabs.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.conceptCh === state.conceptChapter);
+      });
+      el.btnToggleBlind.classList.toggle('active', state.conceptBlind);
+      el.btnToggleBlind.textContent = state.conceptBlind ? '👁️ 핵심 키워드 모두 보기' : '🙈 핵심 키워드 모두 가리기 (암기 모드)';
+      el.conceptGrid.classList.toggle('is-blind', state.conceptBlind);
+
+      const list = state.conceptChapter === 'all' ? CONCEPT_NOTES : CONCEPT_NOTES.filter((c) => c.ch === state.conceptChapter);
+
+      el.conceptGrid.innerHTML = list
+        .map((c) => {
+          const bulletsHtml = c.bullets.map((b) => `<li>${formatConceptBullet(b)}</li>`).join('');
+          const tableHtml = c.table
+            ? `<div class="concept-table-wrap"><table class="data-table"><thead><tr>${c.table.headers
+                .map((h) => `<th>${escapeHtml(h)}</th>`)
+                .join('')}</tr></thead><tbody>${c.table.rows
+                .map((r) => `<tr>${r.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`)
+                .join('')}</tbody></table></div>`
+            : '';
+          return `<article class="card concept-card">
+            <div>
+              <div class="concept-card-head">
+                <span class="badge badge-part">${escapeHtml(c.badge)}</span>
+                <span class="badge badge-chapter">${CHAPTER_NAMES[c.ch]}</span>
+              </div>
+              <h3 class="concept-card-title">${escapeHtml(c.title)}</h3>
+              <ul class="concept-bullets">${bulletsHtml}</ul>
+              ${tableHtml}
+            </div>
+            <div class="concept-card-foot">
+              <button type="button" class="btn btn-xs btn-outline btn-jump-related" data-qid="${c.relatedId}">
+                관련 문제 Q${String(c.relatedId).padStart(2, '0')} 풀기 →
+              </button>
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      el.conceptGrid.querySelectorAll('.cloze-term').forEach((termBtn) => {
+        termBtn.addEventListener('click', () => {
+          if (state.conceptBlind) {
+            termBtn.classList.toggle('is-revealed');
+          } else {
+            termBtn.classList.toggle('is-masked');
+          }
+        });
+      });
+
+      el.conceptGrid.querySelectorAll('.btn-jump-related').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToQuestion(Number(btn.dataset.qid));
+        });
+      });
+    }
+
+    function renderTraps() {
+      el.trapList.innerHTML = TRAP_NOTES.map(
+        (t) => `<article class="trap-card">
+          <div class="trap-card-head">
+            <span class="trap-card-title">${escapeHtml(t.title)}</span>
+            <button type="button" class="btn btn-xs btn-outline btn-jump-trap" data-qid="${t.targetQuestionId}">
+              Q${String(t.targetQuestionId).padStart(2, '0')} 바로가기 →
+            </button>
+          </div>
+          <p class="trap-card-desc">${escapeHtml(t.desc)}</p>
+        </article>`
+      ).join('');
+
+      el.trapList.querySelectorAll('.btn-jump-trap').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToQuestion(Number(btn.dataset.qid));
+        });
+      });
+    }
+
+    function jumpToQuestion(qid) {
+      state.activeTab = 'quiz';
+      state.typeFilter = 'all';
+      state.chapterFilter = 'all';
+      state.wrongOnly = false;
+      state.showingResults = false;
+      state.currentId = qid;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderMainTabs();
+      renderConcepts();
+      renderTraps();
+      renderToolbarState();
+      const filtered = getFilteredQuestions();
+      renderOmrAndStats(filtered);
+      updateHeaderAndOmrOnly();
+
+      if (state.showingResults) {
+        renderResultView();
+        return;
+      }
+
+      el.resultView.classList.add('hidden');
+      el.quizView.classList.remove('hidden');
+
+      if (filtered.length === 0) {
+        el.emptyState.classList.remove('hidden');
+        el.questionCard.classList.add('hidden');
+        el.emptyStateMsg.textContent = state.wrongOnly
+          ? '아직 오답으로 채점된 문항이 없습니다. 문제를 풀고 오답을 확인해 보세요.'
+          : '선택한 필터 조건에 해당하는 문항이 없습니다.';
+        return;
+      }
+
+      el.emptyState.classList.add('hidden');
+      el.questionCard.classList.remove('hidden');
+
+      let idx = filtered.findIndex((q) => q.id === state.currentId);
+      if (idx === -1) {
+        idx = 0;
+        state.currentId = filtered[0].id;
+      }
+      const q = filtered[idx];
+      const revealed = isQuestionRevealed(q);
+
+      el.qNumber.textContent = `Q${String(q.id).padStart(2, '0')}`;
+      el.qPart.textContent = `${q.part} · ${q.type === 'mc' ? '객관식' : '단답·빈칸'}`;
+      el.qChapter.textContent = CHAPTER_NAMES[q.ch];
+      el.qSource.textContent = `원본 ${q.source}`;
+      el.qPosition.textContent = `${idx + 1} / ${filtered.length}`;
+      el.qPrompt.textContent = q.prompt;
+
+      renderStimulus(q.stimulus);
+      if (q.type === 'mc') renderMcOptions(q, revealed);
+      else renderShortArea(q, revealed);
+      renderFeedback(q, revealed);
+
+      el.btnPrev.disabled = idx === 0;
+      el.btnNext.disabled = idx === filtered.length - 1;
+    }
+
+    function moveQuestion(delta) {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+      const idx = filtered.findIndex((q) => q.id === state.currentId);
+      const nextIdx = Math.max(0, Math.min(filtered.length - 1, idx + delta));
+      state.currentId = filtered[nextIdx].id;
+      saveState();
+      renderAll();
+    }
+
+    function switchMode(nextMode) {
+      if (nextMode !== state.mode) {
+        state.mode = nextMode;
+        state.showingResults = false;
+        if (nextMode === 'exam' && !state.examSubmitted) state.examSeconds = 0;
+        syncTimer();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function bindEvents() {
+      el.mainTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.mainTab;
+          saveState();
+          renderMainTabs();
+        });
+      });
+
+      el.pillProgress.addEventListener('click', () => {
+        state.activeTab = 'quiz';
+        saveState();
+        renderMainTabs();
+      });
+
+      el.pillScore.addEventListener('click', () => {
+        state.activeTab = 'quiz';
+        saveState();
+        renderMainTabs();
+      });
+
+      el.btnTheme.addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        saveState();
+        applyTheme();
+      });
+
+      el.modeSwitch.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+      });
+
+      el.typeFilter.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.typeFilter = btn.dataset.type;
+          state.showingResults = false;
+          saveState();
+          renderAll();
+        });
+      });
+
+      el.chapterFilter.addEventListener('change', () => {
+        state.chapterFilter = el.chapterFilter.value;
+        state.showingResults = false;
+        saveState();
+        renderAll();
+      });
+
+      el.btnWrongOnly.addEventListener('click', () => {
+        state.wrongOnly = !state.wrongOnly;
+        state.showingResults = false;
+        saveState();
+        renderAll();
+      });
+
+      el.btnClearFilters.addEventListener('click', () => {
+        state.typeFilter = 'all';
+        state.chapterFilter = 'all';
+        state.wrongOnly = false;
+        saveState();
+        renderAll();
+      });
+
+      el.btnShuffle.addEventListener('click', () => {
+        if (state.shuffledOrder) {
+          state.shuffledOrder = null;
+        } else {
+          const ids = QUESTIONS.map((q) => q.id);
+          for (let i = ids.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [ids[i], ids[j]] = [ids[j], ids[i]];
+          }
+          state.shuffledOrder = ids;
+        }
+        saveState();
+        renderAll();
+      });
+
+      el.btnReset.addEventListener('click', () => {
+        openConfirm('전체 초기화', '모든 풀이 기록과 점수를 초기화할까요?', '초기화하기', () => {
+          resetAllProgress(true);
+        });
+      });
+
+      el.btnSubmitExam.addEventListener('click', () => {
+        const answeredCount = QUESTIONS.filter((q) => hasAnswer(q)).length;
+        const doSubmit = () => {
+          state.examSubmitted = true;
+          state.showingResults = true;
+          syncTimer();
+          saveState();
+          renderAll();
+        };
+        if (answeredCount < QUESTIONS.length) {
+          openConfirm(
+            '시험 제출 확인',
+            `아직 ${QUESTIONS.length - answeredCount}문항이 미응시 상태입니다. 이대로 제출하고 채점할까요?`,
+            '제출 및 채점',
+            doSubmit
+          );
+        } else {
+          doSubmit();
+        }
+      });
+
+      el.btnViewResult.addEventListener('click', () => {
+        state.showingResults = true;
+        saveState();
+        renderAll();
+      });
+
+      el.btnRetakeExam.addEventListener('click', () => {
+        resetAllProgress(true);
+      });
+
+      el.btnResultRetake.addEventListener('click', () => {
+        resetAllProgress(true);
+      });
+
+      el.btnReviewWrong.addEventListener('click', () => {
+        state.showingResults = false;
+        state.typeFilter = 'all';
+        state.chapterFilter = 'all';
+        state.wrongOnly = true;
+        saveState();
+        renderAll();
+      });
+
+      el.btnBackToQuiz.addEventListener('click', () => {
+        state.showingResults = false;
+        saveState();
+        renderAll();
+      });
+
+      el.btnPrev.addEventListener('click', () => moveQuestion(-1));
+      el.btnNext.addEventListener('click', () => moveQuestion(1));
+
+      el.btnMarkCorrect.addEventListener('click', () => {
+        state.overrides[state.currentId] = true;
+        saveState();
+        renderAll();
+      });
+
+      el.btnMarkWrong.addEventListener('click', () => {
+        state.overrides[state.currentId] = false;
+        saveState();
+        renderAll();
+      });
+
+      el.conceptTabs.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.conceptChapter = btn.dataset.conceptCh;
+          saveState();
+          renderConcepts();
+        });
+      });
+
+      el.btnToggleBlind.addEventListener('click', () => {
+        state.conceptBlind = !state.conceptBlind;
+        saveState();
+        renderConcepts();
+      });
+
+      el.confirmCancel.addEventListener('click', closeConfirm);
+      el.confirmOk.addEventListener('click', () => {
+        const cb = pendingConfirmCb;
+        closeConfirm();
+        if (cb) cb();
+      });
+      el.confirmModal.addEventListener('click', (e) => {
+        if (e.target === el.confirmModal) closeConfirm();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!el.confirmModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeConfirm();
+          return;
+        }
+        if (state.activeTab !== 'quiz' || state.showingResults) return;
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          moveQuestion(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          moveQuestion(1);
+        } else if (['1', '2', '3', '4'].includes(e.key)) {
+          const filtered = getFilteredQuestions();
+          const q = filtered.find((item) => item.id === state.currentId);
+          if (q && q.type === 'mc' && !(state.mode === 'exam' && state.examSubmitted)) {
+            state.answers[q.id] = Number(e.key) - 1;
+            if (state.mode === 'study') state.checked[q.id] = true;
+            saveState();
+            renderAll();
+          }
+        }
+      });
+    }
+
+    loadState();
+    bindEvents();
+    syncTimer();
+    renderAll();
+  })();
+  </script>
 </body>
 </html>
